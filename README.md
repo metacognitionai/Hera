@@ -159,14 +159,11 @@ defining a new benchmark revision.
 - [ ] Release full physical manipulation mode (`--mode physical`) and physics-refined scene update through the same `hera-eval` workflow and `Metacognition-AI/hera-scenes` dataset
 - [ ] Release paper preprint on arXiv
 
-## License and attribution
+## License
 
-HERA code is distributed under the [MIT License](LICENSE). The modified home scenes
-are adapted from VLNVerse by the HERA Benchmark Authors and distributed under
-[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Credit the
-VLNVerse creators and the HERA modifications when redistributing those scenes.
-See the [scene dataset](https://huggingface.co/datasets/Metacognition-AI/hera-scenes)
-for asset details.
+HERA code is distributed under the [MIT License](LICENSE). The HERA OpenUSD scenes
+and assets in [`Metacognition-AI/hera-scenes`](https://huggingface.co/datasets/Metacognition-AI/hera-scenes)
+are distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 ## Citation
 
