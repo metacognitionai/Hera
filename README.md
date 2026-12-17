@@ -152,6 +152,13 @@ pyproject.toml  Package metadata and command registration
 Run `hera-eval lock verify` before comparing results. Only freeze a new lock when
 defining a new benchmark revision.
 
+## Roadmap / TODO
+
+- [x] Release Magic-Grasp evaluation harness, official scorer, paired reference trajectories, and offline HTML trajectory viewer (80 episodes across 53 household layouts)
+- [x] Release self-contained baked OpenUSD scenes and one-command downloader ([`Metacognition-AI/hera-scenes`](https://huggingface.co/datasets/Metacognition-AI/hera-scenes))
+- [ ] Release full physical manipulation mode (`--mode physical`) and physics-refined scene update through the same `hera-eval` workflow and `Metacognition-AI/hera-scenes` dataset
+- [ ] Release paper preprint on arXiv
+
 ## License and attribution
 
 HERA code is distributed under the [MIT License](LICENSE). The modified home scenes
@@ -160,3 +167,19 @@ are adapted from VLNVerse by the HERA Benchmark Authors and distributed under
 VLNVerse creators and the HERA modifications when redistributing those scenes.
 See the [scene dataset](https://huggingface.co/datasets/Metacognition-AI/hera-scenes)
 for asset details.
+
+## Citation
+
+If you use HERA in your research, please cite our paper (preprint forthcoming):
+
+> **HERA: Benchmarking Household Event-Driven Reasoning and Action for Mobile Manipulation**
+
+```bibtex
+@misc{hera2026benchmark,
+  title  = {HERA: Benchmarking Household Event-Driven Reasoning and Action for Mobile Manipulation},
+  author = {HERA Benchmark Team},
+  year   = {2026},
+  url    = {https://hera-benchmark.github.io/},
+  note   = {Preprint forthcoming}
+}
+```
