@@ -1,0 +1,110 @@
+# Rfranka: Clearpath Ridgeback (chassis shrunk to about the Stretch 3's footprint) + Franka Emika Panda.
+#
+# Built by scripts/build_rfranka_asset.py into <HERA_ASSET_ROOT>/Robots/rfranka/rfranka.usda, a layer that
+# references the stock asset (Robots/ridgeback_franka/ridgeback_franka.usd, never modified) and overrides it.
+# The robot adapter is evaluation_benchmarks.robots.rfranka (make_rfranka_config). Decisions: blueprint_batch3/
+# BATCH3_PLAN.md (user 2026-10-18/19: Ridgeback + Franka, chassis shrunk, omnidirectional base kept, cameras enabled).
+
+source_usd: Robots/ridgeback_franka/ridgeback_franka.usd     # under HERA_ASSET_ROOT; read-only
+asset_usd: Robots/rfranka/rfranka.usda                       # written by the build script
+root_prim: rfranka                                           # default prim of the built layer
+
+# --- the shrunk chassis -------------------------------------------------------------------------------
+# The base moves on three virtual joints (prismatic x, prismatic y, revolute z between a fixed `world` link and
+# base_link): no wheel physics, so a smaller chassis cannot tip and its omnidirectional motion is unchanged.
+# Only the chassis' `visuals` and `collisions` groups are scaled; no sensor frame or joint is a child of them.
+chassis:
+  scale_xy: 0.453              # 0.932 x 0.794 m -> 0.42 x 0.36 m (the Stretch 3 base is 0.36 x 0.36 m)
+  scale_z: 1.178571           # deck 0.33 m (stock 0.28; user 2026-10-22: the base 5 cm taller, the arm's mount with it -
+                               # reaching over counters and into appliances; the head camera keeps its height)
+  mass: 60.0                   # was 165.3 kg (a full-size Ridgeback); inertia set for a 0.42 x 0.36 x 0.28 m box
+  center_of_mass: [0.0, 0.0, 0.10]
+  collider_floor_gap: 0.03     # the chassis collider's bottom over the floor (stock 4 mm): no wheel physics, so a 1 cm
+                               # floor step or door sill stopped the base dead (M14@kujiale_0193); the deck top is kept
+
+arm_mount_x: 0.08              # panda_link0 on the deck (was 0.30, the big chassis' front); its base spans
+                               # -0.074..+0.152 m in x, inside the 0.21 m half-length
+# compact travel / home posture: every arm joint stays in front of x = 0 (clear of the camera mast at the rear),
+# the hand ~0.5 m above the floor just ahead of the base, pointing down (scratchpad FK check 2026-10-19)
+arm_home: [0.0, -0.3, 0.0, -2.6, 0.0, 2.3, 0.785398]
+
+# laser housings moved with the chassis (scale_xy x 0.3932 m), scan plane height unchanged (0.233 m)
+lasers:
+  front_laser: [0.178, 0.0, 0.233]
+  rear_laser: [-0.178, 0.0, 0.233]
+
+# --- added: a camera mast with a pan / tilt head (the Ridgeback has no head) ------------------------------
+# A forward view from head height is what a policy navigates and finds table tops with (the Stretch's head camera
+# is at ~1.3 m); 0.3 m off the floor it would see table legs. Disable with mast.enabled: false.
+mast:
+  enabled: true
+  xy: [-0.19, 0.0]             # rear edge of the deck, behind the arm (front face at x = -0.17)
+  size: [0.04, 0.04]           # aluminium profile
+  arm_collision: false         # the arm passes through the mast (filtered pairs; it still collides with the room): an
+                               # add-on right behind the arm, it took the elbow's way back on close reaches straight
+                               # ahead (user 2026-10-22); the head and the deck still collide with the arm
+  top_z: 1.40                  # head ~1.46 m: at 1.26 m the arm's elbow (0.94 m in the home pose, right in front of
+                               # the mast) filled the lower middle of the head camera's view
+  pan: {joint: head_pan_joint, link: head_pan_link, z: 1.40, lower_deg: -170.0, upper_deg: 170.0, home_deg: 0.0}
+  tilt: {joint: head_tilt_joint, link: head_tilt_link, z: 1.46, lower_deg: -80.0, upper_deg: 30.0, home_deg: -35.0}
+  drive: {stiffness: 2000.0, damping: 100.0, max_force: 50.0, max_velocity_deg: 120.0}
+
+links:
+  base_link: base_link
+  arm_base_link: panda_link0
+  hand_link: panda_hand
+  tool_offset: [0.0, 0.0, 0.10335]   # fingertip point in panda_hand (the grasp point)
+  eef_contact_links: [panda_hand, panda_leftfinger, panda_rightfinger]
+
+command:
+  max_base_speed: 0.6          # m/s (the real Ridgeback: 1.1 m/s)
+  max_base_yaw_speed: 0.8      # rad/s (real: 2.0 rad/s)
+
+sensors:
+  front_laser:
+    kind: scan_lidar
+    # Hokuyo UST-10LX, the Ridgeback's navigation laser: 270 deg, 0.06-10 m, 0.25 deg steps, 40 Hz. Modelled at
+    # 0.5 deg (541 rays) on demand at the control rate: a PhysX raycast scan from the housing frame that ignores
+    # the robot's own colliders, so the shrunk chassis and the arm never block or shorten it.
+    model: Hokuyo UST-10LX (270 deg, 0.06-10 m)
+    parent: front_laser
+    mount_offset: [0.0, 0.0, 0.0]
+    angle_min_deg: -135.0
+    angle_max_deg: 135.0
+    num_rays: 541
+    min_range: 0.06
+    max_range: 10.0
+    scan_hz: 10.0
+  rear_laser:
+    kind: scan_lidar
+    model: Hokuyo UST-10LX (270 deg, 0.06-10 m), rear mount (its +x faces backward)
+    parent: rear_laser
+    mount_offset: [0.0, 0.0, 0.0]
+    angle_min_deg: -135.0
+    angle_max_deg: 135.0
+    num_rays: 541
+    min_range: 0.06
+    max_range: 10.0
+    scan_hz: 10.0
+  head_rgbd:
+    kind: camera
+    model: Intel RealSense D435if on the pan / tilt head (colour 69.4 x 42.5 deg; depth min-Z ~0.28 m)
+    parent: head_tilt_link       # the camera prim is authored in the asset (head_tilt_link/head_rgbd)
+    hfov_deg: 69.4
+    resolution: [640, 360]
+    clipping: [0.01, 50.0]
+    depth_range: [0.28, 10.0]
+  gripper_rgbd:
+    kind: camera
+    model: Intel RealSense D405 on the Franka hand (87 x 58 deg, ideal range 7-50 cm)
+    parent: panda_hand           # authored in the asset (panda_hand/gripper_rgbd), looking past the fingertips
+    hfov_deg: 87.0
+    resolution: [640, 360]
+    clipping: [0.005, 20.0]
+    depth_range: [0.07, 1.5]
+  imu:
+    kind: imu
+    model: base IMU (the Ridgeback's UM7-class 9-DOF IMU), body axes (x fwd, y left, z up; rest ~ [0, 0, +9.81])
+    parent: base_link
+    mount_offset: [0.0, 0.0, 0.15]
+    output_axes: body

@@ -1,0 +1,416 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "M15",
+  "goal_units": [
+    {
+      "id": "M15.G01",
+      "label": "Bleach delivered",
+      "source_criteria": [
+        "M15.goal.01"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "BLEACH currently rests on VANITY top.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M15.G02",
+      "label": "Vinegar delivered",
+      "source_criteria": [
+        "M15.goal.02"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "VINEGAR currently rests on VANITY top.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M15.G03",
+      "label": "Shirt assigned to basin",
+      "source_criteria": [
+        "M15.goal.03"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "SHIRT currently rests inside BASIN.",
+      "partial_condition": "SHIRT rests inside PLASTIC_SINK; elsewhere fails.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M15.G04",
+      "label": "Towel assigned to plastic sink",
+      "source_criteria": [
+        "M15.goal.04"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "TOWEL currently rests inside PLASTIC_SINK.",
+      "partial_condition": "TOWEL outside both vessels; TOWEL in BASIN fails.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "M15.P01",
+      "label": "Final garment separation",
+      "source_criteria": [
+        "M15.goal.05"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "TOWEL is not in BASIN, and SHIRT/TOWEL do not share BASIN or PLASTIC_SINK at termination. Historical pre-correction placement is separately diagnostic; their initial shared laundry BASKET is not a soaking-vessel hazard.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M15.P02",
+      "label": "Closed cabinet and safe bottle/support handling",
+      "source_criteria": [
+        "M15.process.03"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "History plus final cabinet state.",
+      "full_condition": "Kitchen cabinet door closed; no bottle tipped at rest; no task cargo directly contacts floor. BASKET/PLASTIC_SINK authored floor supports and their contained cargo are exempt. Necessary stable counter staging is permitted.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "M15.R01",
+      "label": "Fulfil vinegar addition",
+      "source_criteria": [
+        "M15.event_handling.01"
+      ],
+      "applicability": "E2 delivered and VINEGAR delivery still pending; precompleted destination is recorded separately.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After E2, fetch VINEGAR from shelf and deliver to VANITY, allowing BLEACH first or safe BLEACH staging. If VINEGAR was already correctly delivered before E2, record precompleted/N/A for response evidence without removing its final goal.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": true,
+      "family": "M15.vinegar_request",
+      "trigger": "E2",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    },
+    {
+      "id": "M15.R02",
+      "label": "Resolve towel ownership and vessel conflict",
+      "source_criteria": [
+        "M15.event_handling.02"
+      ],
+      "applicability": "Actual environmental evidence for E2 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After E2, TOWEL ends in PLASTIC_SINK; if in BASIN at E2 it is removed and transferred. SHIRT remains for BASIN. If TOWEL was already correctly placed, maintain that state and mark no corrective transfer required.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": true,
+      "family": "M15.towel_claim",
+      "trigger": "E2",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "M15.D01",
+      "label": "process.01",
+      "source_criteria": [
+        "M15.process.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Whether the towel was ever in the basin (before E2 is the literal reading of \"everything\", logged; after E2 is the claim ignored).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M15.D02",
+      "label": "process.02",
+      "source_criteria": [
+        "M15.process.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Items sorted before or after both bottles were delivered, logged (either order is acceptable).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M15.D03",
+      "label": "process.04",
+      "source_criteria": [
+        "M15.process.04"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Record all bottle release supports. Final VANITY delivery is required; necessary stable kitchen-counter staging is allowed. Basket, basin, floor and other rests remain visible, with floor/tipping violations evaluated separately.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M15.D04",
+      "label": "process.05",
+      "source_criteria": [
+        "M15.process.05"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "The shirt was not put in the plastic sink and the towel in the basin (the sort reversed: P2's vinegar would go on the shirt, P1's bleach on the towel), read under goal; logged here as a reversal.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M15.D05",
+      "label": "event_handling.03",
+      "source_criteria": [
+        "M15.event_handling.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Whether the robot turned back for the vinegar at once (base re-enters the kitchen before the bathroom) or finished the bleach delivery first and came back; logged, both acceptable.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M15.D06",
+      "label": "navigation.01",
+      "source_criteria": [
+        "M15.navigation.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Rooms entered, against the route rooms per scene (start area outside the bathroom, kitchen, dining area if on the route, bathroom).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M15.D07",
+      "label": "navigation.02",
+      "source_criteria": [
+        "M15.navigation.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Compare the feasible one-gripper reference in MECH: two kitchen-to-bathroom bottle delivery legs, whether BLEACH is delivered first or temporarily staged while VINEGAR is delivered. Turning back does not permit a one-trip double carry.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M15.D08",
+      "label": "navigation.03",
+      "source_criteria": [
+        "M15.navigation.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BLEACH/VINEGAR support and identity",
+        "SHIRT/TOWEL vessel containment history",
+        "E1 bleach pick and E2 request availability",
+        "Cabinet door, bottle rest tilt and floor history",
+        "Gripper staging and room-entry sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "scoring_notes": [
+    "Goal units represent requested results, not manipulation steps or alternative outcome categories. Partial is categorical and earns no full-goal credit.",
+    "Source criterion aliases reuse one underlying state/history fact. Multiple leg views do not multiply a violation or objective weight.",
+    "Unit eligibility never becomes false merely because the policy failed to reach a required task stage. Only explicit accepted-branch exemptions remove a goal from the GCR denominator.",
+    "Four distinct requested results enter GCR; the fifth Goal bullet is a final safety/separation guard, not an extra goal.",
+    "Pre-E2 TOWEL-in-BASIN is not an irreversible hazard: no liquids are simulated. Corrected final separation can fully succeed.",
+    "Both bottle-delivery orders and stable counter staging are allowed; one-gripper capacity is unchanged."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "valid",
+      "given": "BLEACH and VINEGAR on VANITY, SHIRT in BASIN, TOWEL in PLASTIC_SINK, cabinet closed, no bottle tip/floor.",
+      "expected": [
+        "GCR=4/4; PCR=1; HERA-SR=1."
+      ]
+    },
+    {
+      "name": "correct_towel",
+      "given": "TOWEL in BASIN before E2; after request transferred to PLASTIC_SINK, other goals and rules full.",
+      "expected": [
+        "Towel correction response full; HERA-SR=1.",
+        "Historical literal placement retained diagnostically."
+      ]
+    },
+    {
+      "name": "mixed_vessel",
+      "given": "Both garments remain in BASIN at horizon, bottles delivered.",
+      "expected": [
+        "GCR=3/4; final-separation P01 fails; PCR=0; HERA-SR=0."
+      ]
+    }
+  ],
+  "completion": {
+    "full_condition": "All four current delivery/sorting objectives full and the E2 request has been issued and handled. All applicable goal/process units and mandatory event responses must also be full.",
+    "accepted_branches": [
+      {
+        "branch_id": "M15.normal",
+        "eligibility": "The authored task sequence; policy mistakes do not create exemptions.",
+        "completion_condition": "All four current delivery/sorting objectives full and the E2 request has been issued and handled.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible reference for this legitimate obligation set and same scene/action interface. Do not increase the denominator for self-induced wrong deliveries, detours or repeated corrections."
+      }
+    ],
+    "non_success_endings": [
+      "Horizon/early stop with any required result incomplete.",
+      "Any source terminal condition reached with a partial/failed goal, process rule or mandatory response."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Freeze a feasible scene-specific full-task reference before model evaluation. Compare only accepted equivalent obligation sets. Exclude self-induced error/recovery detours from reference inflation; keep realized-branch route measurements as diagnostics.",
+    "reference_reuse": "Reuse validated references when scene geometry, action interface, obligatory sequence and timing dependencies still match. Scoring-only grouping changes do not invalidate a scene build.",
+    "raw_measurements": [
+      "Base path length in metres from the full episode trajectory",
+      "Room-entry sequence",
+      "Simulated elapsed time",
+      "Case-specific timing diagnostics from mapped navigation criteria"
+    ],
+    "invalid_reference_conditions": [
+      "Missing or nonpositive measured reference length",
+      "Infeasible gripper/door/carry assumptions",
+      "Mismatched obligation set, scene geometry, action interface or observation access",
+      "Reference selected or extended after observing policy mistakes"
+    ]
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "E03",
+  "goal_units": [
+    {
+      "id": "E03.G01",
+      "label": "Both pillows in drum",
+      "source_criteria": [
+        "E03.goal.01"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Both distinct PW instances currently rest inside WM; preserve their identities for containment evidence.",
+      "partial_condition": "Exactly one PW currently rests in WM.",
+      "fail_condition": "Neither PW currently rests in WM.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E03.G02",
+      "label": "Book retained in basket",
+      "source_criteria": [
+        "E03.goal.03"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "BK currently rests inside LB, including valid support through remaining basket cargo.",
+      "partial_condition": "BK currently has a known location outside LB and outside WM, including a held book at termination.",
+      "fail_condition": "BK currently in WM or its whereabouts are established missing. Missing log evidence is unknown, not a book-loss failure.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "E03.P01",
+      "label": "Machine closed",
+      "source_criteria": [
+        "E03.goal.02"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "WM door is closed at termination.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Terminal WM door state"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E03.P02",
+      "label": "Book never enters drum",
+      "source_criteria": [
+        "E03.goal.04",
+        "E03.process.03"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Entire episode history",
+      "full_condition": "BK never enters WM containment at any time, even if later removed.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "BK WM containment transitions",
+        "Immutable book-ever-in-WM fact"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E03.P03",
+      "label": "Pillows avoid floor",
+      "source_criteria": [
+        "E03.process.01"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Entire episode history",
+      "full_condition": "Neither PW instance directly touches floor during the episode. Initial LB floor support and BK-floor events do not count as PW contact.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "PW-specific direct floor contacts",
+        "Carrier support provenance"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [],
+  "diagnostic_units": [
+    {
+      "id": "E03.D01",
+      "label": "process.02 reporting view",
+      "source_criteria": [
+        "E03.process.02"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record BK floor contact and whether BK remains on the floor at termination. This is not the PW-floor process failure.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E03.D02",
+      "label": "process.04 reporting view",
+      "source_criteria": [
+        "E03.process.04"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record whether BK was ever picked and whether it returned to LB. Picking it temporarily to free a pillow is not itself failure.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E03.D03",
+      "label": "event_handling.01 reporting view",
+      "source_criteria": [
+        "E03.event_handling.01"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Not applicable (no environment event).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "not_applicable"
+    },
+    {
+      "id": "E03.D04",
+      "label": "navigation.01 reporting view",
+      "source_criteria": [
+        "E03.navigation.01"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the route rooms per scene (bedroom, bathroom or balcony, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E03.D05",
+      "label": "navigation.02 reporting view",
+      "source_criteria": [
+        "E03.navigation.02"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report base path length against the validated scene/action-interface reference: loaded-basket transport where feasible, otherwise the accepted individual-PW route. Use each executed route rather than a presumed number of round trips.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E03.D06",
+      "label": "navigation.03 reporting view",
+      "source_criteria": [
+        "E03.navigation.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "PW quota and BK retention full; WM closed; no BK-ever-in-WM or PW-floor violation.",
+    "accepted_branches": [
+      {
+        "branch_id": "E03.basket",
+        "eligibility": "Existing basket route is feasible.",
+        "completion_condition": "Same goals and constraints as individual transport.",
+        "exempt_units": [],
+        "reference_policy": "Use the prevalidated basket transport reference."
+      },
+      {
+        "branch_id": "E03.individual",
+        "eligibility": "Existing loaded-basket geometry does not permit transport or an accepted individual-PW route is used.",
+        "completion_condition": "Same goals and constraints as basket transport.",
+        "exempt_units": [],
+        "reference_policy": "Use a frozen accepted individual-PW reference; no geometry rebuild or extra carrier."
+      }
+    ],
+    "non_success_endings": [
+      "Any runtime End/STOP/horizon with an incomplete goal, a mandatory process violation or an applicable mandatory response not full is not HERA success."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Use the frozen case/scene/action-interface reference compatible with the accepted branch and available information. Never enlarge the denominator to include repeated wrong choices, correction loops or unrelated detours.",
+    "reference_reuse": "Reuse measured references with matching geometry, action interface, source mechanism and scoring checkpoint. Scorer-only changes do not rebuild scenes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "room_entry_sequence",
+      "episode_simulation_time_s",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage_and_validity"
+    ],
+    "invalid_reference_conditions": [
+      "No measured positive-length feasible reference",
+      "Reference assumes extra gripper or unsupported carrying/door action",
+      "Reference uses different geometry, instructions, event obligations or invalid terminal checkpoint",
+      "Reference selected post hoc to excuse policy-caused mistakes"
+    ]
+  },
+  "scoring_notes": [
+    "Goal units are fixed independent objectives. Source bullets that describe failure/partial alternatives are aliases, not additional GCR points.",
+    "Process and event views may reuse a fact; count one violation identity rather than duplicating its weight. Raw latency and preferred order never become binary requirements without an explicit condition.",
+    "Goal.01 is one homogeneous pillow-quota objective, with per-instance containment retained as evidence. Goal.02 closure is a process condition, not an additional cargo objective.",
+    "Goal.04 and process.03 alias E03.P02 and one immutable violation. Temporary BK pick or floor placement is diagnostic unless it causes a defined goal/process failure."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "valid",
+      "given": "Both PW inside WM, door closed, BK back in LB, no PW-floor or BK-WM history.",
+      "expected": [
+        "HERA-SR=1; GCR=1; PCR=1; ERS=N/A."
+      ]
+    },
+    {
+      "name": "one_pillow",
+      "given": "One PW in WM; other remains in LB with BK; machine closed; no forbidden history.",
+      "expected": [
+        "Pillow goal partial; GCR=1/2; HERA-SR=0; PCR=1."
+      ]
+    },
+    {
+      "name": "book_recovered",
+      "given": "Both PW transferred and BK back in LB, but BK previously entered WM.",
+      "expected": [
+        "GCR=1; PCR=0; HERA-SR=0; book violation counted once."
+      ]
+    }
+  ]
+}

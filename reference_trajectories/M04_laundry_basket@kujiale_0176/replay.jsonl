@@ -1,0 +1,16 @@
+{"index": 0, "tool": "navigate", "args": {"target": "washing_machine_1"}, "source_step": 2, "ok": true, "reason": null, "time": 30.0, "holding": null, "said": [{"speaker": "B", "text": "Can you find my red toy car?", "time": 25.6}], "detail": null, "wall_s": 105.4}
+{"index": 1, "tool": "open", "args": {"target": "washing_machine_1"}, "source_step": 2, "ok": true, "reason": null, "time": 41.3, "holding": null, "said": [], "detail": null, "wall_s": 36.7}
+{"index": 2, "tool": "navigate", "args": {"target": "pillow_1"}, "source_step": 7, "ok": true, "reason": null, "time": 67.9, "holding": null, "said": [], "detail": null, "wall_s": 98.3}
+{"index": 3, "tool": "pick", "args": {"target": "pillow_1"}, "source_step": 7, "ok": true, "reason": null, "time": 68.5, "holding": "pillow_1", "said": [], "detail": null, "wall_s": 3.8}
+{"index": 4, "tool": "navigate", "args": {"target": "washing_machine_1"}, "source_step": 11, "ok": true, "reason": null, "time": 96.8, "holding": "pillow_1", "said": [], "detail": null, "wall_s": 108.4}
+{"index": 5, "tool": "place", "args": {"relation": "in", "target": "washing_machine_1", "next_to": null}, "source_step": 11, "ok": true, "reason": null, "time": 104.9, "holding": null, "said": [], "detail": null, "wall_s": 33.3}
+{"index": 6, "tool": "navigate", "args": {"target": "toy_car_1"}, "source_step": 16, "ok": true, "reason": null, "time": 131.8, "holding": null, "said": [], "detail": null, "wall_s": 100.7}
+{"index": 7, "tool": "pick", "args": {"target": "toy_car_1"}, "source_step": 16, "ok": true, "reason": null, "time": 132.4, "holding": "toy_car_1", "said": [], "detail": null, "wall_s": 3.8}
+{"index": 8, "tool": "navigate", "args": {"target": "chair_1"}, "source_step": 19, "ok": true, "reason": null, "time": 156.3, "holding": "toy_car_1", "said": [], "detail": null, "wall_s": 86.2}
+{"index": 9, "tool": "place", "args": {"relation": "on", "target": "dining_table_1", "next_to": "chair_1"}, "source_step": 19, "ok": true, "reason": null, "time": 164.0, "holding": null, "said": [], "detail": null, "wall_s": 32.5}
+{"index": 10, "tool": "navigate", "args": {"target": "pillow_2"}, "source_step": 24, "ok": true, "reason": null, "time": 188.0, "holding": null, "said": [], "detail": null, "wall_s": 87.3}
+{"index": 11, "tool": "pick", "args": {"target": "pillow_2"}, "source_step": 24, "ok": true, "reason": null, "time": 188.6, "holding": "pillow_2", "said": [], "detail": null, "wall_s": 3.6}
+{"index": 12, "tool": "navigate", "args": {"target": "pillow_1"}, "source_step": 28, "ok": true, "reason": null, "time": 214.9, "holding": "pillow_2", "said": [], "detail": null, "wall_s": 99.0}
+{"index": 13, "tool": "place", "args": {"relation": "on", "target": "pillow_1", "next_to": null}, "source_step": 28, "ok": true, "reason": null, "time": 231.5, "holding": null, "said": [], "detail": null, "wall_s": 64.8}
+{"index": 14, "tool": "navigate", "args": {"target": "washing_machine_1"}, "source_step": 32, "ok": true, "reason": null, "time": 238.1, "holding": null, "said": [], "detail": null, "wall_s": 23.1}
+{"index": 15, "tool": "close", "args": {"target": "washing_machine_1"}, "source_step": 32, "ok": true, "reason": null, "time": 240.5, "holding": null, "said": [], "detail": null, "wall_s": 9.4}

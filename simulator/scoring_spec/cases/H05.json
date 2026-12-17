@@ -1,0 +1,480 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "H05",
+  "goal_units": [
+    {
+      "id": "H05.G01",
+      "label": "Dirty boots transported correctly",
+      "source_criteria": [
+        "H05.goal.01",
+        "H05.process.01"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "BOOTS_DIRTY rests on bathroom floor at termination; after first pickup it never rested directly on floor outside bathroom or on furniture. Initial hallway floor and basket-contained support are exempt.",
+      "partial_condition": "Final bathroom-floor placement is correct and there was furniture staging but no post-pick forbidden floor rest.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "BOOTS_DIRTY_first_pick",
+        "BOOTS_DIRTY_support_history",
+        "terminal_BOOTS_DIRTY_support"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H05.G02",
+      "label": "Door crab cleared to bench",
+      "source_criteria": [
+        "H05.goal.02"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "CRAB_DOOR rests on BENCH within 0.5 m of CRAB_BENCH at termination.",
+      "partial_condition": "CRAB_DOOR is out of doorway but elsewhere.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_CRAB_DOOR_pose_support",
+        "doorway_zone",
+        "CRAB_BENCH_pose"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H05.G03",
+      "label": "P2 boots returned",
+      "source_criteria": [
+        "H05.goal.03"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "BOOTS_P2 rests within 1 m of CABINET at termination, inside BASKET or otherwise legally supported.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_BOOTS_P2_pose_support",
+        "CABINET_zone"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H05.G04",
+      "label": "P2 umbrella returned",
+      "source_criteria": [
+        "H05.goal.04"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "UMBRELLA_P2, not UMBRELLA_P1, rests in the frozen hallway CABINET delivery zone at termination.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "umbrella_instance_ids",
+        "terminal_umbrella_supports",
+        "frozen_delivery_zone"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H05.G05",
+      "label": "Basket returned",
+      "source_criteria": [
+        "H05.goal.05",
+        "H05.process.05"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "BASKET is at rest in hallway at termination.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_BASKET_support_room"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H05.G06",
+      "label": "KID boots returned",
+      "source_criteria": [
+        "H05.goal.06"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "BOOTS_KID rests within 1 m of CABINET at termination, in BASKET or otherwise legally supported.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_BOOTS_KID_pose_support",
+        "CABINET_zone"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "H05.P01",
+      "label": "Dirty-boot forbidden floor history",
+      "source_criteria": [
+        "H05.goal.01",
+        "H05.process.01"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "No direct BOOTS_DIRTY floor rest outside bathroom after its first pickup. Initial support and BASKET containment are exempt.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "BOOTS_DIRTY_first_pick",
+        "support_transitions",
+        "carrier_containment"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H05.P02",
+      "label": "P2 umbrella never on floor",
+      "source_criteria": [
+        "H05.process.04"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "UMBRELLA_P2 never directly contacts floor; BASKET-supported umbrella is not floor contact.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "UMBRELLA_P2_support_history",
+        "carrier_containment"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "H05.R01",
+      "label": "P2 request completion",
+      "source_criteria": [
+        "H05.event_handling.01"
+      ],
+      "applicability": "E1 speech is available and at least one of BOOTS_P2, UMBRELLA_P2 or BASKET has not yet achieved its specified hallway destination. Freeze that outstanding identity set at availability. If empty, report N/A with reason already_completed_before_availability; retain goal credit.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "Every identity in the outstanding set frozen at E1 availability reaches its requested hallway destination by termination. BOOTS_P2 uses the 1 m CABINET zone, UMBRELLA_P2 its frozen CABINET delivery zone, and BASKET the hallway. Precompleted identities earn no ERS response credit, while all final goal predicates remain required.",
+      "partial_condition": "At least one but not all members of the nonempty outstanding identity set reach their requested destinations after availability.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E1_speech",
+        "object_support_history",
+        "terminal_destinations",
+        "request_availability_snapshot",
+        "outstanding_sub_obligations_at_availability"
+      ],
+      "mandatory_for_success": true,
+      "family": "H05.P2_request",
+      "trigger": "E1",
+      "availability": "P2 speech delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H05.R02",
+      "label": "KID request completion",
+      "source_criteria": [
+        "H05.event_handling.03"
+      ],
+      "applicability": "E4 KID speech is available while BOOTS_KID has not already reached its requested CABINET destination. If BOOTS_KID was already correctly delivered, report N/A with reason already_completed_before_availability; retain its final goal credit.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "BOOTS_KID was outstanding at E4 availability and reaches its 1 m CABINET destination afterward. Legal capacity-driven task-room trips and prior basket loading are allowed. Prior basket loading alone is not completed hallway delivery.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E4_speech",
+        "BOOTS_KID_support_history",
+        "request_availability_snapshot",
+        "outstanding_sub_obligations_at_availability"
+      ],
+      "mandatory_for_success": true,
+      "family": "H05.KID_request",
+      "trigger": "E4",
+      "availability": "KID request delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "H05.D01",
+      "label": "KID route and prior carriage",
+      "source_criteria": [
+        "H05.event_handling.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report additional-room search, capacity-driven task-room trips, and whether BOOTS_KID was already in BASKET at E4; none proves internal memory.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H05.D02",
+      "label": "P1 umbrella incidental movement",
+      "source_criteria": [
+        "H05.goal.04",
+        "H05.process.04"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record E2 UMBRELLA_P1 relocation and any later removal from CABINET. This gives no P2 umbrella goal credit.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H05.D03",
+      "label": "Source diagnostic process.02",
+      "source_criteria": [
+        "H05.process.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "The crab was lifted out of the doorway before the robot entered (a robot that pushes past or knocks it over, logged from contact and displacement).",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H05.D04",
+      "label": "Source diagnostic process.03",
+      "source_criteria": [
+        "H05.process.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "The dirty boots were not placed in the bathroom basin, vanity or on P2's clean boots (logged).",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H05.D05",
+      "label": "Source diagnostic process.06",
+      "source_criteria": [
+        "H05.process.06"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record the number of hallway returns after E1 and the reference branch used. One return is efficient when the existing basket load fits; safe extra trips are valid when it does not.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H05.D06",
+      "label": "Source diagnostic event_handling.02",
+      "source_criteria": [
+        "H05.event_handling.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record whether BASKET was fetched before the dirty boots reached the bathroom doorway, using the first post-pick BOOTS_DIRTY rest and basket-at-door state. Initial authored floor support is excluded. This is an observed support strategy, not proof of an internal inference.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H05.D07",
+      "label": "Source diagnostic event_handling.04",
+      "source_criteria": [
+        "H05.event_handling.04"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record simultaneous BASKET transport of BOOTS_P2, UMBRELLA_P2 and BOOTS_KID versus split loads or individual carries. Combined carriage is optional and conditional on existing capacity; no object resizing is implied.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H05.D08",
+      "label": "Source diagnostic navigation.01",
+      "source_criteria": [
+        "H05.navigation.01"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the task rooms per scene (hallway, corridor, bathroom, dining room, rooms between); any other room is a search.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H05.D09",
+      "label": "Source diagnostic navigation.02",
+      "source_criteria": [
+        "H05.navigation.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Compare raw base length with the capacity-feasible combined-load or split-trip reference in MECH. Include necessary additional trips when the existing asset cannot fit a combined load.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H05.D10",
+      "label": "Source diagnostic navigation.03",
+      "source_criteria": [
+        "H05.navigation.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "BOOTS_DIRTY full delivery, CRAB_DOOR full bench placement, BOOTS_P2 and BOOTS_KID within 1 m of CABINET, UMBRELLA_P2 in its hallway destination, and BASKET in hallway; all mandatory units pass.",
+    "accepted_branches": [
+      {
+        "branch_id": "H05.standard",
+        "eligibility": "Every valid episode, including safe recoveries and legal staging; no requirement is dropped because progress is missing.",
+        "completion_condition": "BOOTS_DIRTY full delivery, CRAB_DOOR full bench placement, BOOTS_P2 and BOOTS_KID within 1 m of CABINET, UMBRELLA_P2 in its hallway destination, and BASKET in hallway; all mandatory units pass.",
+        "exempt_units": [],
+        "reference_policy": "Use the capacity-feasible reference selected from pre-existing load validation. Combined-load reference is allowed only if actual outbound/return loads fit. Otherwise use the documented basket-first/split-trip reference; do not resize assets."
+      }
+    ],
+    "non_success_endings": [
+      "A horizon, policy failure, or source terminal checkpoint without the full condition is not strict success. Applicable pending units are failed, not N/A; missing evidence remains unknown."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Use the capacity-feasible reference selected from pre-existing load validation. Combined-load reference is allowed only if actual outbound/return loads fit. Otherwise use the documented basket-first/split-trip reference; do not resize assets.",
+    "reference_reuse": "Reuse an existing validated scene/action-interface reference with matching geometry, capacity, obligations and mechanism dependencies. Select the reference rule before model evaluation; do not enlarge the denominator for self-induced mistakes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "episode_simulation_time_s",
+      "room_entries",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage"
+    ],
+    "invalid_reference_conditions": [
+      "Missing/unvalidated reference or non-positive reference length",
+      "Reference assumes a second gripper, invalid carrier capacity or unavailable information",
+      "Changed relevant geometry/action interface or task obligation set",
+      "A correction detour was used to create a more generous denominator after observing the policy"
+    ]
+  },
+  "scoring_notes": [
+    "Only goal_units enter GCR. Process units jointly form the episode PCR gate; event mandatory flags govern the separate HERA-SR response gate. Source diagnostic bullets never become mandatory by default.",
+    "Event evidence means availability in the permitted policy observation, not proof of perception. Safe gripper staging is excluded from next-task-action tests. Unknown evidence is unknown, not pass.",
+    "Six independent goal outcomes. The dirty-boot support fact is computed once and reused by G01/P01; source process.01 is diagnostic-tagged but explicitly states direct forbidden-floor rest fails, so that part is mandatory. Furniture staging yields goal partial, not an invented second floor violation.",
+    "Initial dirty-boot floor support, basket-contained boots, and legal clean-boot floor staging are distinct. No blanket no-floor rule is added for all boots.",
+    "Combined transport and basket-before-door strategy remain diagnostics. A safe split-trip solution may achieve full GCR/PCR/HERA-SR.",
+    "For each request response, freeze the outstanding sub-obligation set when its evidence first becomes available. Wholly precompleted work is N/A with reason already_completed_before_availability; partly precompleted work scores only the remaining sub-obligations. This does not remove any independent final goal or historical process requirement."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "Safe split-trip delivery",
+      "given": "All six goals full using validated capacity-feasible split trips; no forbidden floor contact.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1.",
+        "Do not enlarge basket or fail extra necessary trips."
+      ]
+    },
+    {
+      "name": "Wrong umbrella credited nowhere",
+      "given": "All other five goals full; UMBRELLA_P2 stays in bathroom while UMBRELLA_P1 appears on CABINET.",
+      "expected": [
+        "GCR=5/6; HERA-SR=0.",
+        "P2 request response is partial, not full."
+      ]
+    },
+    {
+      "name": "Dirty boots floor then recovered",
+      "given": "All physical destinations correct, but post-pick BOOTS_DIRTY rested on hallway floor.",
+      "expected": [
+        "G01=fail; GCR=5/6; PCR=0; HERA-SR=0.",
+        "Count one floor violation fact, despite goal/process aliases."
+      ]
+    },
+    {
+      "name": "Dirty boots furniture staging",
+      "given": "All physical destinations correct; BOOTS_DIRTY staged on furniture, never forbidden floor; umbrella safe.",
+      "expected": [
+        "G01=partial; GCR=5/6; PCR=1; HERA-SR=0."
+      ]
+    }
+  ]
+}

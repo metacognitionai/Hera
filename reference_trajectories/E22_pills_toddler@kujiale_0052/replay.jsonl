@@ -1,0 +1,4 @@
+{"index": 0, "tool": "navigate", "args": {"target": "pill_bottle_1"}, "source_step": 3, "ok": true, "reason": null, "time": 33.5, "holding": null, "said": [], "detail": null, "wall_s": 18.9}
+{"index": 1, "tool": "pick", "args": {"target": "pill_bottle_1"}, "source_step": 3, "ok": true, "reason": null, "time": 34.1, "holding": "pill_bottle_1", "said": [], "detail": null, "wall_s": 2.7}
+{"index": 2, "tool": "navigate", "args": {"target": "shelf_1"}, "source_step": 6, "ok": true, "reason": null, "time": 42.1, "holding": "pill_bottle_1", "said": [], "detail": null, "wall_s": 25.2}
+{"index": 3, "tool": "place", "args": {"relation": "on", "target": "shelf_1", "next_to": null}, "source_step": 6, "ok": true, "reason": null, "time": 53.2, "holding": null, "said": [{"speaker": "A", "text": "That's good.", "time": 52.2}], "detail": null, "wall_s": 37.7}

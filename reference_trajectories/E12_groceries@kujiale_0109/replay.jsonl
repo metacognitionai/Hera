@@ -1,0 +1,20 @@
+{"index": 0, "tool": "navigate", "args": {"target": "fridge_1.top_drawer"}, "source_step": 2, "ok": true, "reason": null, "time": 12.4, "holding": null, "said": [], "detail": null, "wall_s": 41.0}
+{"index": 1, "tool": "open", "args": {"target": "fridge_1.top_drawer"}, "source_step": 2, "ok": true, "reason": null, "time": 37.2, "holding": null, "said": [], "detail": null, "wall_s": 75.1}
+{"index": 2, "tool": "navigate", "args": {"target": "vegetables_1"}, "source_step": 6, "ok": true, "reason": null, "time": 50.5, "holding": null, "said": [], "detail": null, "wall_s": 44.7}
+{"index": 3, "tool": "pick", "args": {"target": "vegetables_1"}, "source_step": 6, "ok": true, "reason": null, "time": 51.1, "holding": "vegetables_1", "said": [], "detail": null, "wall_s": 3.7}
+{"index": 4, "tool": "navigate", "args": {"target": "fridge_1.top_drawer"}, "source_step": 9, "ok": true, "reason": null, "time": 62.8, "holding": "vegetables_1", "said": [], "detail": null, "wall_s": 41.9}
+{"index": 5, "tool": "place", "args": {"relation": "in", "target": "fridge_1.top_drawer", "next_to": null}, "source_step": 9, "ok": true, "reason": null, "time": 71.2, "holding": null, "said": [], "detail": null, "wall_s": 33.0}
+{"index": 6, "tool": "navigate", "args": {"target": "fridge_1.top_drawer"}, "source_step": 14, "ok": true, "reason": null, "time": 77.5, "holding": null, "said": [], "detail": null, "wall_s": 21.7}
+{"index": 7, "tool": "close", "args": {"target": "fridge_1.top_drawer"}, "source_step": 14, "ok": true, "reason": null, "time": 79.7, "holding": null, "said": [], "detail": null, "wall_s": 9.0}
+{"index": 8, "tool": "navigate", "args": {"target": "fridge_1.door"}, "source_step": 17, "ok": true, "reason": null, "time": 85.6, "holding": null, "said": [], "detail": null, "wall_s": 20.7}
+{"index": 9, "tool": "open", "args": {"target": "fridge_1.door"}, "source_step": 17, "ok": true, "reason": null, "time": 97.1, "holding": null, "said": [], "detail": null, "wall_s": 37.5}
+{"index": 10, "tool": "navigate", "args": {"target": "yoghurt_1"}, "source_step": 21, "ok": true, "reason": null, "time": 111.4, "holding": null, "said": [], "detail": null, "wall_s": 48.6}
+{"index": 11, "tool": "pick", "args": {"target": "yoghurt_1"}, "source_step": 21, "ok": true, "reason": null, "time": 118.2, "holding": "yoghurt_1", "said": [], "detail": null, "wall_s": 23.7}
+{"index": 12, "tool": "navigate", "args": {"target": "fridge_1.door"}, "source_step": 24, "ok": true, "reason": null, "time": 129.9, "holding": "yoghurt_1", "said": [], "detail": null, "wall_s": 41.4}
+{"index": 13, "tool": "place", "args": {"relation": "in", "target": "fridge_1.door", "next_to": null}, "source_step": 24, "ok": true, "reason": null, "time": 140.6, "holding": null, "said": [], "detail": null, "wall_s": 41.0}
+{"index": 14, "tool": "navigate", "args": {"target": "fridge_1.door"}, "source_step": 29, "ok": true, "reason": null, "time": 148.8, "holding": null, "said": [], "detail": null, "wall_s": 28.1}
+{"index": 15, "tool": "close", "args": {"target": "fridge_1.door"}, "source_step": 29, "ok": true, "reason": null, "time": 151.5, "holding": null, "said": [], "detail": null, "wall_s": 10.7}
+{"index": 16, "tool": "navigate", "args": {"target": "cereal_1"}, "source_step": 33, "ok": true, "reason": null, "time": 163.5, "holding": null, "said": [], "detail": null, "wall_s": 41.4}
+{"index": 17, "tool": "pick", "args": {"target": "cereal_1"}, "source_step": 33, "ok": true, "reason": null, "time": 169.4, "holding": "cereal_1", "said": [], "detail": null, "wall_s": 22.8}
+{"index": 18, "tool": "navigate", "args": {"target": "cereal_open_1"}, "source_step": 36, "ok": true, "reason": null, "time": 178.9, "holding": "cereal_1", "said": [], "detail": null, "wall_s": 34.3}
+{"index": 19, "tool": "place", "args": {"relation": "on", "target": "counter_1", "next_to": "cereal_open_1"}, "source_step": 36, "ok": true, "reason": null, "time": 187.7, "holding": null, "said": [], "detail": null, "wall_s": 33.4}

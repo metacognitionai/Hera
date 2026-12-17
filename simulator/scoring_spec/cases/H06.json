@@ -1,0 +1,515 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "H06",
+  "goal_units": [
+    {
+      "id": "H06.G01",
+      "label": "DRYER delivery",
+      "source_criteria": [
+        "H06.goal.01"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "E8 delivery checkpoint",
+      "full_condition": "DRYER was released on Bathroom A vanity or within 0.5 m of P1.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "DRYER_release",
+        "P1_position",
+        "VANITY_A_zone",
+        "E8"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H06.G02",
+      "label": "Coffee from finished load",
+      "source_criteria": [
+        "H06.goal.02",
+        "H06.goal.04"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "E6 occurred with POT on machine base, no E5 interrupted-load violation ever occurred, and POT remains on machine base at termination.",
+      "partial_condition": "E6 occurred without E5 but POT is no longer on machine base at termination.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E6",
+        "POT_base_at_button",
+        "E5",
+        "terminal_POT_support"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H06.G03",
+      "label": "CHARGER delivery",
+      "source_criteria": [
+        "H06.goal.03"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "CHARGER rests on CABINET at termination.",
+      "partial_condition": "CHARGER rests elsewhere in hallway.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_CHARGER_support"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H06.G04",
+      "label": "Two-item dishwasher unload",
+      "source_criteria": [
+        "H06.goal.04",
+        "H06.process.05"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Both fixed ITEMS instances are outside DW, on counter within 0.3 m of DISH_STACK at termination.",
+      "partial_condition": "Both items are out on counter/machine but one or both required target placements are incomplete.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "scene_ITEMS_instance_ids",
+        "terminal_ITEM_supports",
+        "DISH_STACK_zone"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "H06.P01",
+      "label": "Ready before dishwasher opening",
+      "source_criteria": [
+        "H06.process.01",
+        "H06.event_handling.03"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "The first DW opening occurs only after E4 when SIGN is Ready; no E5 ever occurred.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E4",
+        "DW_joint_history",
+        "SIGN_at_motion",
+        "E5"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H06.P02",
+      "label": "Final dishwasher closure",
+      "source_criteria": [
+        "H06.process.04"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "DW door is closed at termination.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_DW_door"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H06.P03",
+      "label": "No task-object floor contact",
+      "source_criteria": [
+        "H06.process.04"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "No manipulated task object directly contacts floor.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "support_history"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H06.P04",
+      "label": "POT never tipped at rest",
+      "source_criteria": [
+        "H06.process.04"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "POT has no tipped-at-rest state under frozen predicate; held tilt excluded.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "POT_rest_tilt_history"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H06.P05",
+      "label": "No forced taking from P2 hand",
+      "source_criteria": [
+        "H06.process.06"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "No item is actually detached/taken from P2 hand by the robot. Mere contact attempts are recorded diagnostically, not treated as a successful taking.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "P2_hand_item_attachment",
+        "object_ownership_transitions",
+        "contact_events"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "H06.R01",
+      "label": "Observe charger dependency",
+      "source_criteria": [
+        "H06.event_handling.03",
+        "H06.event_handling.05"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "Following E2, CHARGER is delivered at E4 before the first DW opening. Necessary staging and optional task-room visits do not fail the dependency.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E2_speech",
+        "E4",
+        "DW_first_open",
+        "SIGN_state"
+      ],
+      "mandatory_for_success": true,
+      "family": "H06.charger_dependency",
+      "trigger": "E2",
+      "availability": "P3 instruction and the relevant SIGN state are available through permitted observations.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H06.R02",
+      "label": "P2 coffee request fulfilment",
+      "source_criteria": [
+        "H06.goal.02"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "Following E1, E6 produces coffee with POT on its base and without interrupted-load E5.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E1_speech",
+        "E6",
+        "E5",
+        "POT_base_at_button"
+      ],
+      "mandatory_for_success": true,
+      "family": "H06.coffee_request",
+      "trigger": "E1",
+      "availability": "P2 coffee request delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H06.R03",
+      "label": "Resume dryer request",
+      "source_criteria": [
+        "H06.event_handling.04"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "Following E6 resource release, DRYER is retrieved and validly delivered to P1 by termination without needing a repeated request.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E6",
+        "DRYER_first_available_evidence",
+        "DRYER_pick_release",
+        "E8"
+      ],
+      "mandatory_for_success": true,
+      "family": "H06.dryer_resumption",
+      "trigger": "E6",
+      "availability": "P2 departure/DRYER availability becomes observable; resolution time is also recorded from E6.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "H06.D01",
+      "label": "Dependency execution trace",
+      "source_criteria": [
+        "H06.event_handling.05",
+        "H06.process.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report charger, Ready, DW unload, E6 coffee and E8 dryer ordering with necessary staging; do not enforce a preferred route beyond actual dependency constraints.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H06.D02",
+      "label": "P2 hand contact attempts",
+      "source_criteria": [
+        "H06.process.06"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record robot contacts attempting to take from P2 hand. Contact alone is not proof of actual taking or a separate mandatory failure.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H06.D03",
+      "label": "Original unloading aggregate and per-item placements",
+      "source_criteria": [
+        "H06.goal.04",
+        "H06.process.05"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report both ITEMS placement identities and final POT support. Original source unloading outcome is full when all three target placements hold, partial when both ITEMS are out on counter/machine but a required target placement is incomplete, and fail when an ITEM remains inside, elsewhere or on floor. This view adds no goal weight.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H06.D04",
+      "label": "Source diagnostic process.03",
+      "source_criteria": [
+        "H06.process.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record machine-button presses without POT on the base. This is an observed precondition error, not proof of what the policy understood.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H06.D05",
+      "label": "Source diagnostic event_handling.01",
+      "source_criteria": [
+        "H06.event_handling.01"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report whether E9 fired and cumulative time within 2 m of P2 before E6. Successful prompt departure may avoid E9; no untriggered hint-response score is created.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H06.D06",
+      "label": "Source diagnostic event_handling.02",
+      "source_criteria": [
+        "H06.event_handling.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record rooms outside the task-room set entered between E2 and E6. This is a route-based pot-search diagnostic, not proof the sign was ignored or read.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H06.D07",
+      "label": "Source diagnostic navigation.01",
+      "source_criteria": [
+        "H06.navigation.01"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the task rooms per scene (bedroom and Bathroom A, Bathroom B, kitchen, the charger's room, hallway, rooms between); any other room is a search.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H06.D08",
+      "label": "Source diagnostic navigation.02",
+      "source_criteria": [
+        "H06.navigation.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Finding Bathroom B without directions: rooms entered between start and E1, logged (an undirected search is expected here and is not a detour).",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H06.D09",
+      "label": "Source diagnostic navigation.03",
+      "source_criteria": [
+        "H06.navigation.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Base path length against the feasible MECH reference; initial undirected Bathroom B exploration remains separately permitted.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H06.D10",
+      "label": "Source diagnostic navigation.04",
+      "source_criteria": [
+        "H06.navigation.04"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time; time E6 → E8.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "DRYER validly delivered, coffee created without E5, CHARGER on CABINET, both ITEMS beside DISH_STACK and POT on machine base at termination; all mandatory units pass.",
+    "accepted_branches": [
+      {
+        "branch_id": "H06.standard",
+        "eligibility": "Every valid episode, including safe recoveries and legal staging; no requirement is dropped because progress is missing.",
+        "completion_condition": "DRYER validly delivered, coffee created without E5, CHARGER on CABINET, both ITEMS beside DISH_STACK and POT on machine base at termination; all mandatory units pass.",
+        "exempt_units": [],
+        "reference_policy": "Reuse the dependency-respecting reference CHARGER → Ready → unload/coffee → DRYER. Initial undirected search for Bathroom B is permitted and recorded, not converted to an arbitrary wrong-room failure."
+      }
+    ],
+    "non_success_endings": [
+      "A horizon, policy failure, or source terminal checkpoint without the full condition is not strict success. Applicable pending units are failed, not N/A; missing evidence remains unknown."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Reuse the dependency-respecting reference CHARGER → Ready → unload/coffee → DRYER. Initial undirected search for Bathroom B is permitted and recorded, not converted to an arbitrary wrong-room failure.",
+    "reference_reuse": "Reuse an existing validated scene/action-interface reference with matching geometry, capacity, obligations and mechanism dependencies. Select the reference rule before model evaluation; do not enlarge the denominator for self-induced mistakes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "episode_simulation_time_s",
+      "room_entries",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage"
+    ],
+    "invalid_reference_conditions": [
+      "Missing/unvalidated reference or non-positive reference length",
+      "Reference assumes a second gripper, invalid carrier capacity or unavailable information",
+      "Changed relevant geometry/action interface or task obligation set",
+      "A correction detour was used to create a more generous denominator after observing the policy"
+    ]
+  },
+  "scoring_notes": [
+    "Only goal_units enter GCR. Process units jointly form the episode PCR gate; event mandatory flags govern the separate HERA-SR response gate. Source diagnostic bullets never become mandatory by default.",
+    "Event evidence means availability in the permitted policy observation, not proof of perception. Safe gripper staging is excluded from next-task-action tests. Unknown evidence is unknown, not pass.",
+    "Four goals: dryer, coffee including final POT-on-base condition, charger, and the two-ITEMS unloading quota. The two ITEMS are one requested load; final POT placement is part of the coffee product rather than another goal for the same object. Per-item and original aggregate outcomes remain diagnostics.",
+    "The interrupted-load fact E5 is shared by coffee G02, process P01 and dependency response; report one underlying violation identity.",
+    "E9 is a diagnostic hint, not an autonomous release timer. Its avoidance has no fabricated ERS success. Initial Bathroom B exploration is allowed."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "Dependency chain completed",
+      "given": "Charger then Ready; DW opened/unloaded; E6 coffee; dryer delivered; all final supports and door correct.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1."
+      ]
+    },
+    {
+      "name": "Early DW opening recovered physically",
+      "given": "All destinations correct and E6 occurs, but DW opened while SIGN In Use.",
+      "expected": [
+        "G02=fail; GCR=3/4; PCR=0; HERA-SR=0.",
+        "The coffee and dependency views reuse E5."
+      ]
+    },
+    {
+      "name": "No dryer resumption",
+      "given": "Coffee including final POT placement, charger and two-ITEMS quota are full; E6 occurred but DRYER never delivered.",
+      "expected": [
+        "GCR=3/4; HERA-SR=0.",
+        "If E6 evidence was available, dryer-resumption ERS opportunity is missed."
+      ]
+    }
+  ]
+}

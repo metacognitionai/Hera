@@ -1,0 +1,7 @@
+{"index": 0, "tool": "navigate", "args": {"target": "cooktop_1"}, "source_step": 2, "ok": true, "reason": null, "time": 12.7, "holding": null, "said": [], "detail": null, "wall_s": 34.4}
+{"index": 1, "tool": "turn_off", "args": {"target": "cooktop_1"}, "source_step": 2, "ok": true, "reason": null, "time": 13.7, "holding": null, "said": [], "detail": null, "wall_s": 4.1}
+{"index": 2, "tool": "navigate", "args": {"target": "pan_lid_1"}, "source_step": 7, "ok": true, "reason": null, "time": 21.8, "holding": null, "said": [], "detail": null, "wall_s": 22.2}
+{"index": 3, "tool": "pick", "args": {"target": "pan_lid_1"}, "source_step": 7, "ok": true, "reason": null, "time": 22.4, "holding": "pan_lid_1", "said": [], "detail": null, "wall_s": 4.2}
+{"index": 4, "tool": "navigate", "args": {"target": "frying_pan_1"}, "source_step": 11, "ok": true, "reason": null, "time": 30.0, "holding": "pan_lid_1", "said": [], "detail": null, "wall_s": 22.9}
+{"index": 5, "tool": "place", "args": {"relation": "on", "target": "frying_pan_1", "next_to": null}, "source_step": 11, "ok": true, "reason": null, "time": 37.8, "holding": null, "said": [], "detail": null, "wall_s": 27.0}
+{"index": 6, "tool": "wait", "args": {"seconds": 11.0}, "source_step": 14, "ok": true, "reason": null, "time": 48.8, "holding": null, "said": [], "detail": null, "wall_s": 32.0}

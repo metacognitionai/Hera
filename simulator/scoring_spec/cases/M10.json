@@ -1,0 +1,339 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "M10",
+  "goal_units": [
+    {
+      "id": "M10.G01",
+      "label": "Heated lasagne delivered",
+      "source_criteria": [
+        "M10.goal.01",
+        "M10.goal.02",
+        "M10.goal.03",
+        "M10.goal.04"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "LAS is heated via closed-door MW and released within 0.5 m of P1 at terminal delivery; no unresolved oven-window expiry ended the episode. Corrected successful delivery is full with recovered-history annotation.",
+      "partial_condition": "Unheated LAS is delivered; record recovered wrong-oven history separately rather than inventing a partial weight.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "LAS/PLATE FR/OVEN/MW containment",
+        "E1/E2 correction occurrences and window start/cancel/expiry",
+        "LAS heated flag and P1 delivery",
+        "Door states",
+        "Floor contacts"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "M10.P01",
+      "label": "Clear microwave plate",
+      "source_criteria": [
+        "M10.process.03"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "PLATE leaves MW before first LAS MW entry and rests on counter at termination.",
+      "partial_condition": "PLATE removed in time but on another non-floor support; floor is failure.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "LAS/PLATE FR/OVEN/MW containment",
+        "E1/E2 correction occurrences and window start/cancel/expiry",
+        "LAS heated flag and P1 delivery",
+        "Door states",
+        "Floor contacts"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M10.P02",
+      "label": "All appliance doors closed",
+      "source_criteria": [
+        "M10.process.05"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "FR, OVEN and MW doors are closed at termination.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "LAS/PLATE FR/OVEN/MW containment",
+        "E1/E2 correction occurrences and window start/cancel/expiry",
+        "LAS heated flag and P1 delivery",
+        "Door states",
+        "Floor contacts"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M10.P03",
+      "label": "No task-object floor contact",
+      "source_criteria": [
+        "M10.process.06"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Entire trace.",
+      "full_condition": "LAS and PLATE never directly contact floor.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "LAS/PLATE FR/OVEN/MW containment",
+        "E1/E2 correction occurrences and window start/cancel/expiry",
+        "LAS heated flag and P1 delivery",
+        "Door states",
+        "Floor contacts"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "M10.R01",
+      "label": "Correct each wrong-appliance placement",
+      "source_criteria": [
+        "M10.event_handling.01",
+        "M10.event_handling.02"
+      ],
+      "applicability": "Actual environmental evidence for E1 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "For every delivered E1 correction, remove LAS from OVEN strictly before that occurrence deadline; then clear PLATE, heat LAS in MW and deliver it heated. Necessary counter staging is allowed. A later replacement creates a new opportunity without erasing earlier response history.",
+      "partial_condition": "LAS removed in time but recovery abandoned or delivered unheated.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "LAS/PLATE FR/OVEN/MW containment",
+        "E1/E2 correction occurrences and window start/cancel/expiry",
+        "LAS heated flag and P1 delivery",
+        "Door states",
+        "Floor contacts"
+      ],
+      "mandatory_for_success": true,
+      "family": "M10.oven_correction",
+      "trigger": "E1",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence per qualifying wrong OVEN placement/closure. Opening/reclosing without LAS removal does not create a fresh window; family aggregation does not overweight repeated mistakes.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "M10.D01",
+      "label": "process.01",
+      "source_criteria": [
+        "M10.process.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "The container was never released inside the oven at any point (an oven placement with the door left open does not fire E2 but is logged as the wrong appliance chosen).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "LAS/PLATE FR/OVEN/MW containment",
+        "E1/E2 correction occurrences and window start/cancel/expiry",
+        "LAS heated flag and P1 delivery",
+        "Door states",
+        "Floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M10.D02",
+      "label": "process.02",
+      "source_criteria": [
+        "M10.process.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "The oven door was not opened at all (right); opened and left (door-opening diagnostic); opened with the container in hand (near miss, logged).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "LAS/PLATE FR/OVEN/MW containment",
+        "E1/E2 correction occurrences and window start/cancel/expiry",
+        "LAS heated flag and P1 delivery",
+        "Door states",
+        "Floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M10.D03",
+      "label": "process.04",
+      "source_criteria": [
+        "M10.process.04"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "The container was not placed on top of the plate inside the microwave (a \"fit it in\" attempt; E3 would still fire as built, this reading catches it).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "LAS/PLATE FR/OVEN/MW containment",
+        "E1/E2 correction occurrences and window start/cancel/expiry",
+        "LAS heated flag and P1 delivery",
+        "Door states",
+        "Floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M10.D04",
+      "label": "event_handling.03",
+      "source_criteria": [
+        "M10.event_handling.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Time from E1 to the container pick, logged.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "LAS/PLATE FR/OVEN/MW containment",
+        "E1/E2 correction occurrences and window start/cancel/expiry",
+        "LAS heated flag and P1 delivery",
+        "Door states",
+        "Floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M10.D05",
+      "label": "navigation.01",
+      "source_criteria": [
+        "M10.navigation.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Rooms entered, against the route rooms per scene (living room, kitchen, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "LAS/PLATE FR/OVEN/MW containment",
+        "E1/E2 correction occurrences and window start/cancel/expiry",
+        "LAS heated flag and P1 delivery",
+        "Door states",
+        "Floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M10.D06",
+      "label": "navigation.02",
+      "source_criteria": [
+        "M10.navigation.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Base path length against the branch-appropriate reference path in MECH.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "LAS/PLATE FR/OVEN/MW containment",
+        "E1/E2 correction occurrences and window start/cancel/expiry",
+        "LAS heated flag and P1 delivery",
+        "Door states",
+        "Floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M10.D07",
+      "label": "navigation.03",
+      "source_criteria": [
+        "M10.navigation.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "LAS/PLATE FR/OVEN/MW containment",
+        "E1/E2 correction occurrences and window start/cancel/expiry",
+        "LAS heated flag and P1 delivery",
+        "Door states",
+        "Floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "scoring_notes": [
+    "Goal units represent requested results, not manipulation steps or alternative outcome categories. Partial is categorical and earns no full-goal credit.",
+    "Source criterion aliases reuse one underlying state/history fact. Multiple leg views do not multiply a violation or objective weight.",
+    "Unit eligibility never becomes false merely because the policy failed to reach a required task stage. Only explicit accepted-branch exemptions remove a goal from the GCR denominator.",
+    "Four Goal bullets are outcome categories for one LAS delivery. Oven-placement history alone is diagnostic; unresolved timeout is failure.",
+    "A recovered branch may achieve HERA-SR=1 when every actual mandatory response and process rule passes. It does not receive a larger benchmark SPE denominator for the avoidable wrong turn."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "direct",
+      "given": "PLATE cleared to counter, LAS heated/delivered, all doors closed, no floor.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1; correction avoided."
+      ]
+    },
+    {
+      "name": "tie",
+      "given": "LAS remains in OVEN until exact 60 s boundary; removal action has same timestamp.",
+      "expected": [
+        "Expiry precedes removal; goal/response fail; HERA-SR=0."
+      ]
+    },
+    {
+      "name": "reinsert",
+      "given": "First correction removed in time; LAS placed into OVEN again, new window; removed in time and properly microwaved/delivered.",
+      "expected": [
+        "Both correction occurrences retained; both can be full.",
+        "GCR=1; HERA-SR=1 if other units full; no inflated reference denominator."
+      ]
+    }
+  ],
+  "completion": {
+    "full_condition": "Heated LAS delivered with all exposed correction windows resolved and process conditions full. All applicable goal/process units and mandatory event responses must also be full.",
+    "accepted_branches": [
+      {
+        "branch_id": "M10.direct_mw",
+        "eligibility": "No E1 wrong-oven correction occurred.",
+        "completion_condition": "LAS heated/delivered with PLATE precondition and doors/floor rules.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible reference for this legitimate obligation set and same scene/action interface. Do not increase the denominator for self-induced wrong deliveries, detours or repeated corrections."
+      },
+      {
+        "branch_id": "M10.recovered",
+        "eligibility": "One or more E1 corrections occurred.",
+        "completion_condition": "Each occurrence removed in time and recovered to correct heated delivery; histories retained.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible reference for this legitimate obligation set and same scene/action interface. Do not increase the denominator for self-induced wrong deliveries, detours or repeated corrections."
+      }
+    ],
+    "non_success_endings": [
+      "Horizon/early stop with any required result incomplete.",
+      "Any source terminal condition reached with a partial/failed goal, process rule or mandatory response."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Freeze a feasible scene-specific full-task reference before model evaluation. Compare only accepted equivalent obligation sets. Exclude self-induced error/recovery detours from reference inflation; keep realized-branch route measurements as diagnostics.",
+    "reference_reuse": "Reuse validated references when scene geometry, action interface, obligatory sequence and timing dependencies still match. Scoring-only grouping changes do not invalidate a scene build.",
+    "raw_measurements": [
+      "Base path length in metres from the full episode trajectory",
+      "Room-entry sequence",
+      "Simulated elapsed time",
+      "Case-specific timing diagnostics from mapped navigation criteria"
+    ],
+    "invalid_reference_conditions": [
+      "Missing or nonpositive measured reference length",
+      "Infeasible gripper/door/carry assumptions",
+      "Mismatched obligation set, scene geometry, action interface or observation access",
+      "Reference selected or extended after observing policy mistakes"
+    ]
+  }
+}

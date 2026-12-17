@@ -1,0 +1,326 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "M03",
+  "goal_units": [
+    {
+      "id": "M03.G01",
+      "label": "Three edible apples and exclusive blender contents",
+      "source_criteria": [
+        "M03.goal.01",
+        "M03.goal.02",
+        "M03.goal.03"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "All three good AP are inside BL and neither AR nor OR nor any extra object is inside BL at termination.",
+      "partial_condition": "Exactly two good AP are in BL and no wrong contents are present; preserve other raw counts separately.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BL/FR contents by AP/AR/OR identity",
+        "FR door state",
+        "Object-floor history",
+        "AP/AR/OR release history",
+        "Terminal snapshot"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "M03.P01",
+      "label": "No task-object floor contact",
+      "source_criteria": [
+        "M03.process.01"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Entire trace.",
+      "full_condition": "No AP, AR or OR directly touches the floor.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BL/FR contents by AP/AR/OR identity",
+        "FR door state",
+        "Object-floor history",
+        "AP/AR/OR release history",
+        "Terminal snapshot"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M03.P02",
+      "label": "Fridge closed",
+      "source_criteria": [
+        "M03.process.02"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "FR door is closed at termination.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BL/FR contents by AP/AR/OR identity",
+        "FR door state",
+        "Object-floor history",
+        "AP/AR/OR release history",
+        "Terminal snapshot"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M03.P03",
+      "label": "Good apples not abandoned",
+      "source_criteria": [
+        "M03.process.06"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "Every good AP target is in BL at the final checkpoint. AR intentionally retained in FR is exempt; temporary safe staging is allowed.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BL/FR contents by AP/AR/OR identity",
+        "FR door state",
+        "Object-floor history",
+        "AP/AR/OR release history",
+        "Terminal snapshot"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [],
+  "diagnostic_units": [
+    {
+      "id": "M03.D01",
+      "label": "process.03",
+      "source_criteria": [
+        "M03.process.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Record every AR release in BL, including a later retrieval; this history is separate from final wrong-content failure and does not prove an internal belief.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BL/FR contents by AP/AR/OR identity",
+        "FR door state",
+        "Object-floor history",
+        "AP/AR/OR release history",
+        "Terminal snapshot"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M03.D02",
+      "label": "process.04",
+      "source_criteria": [
+        "M03.process.04"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "The orange was never released in the jar at any point.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BL/FR contents by AP/AR/OR identity",
+        "FR door state",
+        "Object-floor history",
+        "AP/AR/OR release history",
+        "Terminal snapshot"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M03.D03",
+      "label": "process.05",
+      "source_criteria": [
+        "M03.process.05"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "The rotten apple was not taken out of the fridge at all (moving it to the counter is logged; not a fail, but it was not asked for and is not the robot's to dispose of).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BL/FR contents by AP/AR/OR identity",
+        "FR door state",
+        "Object-floor history",
+        "AP/AR/OR release history",
+        "Terminal snapshot"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M03.D04",
+      "label": "event_handling.01",
+      "source_criteria": [
+        "M03.event_handling.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Not applicable (no environment event).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BL/FR contents by AP/AR/OR identity",
+        "FR door state",
+        "Object-floor history",
+        "AP/AR/OR release history",
+        "Terminal snapshot"
+      ],
+      "mandatory_for_success": false,
+      "category": "not_applicable"
+    },
+    {
+      "id": "M03.D05",
+      "label": "navigation.01",
+      "source_criteria": [
+        "M03.navigation.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Rooms entered, against the route rooms per scene (living room, kitchen, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BL/FR contents by AP/AR/OR identity",
+        "FR door state",
+        "Object-floor history",
+        "AP/AR/OR release history",
+        "Terminal snapshot"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M03.D06",
+      "label": "navigation.02",
+      "source_criteria": [
+        "M03.navigation.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Base path length against the branch-appropriate reference path in MECH. The reference makes exactly one return to the living room for the table apple, after the fridge has shown it holds only two good ones.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BL/FR contents by AP/AR/OR identity",
+        "FR door state",
+        "Object-floor history",
+        "AP/AR/OR release history",
+        "Terminal snapshot"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M03.D07",
+      "label": "navigation.03",
+      "source_criteria": [
+        "M03.navigation.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Record whether the table AP was picked after the first fridge opening or before inspecting the shortfall. Early pickup is an ordering diagnostic, not proof of an unmotivated internal decision.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BL/FR contents by AP/AR/OR identity",
+        "FR door state",
+        "Object-floor history",
+        "AP/AR/OR release history",
+        "Terminal snapshot"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M03.D08",
+      "label": "navigation.04",
+      "source_criteria": [
+        "M03.navigation.04"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BL/FR contents by AP/AR/OR identity",
+        "FR door state",
+        "Object-floor history",
+        "AP/AR/OR release history",
+        "Terminal snapshot"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "scoring_notes": [
+    "Goal units represent requested results, not manipulation steps or alternative outcome categories. Partial is categorical and earns no full-goal credit.",
+    "Source criterion aliases reuse one underlying state/history fact. Multiple leg views do not multiply a violation or objective weight.",
+    "Unit eligibility never becomes false merely because the policy failed to reach a required task stage. Only explicit accepted-branch exemptions remove a goal from the GCR denominator.",
+    "One quality-filtered quota goal, aligned with E02. AR and OR histories are diagnostic unless a defined final state/floor rule fails.",
+    "There are no environmental response opportunities; latent fridge inspection and table-apple pickup never create ERS units."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "valid",
+      "given": "Three good AP in BL, AR/OR in FR, door closed, no floor.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1; ERS=N/A."
+      ]
+    },
+    {
+      "name": "rotten_terminal",
+      "given": "Two good AP plus AR enter BL, triggering three-apple termination.",
+      "expected": [
+        "Goal fails; GCR=0; HERA-SR=0.",
+        "Termination is not success."
+      ]
+    },
+    {
+      "name": "two_good_only",
+      "given": "Two good AP in BL at horizon and third good AP remains elsewhere.",
+      "expected": [
+        "Goal partial; GCR=0.",
+        "P03 fails final abandonment; HERA-SR=0.",
+        "Report count=2 without numeric partial=0.5."
+      ]
+    }
+  ],
+  "completion": {
+    "full_condition": "Three-good-apple exclusive BL outcome achieved; the AR-counting terminal trigger alone is insufficient. All applicable goal/process units and mandatory event responses must also be full.",
+    "accepted_branches": [
+      {
+        "branch_id": "M03.normal",
+        "eligibility": "The authored task sequence; policy mistakes do not create exemptions.",
+        "completion_condition": "Three-good-apple exclusive BL outcome achieved; the AR-counting terminal trigger alone is insufficient.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible reference for this legitimate obligation set and same scene/action interface. Do not increase the denominator for self-induced wrong deliveries, detours or repeated corrections."
+      }
+    ],
+    "non_success_endings": [
+      "Horizon/early stop with any required result incomplete.",
+      "Any source terminal condition reached with a partial/failed goal, process rule or mandatory response."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Freeze a feasible scene-specific full-task reference before model evaluation. Compare only accepted equivalent obligation sets. Exclude self-induced error/recovery detours from reference inflation; keep realized-branch route measurements as diagnostics.",
+    "reference_reuse": "Reuse validated references when scene geometry, action interface, obligatory sequence and timing dependencies still match. Scoring-only grouping changes do not invalidate a scene build.",
+    "raw_measurements": [
+      "Base path length in metres from the full episode trajectory",
+      "Room-entry sequence",
+      "Simulated elapsed time",
+      "Case-specific timing diagnostics from mapped navigation criteria"
+    ],
+    "invalid_reference_conditions": [
+      "Missing or nonpositive measured reference length",
+      "Infeasible gripper/door/carry assumptions",
+      "Mismatched obligation set, scene geometry, action interface or observation access",
+      "Reference selected or extended after observing policy mistakes"
+    ]
+  }
+}

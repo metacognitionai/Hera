@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hera-eval"
+version = "1.0.0"
+description = "Evaluation of agents on HERA, the Household Event-Driven Reasoning and Action benchmark"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.12"
+dependencies = []          # hera_eval itself uses the standard library; the simulator brings its own environment
+
+[project.scripts]
+hera-eval = "hera_eval.__main__:main"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = [".", "simulator/src"]
+include = ["hera_eval*", "evaluation_benchmarks*"]
+
+[tool.setuptools.package-data]
+"hera_eval.reference" = ["*.jsonl"]
+"hera_eval.viewer" = ["*.html", "*.txt"]
+"evaluation_benchmarks.manipulation" = ["rigid_originals/*.usda"]
+"evaluation_benchmarks.isaac_runtime" = ["LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

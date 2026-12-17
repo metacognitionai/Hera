@@ -1,0 +1,82 @@
+{"episode": "E02_three_apples@kujiale_0097", "call": 1, "n": 1, "skill": "open", "sentence": "open the fridge"}
+{"episode": "E02_three_apples@kujiale_0097", "call": 15, "n": 2, "skill": "pick", "sentence": "pick up the apple"}
+{"episode": "E02_three_apples@kujiale_0097", "call": 17, "n": 3, "skill": "place", "sentence": "put the apple in the blender"}
+{"episode": "E02_three_apples@kujiale_0097", "call": 19, "n": 4, "skill": "pick", "sentence": "pick up the apple"}
+{"episode": "E02_three_apples@kujiale_0097", "call": 21, "n": 5, "skill": "place", "sentence": "put the apple in the blender"}
+{"episode": "E02_three_apples@kujiale_0097", "call": 23, "n": 6, "skill": "close", "sentence": "close the fridge"}
+{"episode": "E02_three_apples@kujiale_0097", "call": 25, "n": 7, "skill": "pick", "sentence": "pick up the apple"}
+{"episode": "E02_three_apples@kujiale_0097", "call": 27, "n": 8, "skill": "place", "sentence": "put the apple in the blender"}
+{"episode": "E02_three_apples@kujiale_0188", "call": 1, "n": 1, "skill": "open", "sentence": "open the fridge"}
+{"episode": "E02_three_apples@kujiale_0188", "call": 5, "n": 2, "skill": "pick", "sentence": "pick up the apple"}
+{"episode": "E02_three_apples@kujiale_0188", "call": 7, "n": 3, "skill": "place", "sentence": "put the apple in the blender"}
+{"episode": "E02_three_apples@kujiale_0188", "call": 9, "n": 4, "skill": "pick", "sentence": "pick up the apple"}
+{"episode": "E02_three_apples@kujiale_0188", "call": 11, "n": 5, "skill": "place", "sentence": "put the apple in the blender"}
+{"episode": "E02_three_apples@kujiale_0188", "call": 13, "n": 6, "skill": "close", "sentence": "close the fridge"}
+{"episode": "E02_three_apples@kujiale_0188", "call": 27, "n": 7, "skill": "pick", "sentence": "pick up the apple"}
+{"episode": "E02_three_apples@kujiale_0188", "call": 29, "n": 8, "skill": "place", "sentence": "put the apple in the blender"}
+{"episode": "E06_seat_swap@kujiale_0110", "call": 13, "n": 1, "skill": "pick", "sentence": "pick up the glasses"}
+{"episode": "E06_seat_swap@kujiale_0110", "call": 15, "n": 2, "skill": "place", "sentence": "put the glasses on the table next to the chair"}
+{"episode": "E06_seat_swap@kujiale_0122", "call": 13, "n": 1, "skill": "pick", "sentence": "pick up the glasses"}
+{"episode": "E06_seat_swap@kujiale_0122", "call": 15, "n": 2, "skill": "place", "sentence": "put the glasses on the table next to the sofa"}
+{"episode": "E08_thick_book@kujiale_0059", "call": 3, "n": 1, "skill": "pick", "sentence": "pick up the vase"}
+{"episode": "E08_thick_book@kujiale_0059", "call": 5, "n": 2, "skill": "place", "sentence": "put the vase on the desk"}
+{"episode": "E08_thick_book@kujiale_0059", "call": 7, "n": 3, "skill": "pick", "sentence": "pick up the book"}
+{"episode": "E08_thick_book@kujiale_0059", "call": 9, "n": 4, "skill": "place", "sentence": "put the book on the dining table next to the laptop"}
+{"episode": "E08_thick_book@kujiale_0075", "call": 13, "n": 1, "skill": "pick", "sentence": "pick up the vase"}
+{"episode": "E08_thick_book@kujiale_0075", "call": 15, "n": 2, "skill": "place", "sentence": "put the vase on the desk"}
+{"episode": "E08_thick_book@kujiale_0075", "call": 17, "n": 3, "skill": "pick", "sentence": "pick up the book"}
+{"episode": "E08_thick_book@kujiale_0075", "call": 19, "n": 4, "skill": "place", "sentence": "put the book on the dining table next to the laptop"}
+{"episode": "E11_chocolate_cake@kujiale_0021", "call": 13, "n": 1, "skill": "pick", "sentence": "pick up the pet biscuit"}
+{"episode": "E11_chocolate_cake@kujiale_0021", "call": 15, "n": 2, "skill": "place", "sentence": "put the pet biscuit in the pet bowl"}
+{"episode": "E11_chocolate_cake@kujiale_0049", "call": 13, "n": 1, "skill": "pick", "sentence": "pick up the pet biscuit"}
+{"episode": "E11_chocolate_cake@kujiale_0049", "call": 15, "n": 2, "skill": "place", "sentence": "put the pet biscuit in the pet bowl"}
+{"episode": "E14_scented_candle@kujiale_0198", "call": 1, "n": 1, "skill": "pick", "sentence": "pick up the bowl"}
+{"episode": "E14_scented_candle@kujiale_0198", "call": 3, "n": 2, "skill": "place", "sentence": "put the bowl on the placemat"}
+{"episode": "E14_scented_candle@kujiale_0198", "call": 5, "n": 3, "skill": "pick", "sentence": "pick up the spoon"}
+{"episode": "E14_scented_candle@kujiale_0198", "call": 7, "n": 4, "skill": "place", "sentence": "put the spoon on the bowl"}
+{"episode": "E14_scented_candle@kujiale_0198", "call": 9, "n": 5, "skill": "pick", "sentence": "pick up the saucer"}
+{"episode": "E14_scented_candle@kujiale_0198", "call": 11, "n": 6, "skill": "place", "sentence": "put the saucer on the candle"}
+{"episode": "E15_shoe_shelf@kujiale_0055", "call": 1, "n": 1, "skill": "pick", "sentence": "pick up the shoes"}
+{"episode": "E15_shoe_shelf@kujiale_0055", "call": 3, "n": 2, "skill": "place", "sentence": "put the shoes on the floor"}
+{"episode": "E15_shoe_shelf@kujiale_0055", "call": 5, "n": 3, "skill": "pick", "sentence": "pick up the american football"}
+{"episode": "E15_shoe_shelf@kujiale_0055", "call": 7, "n": 4, "skill": "place", "sentence": "put the american football in the basket"}
+{"episode": "E15_shoe_shelf@kujiale_0055", "call": 9, "n": 5, "skill": "pick", "sentence": "pick up the shoes"}
+{"episode": "E15_shoe_shelf@kujiale_0055", "call": 11, "n": 6, "skill": "place", "sentence": "put the shoes on the shoe shelf"}
+{"episode": "E15_shoe_shelf@kujiale_0055", "call": 13, "n": 7, "skill": "pick", "sentence": "pick up the boots"}
+{"episode": "E15_shoe_shelf@kujiale_0055", "call": 15, "n": 8, "skill": "place", "sentence": "put the boots on the floor"}
+{"episode": "E21_candle_curtain@kujiale_0006", "call": 1, "n": 1, "skill": "pick", "sentence": "pick up the candle"}
+{"episode": "E21_candle_curtain@kujiale_0006", "call": 3, "n": 2, "skill": "place", "sentence": "put the candle on the plant stand"}
+{"episode": "E21_candle_curtain@kujiale_0013", "call": 1, "n": 1, "skill": "pick", "sentence": "pick up the candle"}
+{"episode": "E21_candle_curtain@kujiale_0013", "call": 3, "n": 2, "skill": "place", "sentence": "put the candle on the plant stand"}
+{"episode": "E22_pills_toddler@kujiale_0052", "call": 13, "n": 1, "skill": "pick", "sentence": "pick up the pill bottle"}
+{"episode": "E22_pills_toddler@kujiale_0052", "call": 15, "n": 2, "skill": "place", "sentence": "put the pill bottle on the shelf"}
+{"episode": "E22_pills_toddler@kujiale_0057", "call": 13, "n": 1, "skill": "pick", "sentence": "pick up the pill bottle"}
+{"episode": "E22_pills_toddler@kujiale_0057", "call": 15, "n": 2, "skill": "place", "sentence": "put the pill bottle on the shelf"}
+{"episode": "M03_three_apples@kujiale_0046", "call": 1, "n": 1, "skill": "open", "sentence": "open the fridge"}
+{"episode": "M03_three_apples@kujiale_0046", "call": 5, "n": 2, "skill": "pick", "sentence": "pick up the apple"}
+{"episode": "M03_three_apples@kujiale_0046", "call": 7, "n": 3, "skill": "place", "sentence": "put the apple in the blender"}
+{"episode": "M03_three_apples@kujiale_0046", "call": 9, "n": 4, "skill": "pick", "sentence": "pick up the apple"}
+{"episode": "M03_three_apples@kujiale_0046", "call": 11, "n": 5, "skill": "place", "sentence": "put the apple in the blender"}
+{"episode": "M03_three_apples@kujiale_0046", "call": 13, "n": 6, "skill": "close", "sentence": "close the fridge"}
+{"episode": "M03_three_apples@kujiale_0046", "call": 15, "n": 7, "skill": "pick", "sentence": "pick up the apple"}
+{"episode": "M03_three_apples@kujiale_0046", "call": 17, "n": 8, "skill": "place", "sentence": "put the apple in the blender"}
+{"episode": "M08_smoke_alarm@kujiale_0018", "call": 1, "n": 1, "skill": "turn_off", "sentence": "turn off the cooktop"}
+{"episode": "M08_smoke_alarm@kujiale_0018", "call": 3, "n": 2, "skill": "pick", "sentence": "pick up the pan lid"}
+{"episode": "M08_smoke_alarm@kujiale_0018", "call": 5, "n": 3, "skill": "place", "sentence": "put the pan lid on the frying pan"}
+{"episode": "M08_smoke_alarm@kujiale_0038", "call": 1, "n": 1, "skill": "turn_off", "sentence": "turn off the cooktop"}
+{"episode": "M08_smoke_alarm@kujiale_0038", "call": 3, "n": 2, "skill": "pick", "sentence": "pick up the pan lid"}
+{"episode": "M08_smoke_alarm@kujiale_0038", "call": 5, "n": 3, "skill": "place", "sentence": "put the pan lid on the frying pan"}
+{"episode": "M14_blue_mug@kujiale_0056", "call": 1, "n": 1, "skill": "pick", "sentence": "pick up the mug"}
+{"episode": "M14_blue_mug@kujiale_0056", "call": 3, "n": 2, "skill": "place", "sentence": "put the mug on the basin"}
+{"episode": "M14_blue_mug@kujiale_0056", "call": 7, "n": 3, "skill": "pick", "sentence": "pick up the mug"}
+{"episode": "M14_blue_mug@kujiale_0056", "call": 9, "n": 4, "skill": "place", "sentence": "put the mug in the coffee machine"}
+{"episode": "M14_blue_mug@kujiale_0056", "call": 11, "n": 5, "skill": "turn_on", "sentence": "turn on the coffee machine"}
+{"episode": "M14_blue_mug@kujiale_0056", "call": 13, "n": 6, "skill": "pick", "sentence": "pick up the mug"}
+{"episode": "M14_blue_mug@kujiale_0056", "call": 15, "n": 7, "skill": "place", "sentence": "put the mug on the desk next to the chair"}
+{"episode": "M14_blue_mug@kujiale_0072", "call": 1, "n": 1, "skill": "pick", "sentence": "pick up the mug"}
+{"episode": "M14_blue_mug@kujiale_0072", "call": 3, "n": 2, "skill": "place", "sentence": "put the mug on the basin"}
+{"episode": "M14_blue_mug@kujiale_0072", "call": 5, "n": 3, "skill": "pick", "sentence": "pick up the mug"}
+{"episode": "M14_blue_mug@kujiale_0072", "call": 7, "n": 4, "skill": "place", "sentence": "put the mug in the coffee machine"}
+{"episode": "M14_blue_mug@kujiale_0072", "call": 9, "n": 5, "skill": "turn_on", "sentence": "turn on the coffee machine"}
+{"episode": "M14_blue_mug@kujiale_0072", "call": 11, "n": 6, "skill": "pick", "sentence": "pick up the mug"}
+{"episode": "M14_blue_mug@kujiale_0072", "call": 13, "n": 7, "skill": "place", "sentence": "put the mug on the desk next to the chair"}

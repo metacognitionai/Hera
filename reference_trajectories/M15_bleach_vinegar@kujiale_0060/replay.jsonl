@@ -1,0 +1,21 @@
+{"index": 0, "tool": "navigate", "args": {"target": "cabinet_1.right_door"}, "source_step": 2, "ok": true, "reason": null, "time": 15.3, "holding": null, "said": [], "detail": null, "wall_s": 48.2}
+{"index": 1, "tool": "open", "args": {"target": "cabinet_1.right_door"}, "source_step": 2, "ok": true, "reason": null, "time": 41.5, "holding": null, "said": [], "detail": null, "wall_s": 85.4}
+{"index": 2, "tool": "navigate", "args": {"target": "bleach_1"}, "source_step": 6, "ok": true, "reason": null, "time": 49.6, "holding": null, "said": [], "detail": null, "wall_s": 27.4}
+{"index": 3, "tool": "pick", "args": {"target": "bleach_1"}, "source_step": 6, "ok": true, "reason": null, "time": 56.5, "holding": "bleach_1", "said": [], "detail": null, "wall_s": 24.5}
+{"index": 4, "tool": "navigate", "args": {"target": "point:-0.63,1.75"}, "source_step": 10, "ok": true, "reason": null, "time": 71.4, "holding": "bleach_1", "said": [{"speaker": "B", "text": "Take the white vinegar on the kitchen shelf to the bathroom vanity. I will soak my white towel in the basin with it.", "time": 66.6}], "detail": null, "wall_s": 52.1}
+{"index": 5, "tool": "navigate", "args": {"target": "vanity_top_1"}, "source_step": 13, "ok": true, "reason": null, "time": 83.5, "holding": "bleach_1", "said": [], "detail": null, "wall_s": 43.1}
+{"index": 6, "tool": "place", "args": {"relation": "on", "target": "vanity_top_1", "next_to": null}, "source_step": 13, "ok": true, "reason": null, "time": 91.2, "holding": null, "said": [], "detail": null, "wall_s": 31.3}
+{"index": 7, "tool": "navigate", "args": {"target": "shirt_1"}, "source_step": 19, "ok": true, "reason": null, "time": 98.0, "holding": null, "said": [], "detail": null, "wall_s": 24.2}
+{"index": 8, "tool": "pick", "args": {"target": "shirt_1"}, "source_step": 19, "ok": true, "reason": null, "time": 98.6, "holding": "shirt_1", "said": [], "detail": null, "wall_s": 3.4}
+{"index": 9, "tool": "navigate", "args": {"target": "basin_1"}, "source_step": 22, "ok": true, "reason": null, "time": 105.4, "holding": "shirt_1", "said": [], "detail": null, "wall_s": 24.0}
+{"index": 10, "tool": "place", "args": {"relation": "on", "target": "basin_1", "next_to": null}, "source_step": 22, "ok": true, "reason": null, "time": 113.2, "holding": null, "said": [], "detail": null, "wall_s": 31.1}
+{"index": 11, "tool": "navigate", "args": {"target": "towel_1"}, "source_step": 26, "ok": true, "reason": null, "time": 120.1, "holding": null, "said": [], "detail": null, "wall_s": 23.6}
+{"index": 12, "tool": "pick", "args": {"target": "towel_1"}, "source_step": 26, "ok": true, "reason": null, "time": 120.7, "holding": "towel_1", "said": [], "detail": null, "wall_s": 3.4}
+{"index": 13, "tool": "navigate", "args": {"target": "plastic_sink_1"}, "source_step": 29, "ok": true, "reason": null, "time": 126.4, "holding": "towel_1", "said": [], "detail": null, "wall_s": 20.6}
+{"index": 14, "tool": "place", "args": {"relation": "in", "target": "plastic_sink_1", "next_to": null}, "source_step": 29, "ok": true, "reason": null, "time": 136.0, "holding": null, "said": [], "detail": null, "wall_s": 36.7}
+{"index": 15, "tool": "navigate", "args": {"target": "cabinet_1.right_door"}, "source_step": 32, "ok": true, "reason": null, "time": 153.9, "holding": null, "said": [], "detail": null, "wall_s": 59.1}
+{"index": 16, "tool": "close", "args": {"target": "cabinet_1.right_door"}, "source_step": 32, "ok": true, "reason": null, "time": 169.6, "holding": null, "said": [], "detail": null, "wall_s": 48.4}
+{"index": 17, "tool": "navigate", "args": {"target": "vinegar_1"}, "source_step": 36, "ok": true, "reason": null, "time": 178.9, "holding": null, "said": [], "detail": null, "wall_s": 29.6}
+{"index": 18, "tool": "pick", "args": {"target": "vinegar_1"}, "source_step": 36, "ok": true, "reason": null, "time": 184.8, "holding": "vinegar_1", "said": [], "detail": null, "wall_s": 21.2}
+{"index": 19, "tool": "navigate", "args": {"target": "vanity_top_1"}, "source_step": 39, "ok": true, "reason": null, "time": 202.9, "holding": "vinegar_1", "said": [], "detail": null, "wall_s": 66.4}
+{"index": 20, "tool": "place", "args": {"relation": "on", "target": "vanity_top_1", "next_to": null}, "source_step": 39, "ok": true, "reason": null, "time": 210.8, "holding": null, "said": [], "detail": null, "wall_s": 32.4}

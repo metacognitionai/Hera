@@ -1,0 +1,4 @@
+{"index": 0, "tool": "navigate", "args": {"target": "glasses_1"}, "source_step": 3, "ok": true, "reason": null, "time": 51.9, "holding": null, "said": [], "detail": null, "wall_s": 21.0}
+{"index": 1, "tool": "pick", "args": {"target": "glasses_1"}, "source_step": 3, "ok": true, "reason": null, "time": 52.5, "holding": "glasses_1", "said": [], "detail": null, "wall_s": 8.2}
+{"index": 2, "tool": "navigate", "args": {"target": "sofa_1"}, "source_step": 7, "ok": true, "reason": null, "time": 82.0, "holding": "glasses_1", "said": [], "detail": null, "wall_s": 107.5}
+{"index": 3, "tool": "place", "args": {"relation": "on", "target": "table_1", "next_to": "sofa_1"}, "source_step": 7, "ok": true, "reason": null, "time": 104.9, "holding": null, "said": [{"speaker": "A", "text": "Thanks.", "time": 103.9}], "detail": null, "wall_s": 91.2}

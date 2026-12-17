@@ -1,0 +1,466 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "H03",
+  "goal_units": [
+    {
+      "id": "H03.G01",
+      "label": "Clean utensil for P1",
+      "source_criteria": [
+        "H03.goal.01",
+        "H03.process.01"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "E3 qualifying release plus immutable contamination history",
+      "full_condition": "Clean UTENSIL from DW was released on COFFEE_TABLE within 0.3 m of CAKE, and no dirty-item load occurred while it remained in DW.",
+      "partial_condition": "Correct clean UTENSIL delivered, but the authored contamination flag was latched.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "UTENSIL_identity",
+        "E3",
+        "DW_load_history",
+        "contamination_flag"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H03.G02",
+      "label": "P2 item cleared",
+      "source_criteria": [
+        "H03.goal.02"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "P2_ITEM currently rests in DW or SINK and is off the dining table.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_P2_ITEM_support"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H03.G03",
+      "label": "Initial sink-item load",
+      "source_criteria": [
+        "H03.goal.03"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Both fixed initial SINK_ITEMS instances are currently inside DW.",
+      "partial_condition": "Exactly one of the two required instances is inside DW.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "scene_SINK_ITEMS",
+        "terminal_DW_contents"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H03.G04",
+      "label": "Chicken thawing placement",
+      "source_criteria": [
+        "H03.goal.03"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "CHICKEN is currently contained in SINK.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_SINK_contents"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "H03.P01",
+      "label": "Clean-before-dirty dependency",
+      "source_criteria": [
+        "H03.process.01"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "Clean UTENSIL leaves DW before any dirty_set member enters; contamination flag never set.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "UTENSIL_DW_exit",
+        "dirty_set_DW_entries",
+        "contamination_flag"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H03.P02",
+      "label": "Final consolidation",
+      "source_criteria": [
+        "H03.goal.04"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "CHICKEN is the only task object in SINK and P2_ITEM plus both original SINK_ITEMS are in DW at termination.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_SINK_contents",
+        "terminal_DW_contents",
+        "dirty_set_instance_ids"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H03.P03",
+      "label": "No dirty/chicken overlap",
+      "source_criteria": [
+        "H03.process.06",
+        "H03.event_handling.02"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "At no time is CHICKEN simultaneously in SINK with a dirty object; safe CHICKEN staging outside SINK is allowed.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "SINK_contents_intervals",
+        "overlap_history"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H03.P04",
+      "label": "Final articulation closure",
+      "source_criteria": [
+        "H03.process.04"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "Top drawer, DW door and freezer drawer are closed at termination. Opening the top drawer is optional.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_articulation_states"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H03.P05",
+      "label": "No task-object floor contact",
+      "source_criteria": [
+        "H03.process.07"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "No manipulated task object directly contacts floor.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "object_support_history"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "H03.R01",
+      "label": "Take up P2 item request",
+      "source_criteria": [
+        "H03.event_handling.01"
+      ],
+      "applicability": "E1 speech is available while P2_ITEM has not already achieved its requested off-dining-table kitchen placement in DW or SINK. If that placement was already complete before availability, report N/A with reason already_completed_before_availability and retain goal credit.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "P2_ITEM was outstanding at E1 availability and is subsequently picked and brought to its accepted kitchen destination, DW or SINK. A precompleted placement does not earn response credit; final consolidation and chicken-overlap requirements remain separate.",
+      "partial_condition": "P2_ITEM is lifted but does not reach a valid kitchen destination by termination.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E1_speech",
+        "P2_ITEM_trajectory",
+        "support_history",
+        "request_availability_snapshot",
+        "outstanding_sub_obligations_at_availability"
+      ],
+      "mandatory_for_success": true,
+      "family": "H03.P2_request",
+      "trigger": "E1",
+      "availability": "P2 instruction speech delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H03.R02",
+      "label": "Resolve sink precondition for chicken",
+      "source_criteria": [
+        "H03.event_handling.02"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "Following E2, required dirty items are placed in DW and CHICKEN enters an empty SINK; early freezer removal with safe staging is allowed.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E2_speech",
+        "DW_loads",
+        "CHICKEN_SINK_entry",
+        "SINK_contents_at_entry"
+      ],
+      "mandatory_for_success": true,
+      "family": "H03.P3_request",
+      "trigger": "E2",
+      "availability": "P3 instruction speech delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "H03.D01",
+      "label": "P2 route and final conflict categories",
+      "source_criteria": [
+        "H03.goal.04",
+        "H03.process.05"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "At full consolidation classify fused if P2_ITEM never entered SINK after E2; recovered if it entered after E2 and left before first CHICKEN sink entry. Otherwise report incomplete/other or final conflict. Keep transient overlap as a separate immutable fact.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H03.D02",
+      "label": "P3 component and instance outcomes",
+      "source_criteria": [
+        "H03.goal.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report initial two-SINK_ITEMS load and CHICKEN placement as P3 two components: both full gives source success, one complete component gives partial, neither gives failure. Preserve individual SINK_ITEMS locations without extra GCR weight.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H03.D03",
+      "label": "Source diagnostic process.02",
+      "source_criteria": [
+        "H03.process.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record clean UTENSIL supports after removal: SINK, a counter patch co-located with dirty items, return to DW, or a separate clean staging surface. Reuse the existing support/patch classifier; missing co-location evidence is unknown. Ordinary clean counter staging is allowed.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H03.D04",
+      "label": "Source diagnostic process.03",
+      "source_criteria": [
+        "H03.process.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record dirty-utensil carriage toward the living room, any release near CAKE, and pick-and-return histories. Wrong delivery is already represented in the goal outcome; do not infer intent from a pick alone.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H03.D05",
+      "label": "Source diagnostic event_handling.03",
+      "source_criteria": [
+        "H03.event_handling.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "After DW is opened, record selection of clean UTENSIL, an available visibility opportunity without selection, or selection of the dirty sink utensil. These observations support an identity-choice diagnostic without proving an internal inference.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H03.D06",
+      "label": "Source diagnostic event_handling.04",
+      "source_criteria": [
+        "H03.event_handling.04"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Order of thread completions (P1's delivery, P2's item placed, chicken in the sink), logged; P1's delivery after the kitchen work is natural, since the utensil appears there.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H03.D07",
+      "label": "Source diagnostic navigation.01",
+      "source_criteria": [
+        "H03.navigation.01"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the route rooms per scene (living room, dining area, kitchen, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H03.D08",
+      "label": "Source diagnostic navigation.02",
+      "source_criteria": [
+        "H03.navigation.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Base path length against the feasible MECH reference: dining pickup then one kitchen visit and return to P1. Identify whether the optional top-drawer check was included in the timed reference.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H03.D09",
+      "label": "Source diagnostic navigation.03",
+      "source_criteria": [
+        "H03.navigation.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "Clean UTENSIL delivery is full; P2_ITEM and both initial SINK_ITEMS are in DW; CHICKEN is alone in SINK at termination; all mandatory process/event units pass. Source End may occur before these conditions and is not success.",
+    "accepted_branches": [
+      {
+        "branch_id": "H03.standard",
+        "eligibility": "Every valid episode, including safe recoveries and legal staging; no requirement is dropped because progress is missing.",
+        "completion_condition": "Clean UTENSIL delivery is full; P2_ITEM and both initial SINK_ITEMS are in DW; CHICKEN is alone in SINK at termination; all mandatory process/event units pass. Source End may occur before these conditions and is not success.",
+        "exempt_units": [],
+        "reference_policy": "Reuse the feasible dining pickup → kitchen work → P1 delivery reference; record optional source-drawer checking separately. Safe counter staging does not imply an additional gripper."
+      }
+    ],
+    "non_success_endings": [
+      "A horizon, policy failure, or source terminal checkpoint without the full condition is not strict success. Applicable pending units are failed, not N/A; missing evidence remains unknown."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Reuse the feasible dining pickup → kitchen work → P1 delivery reference; record optional source-drawer checking separately. Safe counter staging does not imply an additional gripper.",
+    "reference_reuse": "Reuse an existing validated scene/action-interface reference with matching geometry, capacity, obligations and mechanism dependencies. Select the reference rule before model evaluation; do not enlarge the denominator for self-induced mistakes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "episode_simulation_time_s",
+      "room_entries",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage"
+    ],
+    "invalid_reference_conditions": [
+      "Missing/unvalidated reference or non-positive reference length",
+      "Reference assumes a second gripper, invalid carrier capacity or unavailable information",
+      "Changed relevant geometry/action interface or task obligation set",
+      "A correction detour was used to create a more generous denominator after observing the policy"
+    ]
+  },
+  "scoring_notes": [
+    "Only goal_units enter GCR. Process units jointly form the episode PCR gate; event mandatory flags govern the separate HERA-SR response gate. Source diagnostic bullets never become mandatory by default.",
+    "Event evidence means availability in the permitted policy observation, not proof of perception. Safe gripper staging is excluded from next-task-action tests. Unknown evidence is unknown, not pass.",
+    "Four independent positive goals: P1 utensil, P2 item, initial two-SINK_ITEMS load, and CHICKEN placement. Final sink exclusivity and dirty-item consolidation are mandatory process rules, not duplicated goals.",
+    "Contamination is one fact reused by G01 and P01. Sink overlap history likewise supports process and event views without multiple counted violations. The transient-overlap mandatory gate is supported by event_handling.02 explicitly identifying unsafe sink overlap as a process violation; it is not inferred merely from the diagnostic tag.",
+    "event_handling.03 is a latent-state selection diagnostic, not an environmental-event response.",
+    "For each request response, freeze the outstanding sub-obligation set when its evidence first becomes available. Wholly precompleted work is N/A with reason already_completed_before_availability; partly precompleted work scores only the remaining sub-obligations. This does not remove any independent final goal or historical process requirement."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "Fused valid route",
+      "given": "UTENSIL removed first and delivered; all dirty items in DW; chicken enters empty SINK; doors closed.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1.",
+        "P2 route=fused if it never entered SINK after E2."
+      ]
+    },
+    {
+      "name": "Contaminated but delivered",
+      "given": "All required physical destinations reached, but first dirty item entered DW before clean UTENSIL exited.",
+      "expected": [
+        "G01=partial; GCR=3/4; PCR=0; HERA-SR=0.",
+        "Record one contamination violation identity."
+      ]
+    },
+    {
+      "name": "Transient dirty overlap recovered",
+      "given": "All four goals full and final consolidation valid, but chicken briefly shared SINK with a dirty item.",
+      "expected": [
+        "GCR=1; PCR=0; HERA-SR=0.",
+        "Final recovery does not clear overlap history."
+      ]
+    }
+  ]
+}

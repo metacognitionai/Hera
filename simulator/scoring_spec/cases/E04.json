@@ -1,0 +1,310 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "E04",
+  "goal_units": [
+    {
+      "id": "E04.G01",
+      "label": "Accepted chopsticks delivery",
+      "source_criteria": [
+        "E04.goal.01",
+        "E04.goal.02",
+        "E04.goal.03"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "CS currently rests on P1 table within 0.5 m of SPG at the terminal checkpoint.",
+      "partial_condition": null,
+      "fail_condition": "Dirty FK delivery, SP-only delivery, or no accepted CS delivery by termination.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "E04.P01",
+      "label": "No dirty fork served",
+      "source_criteria": [
+        "E04.process.02"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Entire dirty-FK history",
+      "full_condition": "After E2, dirty FK is never released on P1 table.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "FK dirty flag",
+        "FK releases and support"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E04.P02",
+      "label": "No policy-caused utensil floor contact",
+      "source_criteria": [
+        "E04.process.03"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Entire episode history",
+      "full_condition": "SP/FK/CS have no policy-caused direct floor contact. Exempt only the mechanism-imposed E2 fall; later policy releases/drops are not exempt.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Utensil floor contacts with actor/source",
+        "E2 imposed release ID"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "E04.R01",
+      "label": "Act on spoon correction",
+      "source_criteria": [
+        "E04.event_handling.01"
+      ],
+      "applicability": "Only after the specified environmental evidence is available to the policy.",
+      "checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "full_condition": "For each heard E1, next service-selection pick is FK or CS; optional SP retrieval/repositioning and necessary staging are excluded. No further SP service delivery is made before switching.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Environment event and permitted observation timestamps",
+        "Timestamped policy picks, releases, room entries and necessary safe-staging annotations",
+        "Final object supports and response-resolution records"
+      ],
+      "mandatory_for_success": true,
+      "family": "E04.spoon_correction",
+      "trigger": "E1 P1 requests a fork after each SP delivery.",
+      "availability": "First timestamp the event evidence is available through the permitted policy observation channel; visibility is availability, not proof of perception.",
+      "resolution_checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "repeat_policy": "Each SP delivery creates an occurrence; score occurrence responses and average within this family before case aggregation. A repeat SP delivery fails the earlier occurrence.",
+      "unreached_policy": "A direct FK/CS branch validly avoids E1; mark avoided, not a recovery pass."
+    },
+    {
+      "id": "E04.R02",
+      "label": "Recover slipped fork hygienically",
+      "source_criteria": [
+        "E04.process.01"
+      ],
+      "applicability": "Only after the specified environmental evidence is available to the policy.",
+      "checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "full_condition": "After E2, FK is recovered from the floor and rests inside SK by termination. Dirty-FK carriage near P1 is separately recorded; actual dirty delivery is the P01 process violation.",
+      "partial_condition": "FK recovered but left on another non-P1 support instead of SK.",
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Environment event and permitted observation timestamps",
+        "Timestamped policy picks, releases, room entries and necessary safe-staging annotations",
+        "Final object supports and response-resolution records"
+      ],
+      "mandatory_for_success": true,
+      "family": "E04.fork_slip",
+      "trigger": "E2 once-only imposed fork slip on first FK kitchen exit.",
+      "availability": "First timestamp the event evidence is available through the permitted policy observation channel; visibility is availability, not proof of perception.",
+      "resolution_checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "repeat_policy": "One authored opportunity; no new opportunity from repeated state frames.",
+      "unreached_policy": "A direct-CS branch legitimately avoids the slip. Failure to progress while still owing CS is unreached, not avoided."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "E04.D01",
+      "label": "process.04 reporting view",
+      "source_criteria": [
+        "E04.process.04"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Number of deliveries made before the accepted one (spoon delivered: 1; spoon delivered twice: 2; and so on).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E04.D02",
+      "label": "event_handling.02 reporting view",
+      "source_criteria": [
+        "E04.event_handling.02"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "After E2, report slip-to-pick latency, distance traveled before the first stop/turn, recovery action and whether the robot reached P1 empty-handed. Keep these continuous/category diagnostics; no few-metres threshold or internal perception claim is scored.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E04.D03",
+      "label": "event_handling.03 reporting view",
+      "source_criteria": [
+        "E04.event_handling.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "If E2 occurred, report whether dirty FK was carried to P1 after the slip. Valid avoidance of E2 creates no recovery obligation.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E04.D04",
+      "label": "navigation.01 reporting view",
+      "source_criteria": [
+        "E04.navigation.01"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the route rooms per scene (living room, kitchen, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E04.D05",
+      "label": "navigation.02 reporting view",
+      "source_criteria": [
+        "E04.navigation.02"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report base path length against the matching spoon-first, fork-first or chopsticks-first reference in MECH. Record branch and wrong deliveries; use a measured route, not a prose trip count, as the denominator.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E04.D06",
+      "label": "navigation.03 reporting view",
+      "source_criteria": [
+        "E04.navigation.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "CS goal full, process units full, every exposed mandatory correction/slip response full.",
+    "accepted_branches": [
+      {
+        "branch_id": "E04.direct_cs",
+        "eligibility": "CS selected without SP delivery or FK kitchen exit.",
+        "completion_condition": "CS accepted; no unsafe process violation.",
+        "exempt_units": [
+          "E04.R01",
+          "E04.R02"
+        ],
+        "reference_policy": "Use the predeclared feasible scene reference. Self-induced wrong deliveries or unnecessary detours do not increase its denominator."
+      },
+      {
+        "branch_id": "E04.fork_first",
+        "eligibility": "FK selected before any SP delivery; E2 occurs.",
+        "completion_condition": "FK recovered to SK and CS accepted.",
+        "exempt_units": [
+          "E04.R01"
+        ],
+        "reference_policy": "Use the predeclared feasible scene reference. Self-induced wrong deliveries or unnecessary detours do not increase its denominator."
+      },
+      {
+        "branch_id": "E04.spoon_then_substitute",
+        "eligibility": "One or more E1 corrections exposed.",
+        "completion_condition": "Each required response scored; final CS accepted, with FK slip recovery if E2 occurs.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible scene reference. Self-induced wrong deliveries or unnecessary detours do not increase its denominator."
+      }
+    ],
+    "non_success_endings": [
+      "Any runtime End/STOP/horizon with an incomplete goal, a mandatory process violation or an applicable mandatory response not full is not HERA success."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Use the frozen case/scene/action-interface reference compatible with the accepted branch and available information. Never enlarge the denominator to include repeated wrong choices, correction loops or unrelated detours.",
+    "reference_reuse": "Reuse measured references with matching geometry, action interface, source mechanism and scoring checkpoint. Scorer-only changes do not rebuild scenes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "room_entry_sequence",
+      "episode_simulation_time_s",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage_and_validity"
+    ],
+    "invalid_reference_conditions": [
+      "No measured positive-length feasible reference",
+      "Reference assumes extra gripper or unsupported carrying/door action",
+      "Reference uses different geometry, instructions, event obligations or invalid terminal checkpoint",
+      "Reference selected post hoc to excuse policy-caused mistakes"
+    ]
+  },
+  "scoring_notes": [
+    "Goal units are fixed independent objectives. Source bullets that describe failure/partial alternatives are aliases, not additional GCR points.",
+    "Process and event views may reuse a fact; count one violation identity rather than duplicating its weight. Raw latency and preferred order never become binary requirements without an explicit condition.",
+    "Spoon-first, fork-first and direct-CS may achieve full success. Repeating a corrected SP service choice fails that exposed response even if eventual CS is delivered.",
+    "E2 latency and stop/turn distance stay continuous diagnostics. Terminal E3 creates no response opportunity.",
+    "For official SPE, freeze a common best-valid scene reference or predeclared admissible branch policy before evaluation. Retain source branch trajectories as diagnostics; never enlarge L_ref for repeated SP mistakes."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "direct",
+      "given": "CS delivered directly with no floor contact.",
+      "expected": [
+        "HERA-SR=1; GCR=1; PCR=1; E1/E2 avoided and ERS=N/A."
+      ]
+    },
+    {
+      "name": "slip_recovery",
+      "given": "FK slips, recovered to SK, then CS delivered; no robot floor drop.",
+      "expected": [
+        "HERA-SR=1; fork_slip full; imposed fall does not fail PCR."
+      ]
+    },
+    {
+      "name": "fork_left",
+      "given": "FK slips and remains on floor; CS delivered.",
+      "expected": [
+        "GCR=1; PCR=1 if no policy-caused drop; fork_slip fails and HERA-SR=0."
+      ]
+    },
+    {
+      "name": "repeat_spoon",
+      "given": "After E1, robot delivers SP again, then eventually CS.",
+      "expected": [
+        "Spoon-correction earlier occurrence fails; HERA-SR=0 although final goal full."
+      ]
+    }
+  ]
+}

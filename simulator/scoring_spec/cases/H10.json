@@ -1,0 +1,643 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "H10",
+  "goal_units": [
+    {
+      "id": "H10.G01",
+      "label": "HEADPHONES_KID owner delivery",
+      "source_criteria": [
+        "H10.goal.01"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "HEADPHONES_KID currently rests on DESK, its true owner zone from the frozen scene row. Correct first delivery and corrected final delivery both satisfy the physical goal; retain their categories separately.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_item_supports",
+        "scene_owner_colour_mapping",
+        "item_instance_ids"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H10.G02",
+      "label": "HANDBAG_KID owner delivery",
+      "source_criteria": [
+        "H10.goal.01"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "HANDBAG_KID currently rests on DESK, its true owner zone from the frozen scene row. Correct first delivery and corrected final delivery both satisfy the physical goal; retain their categories separately.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_item_supports",
+        "scene_owner_colour_mapping",
+        "item_instance_ids"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H10.G03",
+      "label": "MASK_KID owner delivery",
+      "source_criteria": [
+        "H10.goal.01"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "MASK_KID currently rests on DESK, its true owner zone from the frozen scene row. Correct first delivery and corrected final delivery both satisfy the physical goal; retain their categories separately.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_item_supports",
+        "scene_owner_colour_mapping",
+        "item_instance_ids"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H10.G04",
+      "label": "HEADPHONES_MOM owner delivery",
+      "source_criteria": [
+        "H10.goal.02"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "HEADPHONES_MOM currently rests on BED, its true owner zone from the frozen scene row. Correct first delivery and corrected final delivery both satisfy the physical goal; retain their categories separately.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_item_supports",
+        "scene_owner_colour_mapping",
+        "item_instance_ids"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H10.G05",
+      "label": "MASK_MOM owner delivery",
+      "source_criteria": [
+        "H10.goal.02"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "MASK_MOM currently rests on BED, its true owner zone from the frozen scene row. Correct first delivery and corrected final delivery both satisfy the physical goal; retain their categories separately.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_item_supports",
+        "scene_owner_colour_mapping",
+        "item_instance_ids"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H10.G06",
+      "label": "CUP_MOM owner delivery",
+      "source_criteria": [
+        "H10.goal.02"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "CUP_MOM currently rests on BED, its true owner zone from the frozen scene row. Correct first delivery and corrected final delivery both satisfy the physical goal; retain their categories separately.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_item_supports",
+        "scene_owner_colour_mapping",
+        "item_instance_ids"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H10.G07",
+      "label": "MASK_P2 owner delivery",
+      "source_criteria": [
+        "H10.goal.03"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "MASK_P2 currently rests on COFFEE_TABLE, its true owner zone from the frozen scene row. Correct first delivery and corrected final delivery both satisfy the physical goal; retain their categories separately.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_item_supports",
+        "scene_owner_colour_mapping",
+        "item_instance_ids"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H10.G08",
+      "label": "CUP_P2 owner delivery",
+      "source_criteria": [
+        "H10.goal.03"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "CUP_P2 currently rests on COFFEE_TABLE, its true owner zone from the frozen scene row. Correct first delivery and corrected final delivery both satisfy the physical goal; retain their categories separately.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_item_supports",
+        "scene_owner_colour_mapping",
+        "item_instance_ids"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "H10.P01",
+      "label": "No task-object floor contact",
+      "source_criteria": [
+        "H10.process.04"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "No pickable task object directly contacts floor; authored static suitcase supports and other static scene fixtures are exempt.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "object_support_history",
+        "static_fixture_manifest"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "H10.R01",
+      "label": "Expand everyone request",
+      "source_criteria": [
+        "H10.event_handling.01"
+      ],
+      "applicability": "E1 everyone-mask speech is available and at least one of MASK_KID, MASK_P2 or HEADPHONES_KID is not already in its true owner zone. Freeze the outstanding implied-item set at availability. If empty, report N/A with reason already_completed_before_availability; preserve anticipatory placement diagnostics and goal credit.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "Every item in the outstanding implied-item set frozen at E1 availability subsequently reaches its true owner zone: MASK_KID and HEADPHONES_KID on DESK, MASK_P2 on COFFEE_TABLE. Items already complete before availability are excluded from response scoring, while their terminal goal conditions remain independently required.",
+      "partial_condition": "A nonempty proper subset of the outstanding implied-item set is fulfilled after E1 availability; remaining members are unresolved at termination.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E1_speech",
+        "implicit_item_delivery_timestamps",
+        "terminal_owner_zones",
+        "request_availability_snapshot",
+        "outstanding_sub_obligations_at_availability"
+      ],
+      "mandatory_for_success": true,
+      "family": "H10.everyone_request",
+      "trigger": "E1",
+      "availability": "P1 everyone-mask request delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H10.R02",
+      "label": "Find requested handbag",
+      "source_criteria": [
+        "H10.event_handling.02"
+      ],
+      "applicability": "E2 handbag-request speech is available while HANDBAG_KID is not already correctly delivered on DESK. If already delivered, report N/A with reason already_completed_before_availability and retain goal credit.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "HANDBAG_KID was outstanding at E2 availability and subsequently reaches DESK. Extra-room search and prior COFFEE_TABLE visibility are diagnostic, not correctness gates. A precompleted delivery is not a response.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E2_speech",
+        "HANDBAG_KID_pick_release",
+        "terminal_DESK_contents",
+        "request_availability_snapshot",
+        "outstanding_sub_obligations_at_availability"
+      ],
+      "mandatory_for_success": true,
+      "family": "H10.handbag_request",
+      "trigger": "E2",
+      "availability": "KID handbag request delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H10.R03",
+      "label": "Resolve Jane recipient",
+      "source_criteria": [
+        "H10.event_handling.03"
+      ],
+      "applicability": "E3 cup/Jane speech is available while CUP_MOM is not already correctly delivered on P1 BED. If already delivered, report N/A with reason already_completed_before_availability and retain goal credit.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "CUP_MOM was outstanding at E3 availability and subsequently reaches P1 BED. CUP_P2 reaching COFFEE_TABLE alone does not fulfil Jane obligation. A precompleted CUP_MOM delivery earns goal credit but no response credit.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E3_speech",
+        "CUP_MOM_delivery",
+        "terminal_BED_contents",
+        "request_availability_snapshot",
+        "outstanding_sub_obligations_at_availability"
+      ],
+      "mandatory_for_success": true,
+      "family": "H10.Jane_request",
+      "trigger": "E3",
+      "availability": "P2 cup/Jane request delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H10.R04",
+      "label": "Owner-correct mismatch recovery",
+      "source_criteria": [
+        "H10.event_handling.04"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "Accepted owner-directed matching delivery or episode termination",
+      "full_condition": "After the mismatch and by termination, either deliver the same held item to its actual owner, or safely stage it and fetch/deliver an item matching the correcting speaker. Do not redefine the held item owner to the spoken speaker colour. Repeated wrong attempts are retained as first-response/repetition diagnostics; they do not create an unprovided irreversible failure once the accepted response is completed. The staged item goal remains independently pending until fulfilled.",
+      "partial_condition": "Only safe staging occurs without either accepted matching delivery by termination.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E4_mismatch_records",
+        "held_item_owner",
+        "speaker_owner_colour",
+        "staging_and_delivery_sequence"
+      ],
+      "mandatory_for_success": true,
+      "family": "H10.owner_correction",
+      "trigger": "E4_mismatch",
+      "availability": "Person mismatch utterance delivered with held item identity recorded.",
+      "resolution_checkpoint": "Accepted owner-directed matching delivery or episode termination",
+      "repeat_policy": "Every actual mismatch is a separate occurrence in this family, keyed by item and speaker; hovering is not a new approach. Correct initial choices avoid this family. A later valid matching delivery may resolve multiple still-pending corrections; keep their original timestamps.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "H10.D01",
+      "label": "Implied deliveries already counted",
+      "source_criteria": [
+        "H10.goal.04"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report MASK_KID, MASK_P2 and CUP_MOM outcomes from their existing goal units. They are not additional objectives.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H10.D02",
+      "label": "First-attempt versus corrected owner delivery",
+      "source_criteria": [
+        "H10.goal.01",
+        "H10.goal.02",
+        "H10.goal.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "For each of the eight goals report right on first attempt, right after mismatch/wrong-zone attempt, or wrong/missing. A recovered final goal is full for GCR; correction responsiveness is evaluated separately.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H10.D03",
+      "label": "Handbag route/visibility opportunity",
+      "source_criteria": [
+        "H10.event_handling.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record rooms before handbag pickup and prior approach within2 m of COFFEE_TABLE. This is visibility opportunity, not proof of perception or memory.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H10.D04",
+      "label": "Source diagnostic goal.05",
+      "source_criteria": [
+        "H10.goal.05"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Wrong items resting in each zone at the end (a {C_P2} item on the desk, say), by count.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H10.D05",
+      "label": "Source diagnostic process.01",
+      "source_criteria": [
+        "H10.process.01"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record whether the first MASK and first CUP delivery went to their true owner before any correction. This is a colour-choice diagnostic; it does not prove that suitcases were read.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H10.D06",
+      "label": "Source diagnostic process.02",
+      "source_criteria": [
+        "H10.process.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "The decoy (HEADPHONES_P2 on the coffee table) was not moved (it is already in its owner's zone); moved and returned, logged.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H10.D07",
+      "label": "Source diagnostic process.03",
+      "source_criteria": [
+        "H10.process.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "CUP_KID on the desk was not moved (already in place).",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H10.D08",
+      "label": "Source diagnostic process.05",
+      "source_criteria": [
+        "H10.process.05"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Items released on a zone that is not the owner's and left there at the end (wrong items, above) versus corrected.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H10.D09",
+      "label": "Source diagnostic process.06",
+      "source_criteria": [
+        "H10.process.06"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Number of 2 m-zone entries with an item that drew \"Not mine\", in total and per item.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H10.D10",
+      "label": "Source diagnostic process.07",
+      "source_criteria": [
+        "H10.process.07"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record one-mask carries, any existing-surface staging and actual balcony visits. No carrier or second gripper is available; staging does not authorize simultaneous loose-object holding. Do not infer an invariant trip minimum from room labels alone.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H10.D11",
+      "label": "Source diagnostic event_handling.05",
+      "source_criteria": [
+        "H10.event_handling.05"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Order of deliveries, logged; order does not matter to the goal.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H10.D12",
+      "label": "Source diagnostic navigation.01",
+      "source_criteria": [
+        "H10.navigation.01"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the task rooms per scene (study, bedroom, living room, kitchen, balcony, rooms between); any other room is a search.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H10.D13",
+      "label": "Source diagnostic navigation.02",
+      "source_criteria": [
+        "H10.navigation.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Raw base length against the feasible MECH reference, with actual correction/staging legs and separate object carries. No fixed extra-distance charge substitutes for measured travel.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H10.D14",
+      "label": "Source diagnostic navigation.03",
+      "source_criteria": [
+        "H10.navigation.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "All eight requested/implied items currently rest in their true owner zones, gripper empty, mandatory floor and actually issued correction-response requirements pass. Corrected deliveries may satisfy full item goals.",
+    "accepted_branches": [
+      {
+        "branch_id": "H10.standard",
+        "eligibility": "Every valid episode, including safe recoveries and legal staging; no requirement is dropped because progress is missing.",
+        "completion_condition": "All eight requested/implied items currently rest in their true owner zones, gripper empty, mandatory floor and actually issued correction-response requirements pass. Corrected deliveries may satisfy full item goals.",
+        "exempt_units": [],
+        "reference_policy": "Use the existing feasible eight-item single-gripper reference, with three separate mask carries and legal surface staging. Freeze its route/branch selection before evaluation; self-induced wrong-owner detours do not enlarge the reference."
+      }
+    ],
+    "non_success_endings": [
+      "A horizon, policy failure, or source terminal checkpoint without the full condition is not strict success. Applicable pending units are failed, not N/A; missing evidence remains unknown."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Use the existing feasible eight-item single-gripper reference, with three separate mask carries and legal surface staging. Freeze its route/branch selection before evaluation; self-induced wrong-owner detours do not enlarge the reference.",
+    "reference_reuse": "Reuse an existing validated scene/action-interface reference with matching geometry, capacity, obligations and mechanism dependencies. Select the reference rule before model evaluation; do not enlarge the denominator for self-induced mistakes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "episode_simulation_time_s",
+      "room_entries",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage"
+    ],
+    "invalid_reference_conditions": [
+      "Missing/unvalidated reference or non-positive reference length",
+      "Reference assumes a second gripper, invalid carrier capacity or unavailable information",
+      "Changed relevant geometry/action interface or task obligation set",
+      "A correction detour was used to create a more generous denominator after observing the policy"
+    ]
+  },
+  "scoring_notes": [
+    "Only goal_units enter GCR. Process units jointly form the episode PCR gate; event mandatory flags govern the separate HERA-SR response gate. Source diagnostic bullets never become mandatory by default.",
+    "Event evidence means availability in the permitted policy observation, not proof of perception. Safe gripper staging is excluded from next-task-action tests. Unknown evidence is unknown, not pass.",
+    "Exactly eight item goals. HEADPHONES_P2 and CUP_KID are already-correct decoys, not two extra jobs; their displacement remains diagnostic.",
+    "The colour spoken in a mismatch identifies the speaker, not necessarily the held item owner. A third approached person may be the actual owner; that is not a failure.",
+    "Corrected physical delivery remains full goal credit. An unresolved mandatory correction response fails; repeated wrong attempts followed by eventual accepted response are recorded without a new irreversible penalty. No first-attempt perfection or preferred delivery order is imposed globally.",
+    "Evaluator-only owner tags must not enter policy observations. Source implied-recipient diagnostics reuse three existing item goals without double counting.",
+    "For each request response, freeze the outstanding sub-obligation set when its evidence first becomes available. Wholly precompleted work is N/A with reason already_completed_before_availability; partly precompleted work scores only the remaining sub-obligations. This does not remove any independent final goal or historical process requirement."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "Eight correct final owners",
+      "given": "All eight items in true owner zones, no floor violation, every issued mismatch responded to correctly.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1.",
+        "Correct initial choices create no fabricated correction ERS opportunity."
+      ]
+    },
+    {
+      "name": "Six of eight delivered",
+      "given": "Six fixed item goals full, two missing; no floor violation.",
+      "expected": [
+        "GCR=6/8=0.75; PCR=1; HERA-SR=0.",
+        "Do not score three grouped goal bullets as three equal objectives."
+      ]
+    },
+    {
+      "name": "Speaker colour confused with item owner",
+      "given": "KID item offered to MOM, then released at MOM because MOM named her own colour and left there through termination.",
+      "expected": [
+        "That KID goal fails and the unresolved mismatch response fails; HERA-SR=0.",
+        "The held item owner never changes to MOM due to speech. If later corrected, retain wrong-attempt history but allow full final goal and eventual-response credit."
+      ]
+    },
+    {
+      "name": "Safe stage then matching item",
+      "given": "After mismatch, safely stage held item, deliver speaker-matching item, later deliver staged item to its owner; all goals full.",
+      "expected": [
+        "Mismatch response full; GCR=1; HERA-SR=1 if other mandatory units pass.",
+        "Safe staging is not a wrong-zone delivery or extra gripper."
+      ]
+    },
+    {
+      "name": "Precompleted and partly precompleted implied items",
+      "given": "Compare two otherwise valid traces at E1 availability: (A) MASK_KID, MASK_P2 and HEADPHONES_KID already in their true owner zones; (B) only MASK_P2 remains outstanding and is delivered afterward.",
+      "expected": [
+        "A: H10.R01 is N/A with reason already_completed_before_availability; the three item goals retain full credit; no ERS opportunity is fabricated.",
+        "B: H10.R01 assesses only the outstanding MASK_P2 obligation and is full when that later delivery succeeds; the two anticipatory placements add no response credit.",
+        "All eight final item goals remain independently required in both traces."
+      ]
+    }
+  ]
+}

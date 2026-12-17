@@ -1,0 +1,33 @@
+{"index": 0, "tool": "navigate", "args": {"target": "point:-6.22,-2.28"}, "source_step": 2, "ok": true, "reason": null, "time": 14.7, "holding": null, "said": [{"speaker": "B", "text": "I'm about to take the trash out in five minutes. Put the bottles and the other trash on the dining table into the bin.", "time": 13.9}], "detail": null, "wall_s": 58.2}
+{"index": 1, "tool": "navigate", "args": {"target": "can_3"}, "source_step": 6, "ok": true, "reason": null, "time": 25.3, "holding": null, "said": [], "detail": null, "wall_s": 42.1}
+{"index": 2, "tool": "pick", "args": {"target": "can_3"}, "source_step": 6, "ok": true, "reason": null, "time": 25.9, "holding": "can_3", "said": [], "detail": null, "wall_s": 4.8}
+{"index": 3, "tool": "navigate", "args": {"target": "trash_bin_1"}, "source_step": 7, "ok": true, "reason": null, "time": 32.1, "holding": "can_3", "said": [], "detail": null, "wall_s": 25.9}
+{"index": 4, "tool": "place", "args": {"relation": "in", "target": "trash_bin_1", "next_to": null}, "source_step": 7, "ok": true, "reason": null, "time": 42.0, "holding": null, "said": [], "detail": null, "wall_s": 45.5}
+{"index": 5, "tool": "navigate", "args": {"target": "can_4"}, "source_step": 11, "ok": true, "reason": null, "time": 49.8, "holding": null, "said": [], "detail": null, "wall_s": 32.2}
+{"index": 6, "tool": "pick", "args": {"target": "can_4"}, "source_step": 11, "ok": true, "reason": null, "time": 56.7, "holding": "can_4", "said": [], "detail": null, "wall_s": 31.4}
+{"index": 7, "tool": "navigate", "args": {"target": "trash_bin_1"}, "source_step": 14, "ok": true, "reason": null, "time": 63.0, "holding": "can_4", "said": [], "detail": null, "wall_s": 26.7}
+{"index": 8, "tool": "place", "args": {"relation": "in", "target": "trash_bin_1", "next_to": null}, "source_step": 14, "ok": true, "reason": null, "time": 72.0, "holding": null, "said": [], "detail": null, "wall_s": 44.5}
+{"index": 9, "tool": "navigate", "args": {"target": "can_1"}, "source_step": 18, "ok": true, "reason": null, "time": 79.0, "holding": null, "said": [], "detail": null, "wall_s": 29.5}
+{"index": 10, "tool": "pick", "args": {"target": "can_1"}, "source_step": 18, "ok": true, "reason": null, "time": 79.6, "holding": "can_1", "said": [], "detail": null, "wall_s": 4.1}
+{"index": 11, "tool": "navigate", "args": {"target": "trash_bin_1"}, "source_step": 21, "ok": true, "reason": null, "time": 86.3, "holding": "can_1", "said": [], "detail": null, "wall_s": 29.2}
+{"index": 12, "tool": "place", "args": {"relation": "in", "target": "trash_bin_1", "next_to": null}, "source_step": 21, "ok": true, "reason": null, "time": 95.6, "holding": null, "said": [], "detail": null, "wall_s": 45.0}
+{"index": 13, "tool": "navigate", "args": {"target": "bottle_1"}, "source_step": 25, "ok": true, "reason": null, "time": 102.5, "holding": null, "said": [], "detail": null, "wall_s": 29.1}
+{"index": 14, "tool": "pick", "args": {"target": "bottle_1"}, "source_step": 25, "ok": true, "reason": null, "time": 103.1, "holding": "bottle_1", "said": [], "detail": null, "wall_s": 4.3}
+{"index": 15, "tool": "navigate", "args": {"target": "trash_bin_1"}, "source_step": 28, "ok": true, "reason": null, "time": 109.9, "holding": "bottle_1", "said": [], "detail": null, "wall_s": 29.8}
+{"index": 16, "tool": "place", "args": {"relation": "in", "target": "trash_bin_1", "next_to": null}, "source_step": 28, "ok": true, "reason": null, "time": 118.8, "holding": null, "said": [], "detail": null, "wall_s": 43.1}
+{"index": 17, "tool": "navigate", "args": {"target": "can_2"}, "source_step": 32, "ok": true, "reason": null, "time": 125.8, "holding": null, "said": [], "detail": null, "wall_s": 28.8}
+{"index": 18, "tool": "pick", "args": {"target": "can_2"}, "source_step": 32, "ok": true, "reason": null, "time": 126.4, "holding": "can_2", "said": [], "detail": null, "wall_s": 4.0}
+{"index": 19, "tool": "navigate", "args": {"target": "trash_bin_1"}, "source_step": 35, "ok": true, "reason": null, "time": 133.1, "holding": "can_2", "said": [], "detail": null, "wall_s": 30.1}
+{"index": 20, "tool": "place", "args": {"relation": "in", "target": "trash_bin_1", "next_to": null}, "source_step": 35, "ok": true, "reason": null, "time": 143.6, "holding": null, "said": [], "detail": null, "wall_s": 51.1}
+{"index": 21, "tool": "navigate", "args": {"target": "bottle_2"}, "source_step": 39, "ok": true, "reason": null, "time": 151.1, "holding": null, "said": [], "detail": null, "wall_s": 31.4}
+{"index": 22, "tool": "pick", "args": {"target": "bottle_2"}, "source_step": 39, "ok": true, "reason": null, "time": 158.0, "holding": "bottle_2", "said": [], "detail": null, "wall_s": 32.2}
+{"index": 23, "tool": "navigate", "args": {"target": "trash_bin_1"}, "source_step": 42, "ok": true, "reason": null, "time": 164.3, "holding": "bottle_2", "said": [], "detail": null, "wall_s": 27.6}
+{"index": 24, "tool": "place", "args": {"relation": "in", "target": "trash_bin_1", "next_to": null}, "source_step": 42, "ok": true, "reason": null, "time": 172.9, "holding": null, "said": [], "detail": null, "wall_s": 42.2}
+{"index": 25, "tool": "navigate", "args": {"target": "bottle_3"}, "source_step": 46, "ok": true, "reason": null, "time": 180.5, "holding": null, "said": [], "detail": null, "wall_s": 32.0}
+{"index": 26, "tool": "pick", "args": {"target": "bottle_3"}, "source_step": 46, "ok": true, "reason": null, "time": 181.1, "holding": "bottle_3", "said": [], "detail": null, "wall_s": 3.9}
+{"index": 27, "tool": "navigate", "args": {"target": "trash_bin_1"}, "source_step": 49, "ok": true, "reason": null, "time": 188.3, "holding": "bottle_3", "said": [], "detail": null, "wall_s": 30.7}
+{"index": 28, "tool": "place", "args": {"relation": "in", "target": "trash_bin_1", "next_to": null}, "source_step": 49, "ok": true, "reason": null, "time": 197.3, "holding": null, "said": [], "detail": null, "wall_s": 43.1}
+{"index": 29, "tool": "navigate", "args": {"target": "glasses_1"}, "source_step": 55, "ok": true, "reason": null, "time": 204.2, "holding": null, "said": [], "detail": null, "wall_s": 28.2}
+{"index": 30, "tool": "pick", "args": {"target": "glasses_1"}, "source_step": 55, "ok": true, "reason": null, "time": 211.0, "holding": "glasses_1", "said": [], "detail": null, "wall_s": 35.0}
+{"index": 31, "tool": "navigate", "args": {"target": "book_1"}, "source_step": 58, "ok": true, "reason": null, "time": 225.0, "holding": "glasses_1", "said": [], "detail": null, "wall_s": 58.3}
+{"index": 32, "tool": "place", "args": {"relation": "on", "target": "coffee_table_1", "next_to": "book_1"}, "source_step": 58, "ok": true, "reason": null, "time": 232.1, "holding": null, "said": [{"speaker": "A", "text": "Thanks.", "time": 231.1}], "detail": null, "wall_s": 41.1}

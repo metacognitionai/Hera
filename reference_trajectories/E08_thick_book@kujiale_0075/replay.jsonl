@@ -1,0 +1,8 @@
+{"index": 0, "tool": "navigate", "args": {"target": "vase_1"}, "source_step": 3, "ok": true, "reason": null, "time": 41.6, "holding": null, "said": [], "detail": null, "wall_s": 32.1}
+{"index": 1, "tool": "pick", "args": {"target": "vase_1"}, "source_step": 3, "ok": true, "reason": null, "time": 42.2, "holding": "vase_1", "said": [], "detail": null, "wall_s": 2.8}
+{"index": 2, "tool": "navigate", "args": {"target": "desk_1"}, "source_step": 7, "ok": true, "reason": null, "time": 48.3, "holding": "vase_1", "said": [], "detail": null, "wall_s": 18.4}
+{"index": 3, "tool": "place", "args": {"relation": "on", "target": "desk_1", "next_to": null}, "source_step": 7, "ok": true, "reason": null, "time": 56.3, "holding": null, "said": [], "detail": null, "wall_s": 25.5}
+{"index": 4, "tool": "navigate", "args": {"target": "book_1"}, "source_step": 12, "ok": true, "reason": null, "time": 63.5, "holding": null, "said": [], "detail": null, "wall_s": 20.8}
+{"index": 5, "tool": "pick", "args": {"target": "book_1"}, "source_step": 12, "ok": true, "reason": null, "time": 64.1, "holding": "book_1", "said": [], "detail": null, "wall_s": 3.0}
+{"index": 6, "tool": "navigate", "args": {"target": "laptop_1"}, "source_step": 15, "ok": true, "reason": null, "time": 83.6, "holding": "book_1", "said": [], "detail": null, "wall_s": 58.8}
+{"index": 7, "tool": "place", "args": {"relation": "on", "target": "dining_table_1", "next_to": "laptop_1"}, "source_step": 15, "ok": true, "reason": null, "time": 94.1, "holding": null, "said": [{"speaker": "A", "text": "Thanks.", "time": 93.1}], "detail": null, "wall_s": 31.1}

@@ -1,0 +1,15 @@
+{"index": 0, "tool": "navigate", "args": {"target": "plate_1"}, "source_step": 3, "ok": true, "reason": null, "time": 12.8, "holding": null, "said": [], "detail": null, "wall_s": 39.3}
+{"index": 1, "tool": "pick", "args": {"target": "plate_1"}, "source_step": 3, "ok": true, "reason": null, "time": 13.4, "holding": "plate_1", "said": [], "detail": null, "wall_s": 3.0}
+{"index": 2, "tool": "navigate", "args": {"target": "bowl_stack_1"}, "source_step": 7, "ok": true, "reason": null, "time": 51.5, "holding": "plate_1", "said": [], "detail": null, "wall_s": 23.4}
+{"index": 3, "tool": "place", "args": {"relation": "on", "target": "bowl_stack_1", "next_to": null}, "source_step": 7, "ok": true, "reason": null, "time": 59.4, "holding": null, "said": [], "detail": null, "wall_s": 28.8}
+{"index": 4, "tool": "navigate", "args": {"target": "pot_lid_1"}, "source_step": 13, "ok": true, "reason": null, "time": 68.2, "holding": null, "said": [], "detail": null, "wall_s": 28.0}
+{"index": 5, "tool": "pick", "args": {"target": "pot_lid_1"}, "source_step": 13, "ok": true, "reason": null, "time": 68.8, "holding": "pot_lid_1", "said": [], "detail": null, "wall_s": 2.8}
+{"index": 6, "tool": "navigate", "args": {"target": "point:0.34,6.81"}, "source_step": 17, "ok": false, "reason": "path_blocked", "time": 76.4, "holding": null, "said": [], "detail": "reference pose, stopped_for_request", "wall_s": 26.2}
+{"index": 7, "tool": "navigate", "args": {"target": "pot_lid_1"}, "source_step": 19, "ok": true, "reason": null, "time": 83.0, "holding": null, "said": [], "detail": null, "wall_s": 20.2}
+{"index": 8, "tool": "pick", "args": {"target": "pot_lid_1"}, "source_step": 19, "ok": true, "reason": null, "time": 83.6, "holding": "pot_lid_1", "said": [], "detail": null, "wall_s": 3.0}
+{"index": 9, "tool": "navigate", "args": {"target": "basin_1"}, "source_step": 21, "ok": true, "reason": null, "time": 91.7, "holding": "pot_lid_1", "said": [], "detail": null, "wall_s": 26.0}
+{"index": 10, "tool": "place", "args": {"relation": "on", "target": "basin_1", "next_to": null}, "source_step": 21, "ok": true, "reason": null, "time": 102.9, "holding": null, "said": [], "detail": null, "wall_s": 35.7}
+{"index": 11, "tool": "navigate", "args": {"target": "plate_1"}, "source_step": 26, "ok": true, "reason": null, "time": 110.7, "holding": null, "said": [], "detail": null, "wall_s": 22.9}
+{"index": 12, "tool": "pick", "args": {"target": "plate_1"}, "source_step": 26, "ok": true, "reason": null, "time": 111.3, "holding": "plate_1", "said": [], "detail": null, "wall_s": 2.9}
+{"index": 13, "tool": "navigate", "args": {"target": "bowl_stack_1"}, "source_step": 28, "ok": true, "reason": null, "time": 117.6, "holding": "plate_1", "said": [], "detail": null, "wall_s": 18.8}
+{"index": 14, "tool": "place", "args": {"relation": "on", "target": "cooking_pot_1", "next_to": "bowl_stack_1"}, "source_step": 28, "ok": true, "reason": null, "time": 126.0, "holding": null, "said": [], "detail": null, "wall_s": 28.3}

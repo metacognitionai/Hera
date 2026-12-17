@@ -1,0 +1,19 @@
+{"index": 0, "tool": "navigate", "args": {"target": "cabinet_1.top_drawer"}, "source_step": 2, "ok": true, "reason": null, "time": 17.7, "holding": null, "said": [], "detail": null, "wall_s": 125.0}
+{"index": 1, "tool": "open", "args": {"target": "cabinet_1.top_drawer"}, "source_step": 2, "ok": true, "reason": null, "time": 28.8, "holding": null, "said": [], "detail": null, "wall_s": 74.8}
+{"index": 2, "tool": "navigate", "args": {"target": "fork_1"}, "source_step": 6, "ok": true, "reason": null, "time": 34.5, "holding": null, "said": [], "detail": null, "wall_s": 42.7}
+{"index": 3, "tool": "pick", "args": {"target": "fork_1"}, "source_step": 6, "ok": true, "reason": null, "time": 35.1, "holding": "fork_1", "said": [], "detail": null, "wall_s": 9.2}
+{"index": 4, "tool": "navigate", "args": {"target": "point:-4.05,-4.48"}, "source_step": 9, "ok": false, "reason": "path_blocked", "time": 44.6, "holding": null, "said": [], "detail": "reference pose, stopped_for_request", "wall_s": 45.1}
+{"index": 5, "tool": "navigate", "args": {"target": "fork_1"}, "source_step": 13, "ok": true, "reason": null, "time": 51.4, "holding": null, "said": [], "detail": null, "wall_s": 104.7}
+{"index": 6, "tool": "pick", "args": {"target": "fork_1"}, "source_step": 13, "ok": true, "reason": null, "time": 52.0, "holding": "fork_1", "said": [], "detail": null, "wall_s": 9.5}
+{"index": 7, "tool": "navigate", "args": {"target": "basin_2"}, "source_step": 16, "ok": true, "reason": null, "time": 62.3, "holding": "fork_1", "said": [], "detail": null, "wall_s": 48.0}
+{"index": 8, "tool": "place", "args": {"relation": "on", "target": "basin_2", "next_to": null}, "source_step": 16, "ok": true, "reason": null, "time": 69.6, "holding": null, "said": [], "detail": null, "wall_s": 38.8}
+{"index": 9, "tool": "navigate", "args": {"target": "chopsticks_1"}, "source_step": 21, "ok": true, "reason": null, "time": 78.7, "holding": null, "said": [], "detail": null, "wall_s": 32.6}
+{"index": 10, "tool": "pick", "args": {"target": "chopsticks_1"}, "source_step": 21, "ok": true, "reason": null, "time": 79.3, "holding": "chopsticks_1", "said": [], "detail": null, "wall_s": 3.1}
+{"index": 11, "tool": "navigate", "args": {"target": "cabinet_1.top_drawer"}, "source_step": 24, "ok": true, "reason": null, "time": 86.2, "holding": "chopsticks_1", "said": [], "detail": null, "wall_s": 25.3}
+{"index": 12, "tool": "place", "args": {"relation": "on", "target": "cabinet_1.top_drawer", "next_to": null}, "source_step": 24, "ok": true, "reason": null, "time": 95.5, "holding": null, "said": [], "detail": null, "wall_s": 35.5}
+{"index": 13, "tool": "navigate", "args": {"target": "cabinet_1.top_drawer"}, "source_step": 25, "ok": true, "reason": null, "time": 104.5, "holding": null, "said": [], "detail": null, "wall_s": 38.7}
+{"index": 14, "tool": "close", "args": {"target": "cabinet_1.top_drawer"}, "source_step": 25, "ok": true, "reason": null, "time": 106.7, "holding": null, "said": [], "detail": null, "wall_s": 8.6}
+{"index": 15, "tool": "navigate", "args": {"target": "chopsticks_1"}, "source_step": 29, "ok": true, "reason": null, "time": 117.2, "holding": null, "said": [], "detail": null, "wall_s": 37.4}
+{"index": 16, "tool": "pick", "args": {"target": "chopsticks_1"}, "source_step": 29, "ok": true, "reason": null, "time": 117.8, "holding": "chopsticks_1", "said": [], "detail": null, "wall_s": 3.3}
+{"index": 17, "tool": "navigate", "args": {"target": "bowl_1"}, "source_step": 32, "ok": true, "reason": null, "time": 135.9, "holding": "chopsticks_1", "said": [], "detail": null, "wall_s": 64.2}
+{"index": 18, "tool": "place", "args": {"relation": "on", "target": "coffee_table_1", "next_to": "bowl_1"}, "source_step": 32, "ok": true, "reason": null, "time": 145.7, "holding": null, "said": [{"speaker": "A", "text": "That will do.", "time": 144.7}], "detail": null, "wall_s": 40.7}

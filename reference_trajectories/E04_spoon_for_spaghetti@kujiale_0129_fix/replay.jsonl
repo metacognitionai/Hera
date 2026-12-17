@@ -1,0 +1,11 @@
+{"index": 0, "tool": "navigate", "args": {"target": "fork_1"}, "source_step": 3, "ok": true, "reason": null, "time": 39.0, "holding": null, "said": [], "detail": null, "wall_s": 24.0}
+{"index": 1, "tool": "pick", "args": {"target": "fork_1"}, "source_step": 3, "ok": true, "reason": null, "time": 45.8, "holding": "fork_1", "said": [], "detail": null, "wall_s": 34.8}
+{"index": 2, "tool": "navigate", "args": {"target": "point:-7.32,-1.74"}, "source_step": 6, "ok": false, "reason": "path_blocked", "time": 54.2, "holding": null, "said": [], "detail": "reference pose, stopped_for_request", "wall_s": 43.0}
+{"index": 3, "tool": "navigate", "args": {"target": "fork_1"}, "source_step": 10, "ok": true, "reason": null, "time": 60.7, "holding": null, "said": [], "detail": null, "wall_s": 25.2}
+{"index": 4, "tool": "pick", "args": {"target": "fork_1"}, "source_step": 10, "ok": true, "reason": null, "time": 61.3, "holding": "fork_1", "said": [], "detail": null, "wall_s": 9.8}
+{"index": 5, "tool": "navigate", "args": {"target": "kitchen"}, "source_step": 13, "ok": true, "reason": null, "time": 69.4, "holding": "fork_1", "said": [], "detail": null, "wall_s": 33.6}
+{"index": 6, "tool": "place", "args": {"relation": "on", "target": "basin_1", "next_to": null}, "source_step": 13, "ok": true, "reason": null, "time": 79.0, "holding": null, "said": [], "detail": null, "wall_s": 52.8}
+{"index": 7, "tool": "navigate", "args": {"target": "chopsticks_1"}, "source_step": 18, "ok": true, "reason": null, "time": 88.8, "holding": null, "said": [], "detail": null, "wall_s": 36.5}
+{"index": 8, "tool": "pick", "args": {"target": "chopsticks_1"}, "source_step": 18, "ok": true, "reason": null, "time": 89.4, "holding": "chopsticks_1", "said": [], "detail": null, "wall_s": 3.6}
+{"index": 9, "tool": "navigate", "args": {"target": "bowl_1"}, "source_step": 21, "ok": true, "reason": null, "time": 106.7, "holding": "chopsticks_1", "said": [], "detail": null, "wall_s": 63.7}
+{"index": 10, "tool": "place", "args": {"relation": "on", "target": "coffee_table_1", "next_to": "bowl_1"}, "source_step": 21, "ok": true, "reason": null, "time": 117.0, "holding": null, "said": [{"speaker": "A", "text": "This will do.", "time": 116.0}], "detail": null, "wall_s": 45.6}

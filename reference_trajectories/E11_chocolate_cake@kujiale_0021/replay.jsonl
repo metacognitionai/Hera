@@ -1,0 +1,4 @@
+{"index": 0, "tool": "navigate", "args": {"target": "pet_biscuit_3"}, "source_step": 3, "ok": true, "reason": null, "time": 43.5, "holding": null, "said": [], "detail": null, "wall_s": 22.2}
+{"index": 1, "tool": "pick", "args": {"target": "pet_biscuit_3"}, "source_step": 3, "ok": true, "reason": null, "time": 44.1, "holding": "pet_biscuit_3", "said": [], "detail": null, "wall_s": 3.0}
+{"index": 2, "tool": "navigate", "args": {"target": "pet_bowl_1"}, "source_step": 6, "ok": true, "reason": null, "time": 53.6, "holding": "pet_biscuit_3", "said": [], "detail": null, "wall_s": 34.3}
+{"index": 3, "tool": "place", "args": {"relation": "in", "target": "pet_bowl_1", "next_to": null}, "source_step": 6, "ok": true, "reason": null, "time": 63.1, "holding": null, "said": [{"speaker": "A", "text": "Good call.", "time": 61.9}], "detail": null, "wall_s": 36.7}

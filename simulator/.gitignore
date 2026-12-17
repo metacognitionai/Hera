@@ -1,0 +1,54 @@
+# Keep these common exclusions in sync with the repository root.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+outputs/
+
+# Python packaging
+*.egg-info/
+
+# Environments
+.venv/
+.venv-soft-author/
+venv/
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+
+# Tool caches
+.mypy_cache/
+.ruff_cache/
+
+# Runtime outputs
+logs/
+checkpoints/
+wandb/
+
+# Local data
+data/
+assets/
+
+# OS/editor
+.DS_Store
+*~
+
+# Large scene and robot assets live under $HERA_ASSET_ROOT (default ../data/assets, defined
+# in src/evaluation_benchmarks/core/assets.py). Text configs stay in git: the episode JSON
+# (scenes/<scene>/episodes/) and robots/stretch3/{config,tools,README.md,LICENSE.stretch_urdf.md,verification.json}.
+scenes/kujiale_0228/*
+!scenes/kujiale_0228/episodes/
+robots/stretch3/source/
+robots/stretch3/urdf/
+robots/stretch3/usd/
+*.zip
+
+# Local agent worktrees and settings, profiles
+.claude/*
+!.claude/skills
+*.prof
+
+# Per-agent scratch space on the HERA cluster (see AGENTS.md)
+scratch/

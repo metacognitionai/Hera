@@ -1,0 +1,20 @@
+{"index": 0, "tool": "navigate", "args": {"target": "washing_machine_1"}, "source_step": 2, "ok": true, "reason": null, "time": 27.9, "holding": null, "said": [], "detail": null, "wall_s": 100.5}
+{"index": 1, "tool": "open", "args": {"target": "washing_machine_1"}, "source_step": 2, "ok": true, "reason": null, "time": 39.2, "holding": null, "said": [], "detail": null, "wall_s": 37.2}
+{"index": 2, "tool": "navigate", "args": {"target": "pillow_1"}, "source_step": 6, "ok": true, "reason": null, "time": 66.5, "holding": null, "said": [], "detail": null, "wall_s": 98.3}
+{"index": 3, "tool": "pick", "args": {"target": "pillow_1"}, "source_step": 6, "ok": true, "reason": null, "time": 67.1, "holding": "pillow_1", "said": [], "detail": null, "wall_s": 4.4}
+{"index": 4, "tool": "navigate", "args": {"target": "washing_machine_1"}, "source_step": 10, "ok": true, "reason": null, "time": 94.0, "holding": "pillow_1", "said": [], "detail": null, "wall_s": 103.3}
+{"index": 5, "tool": "place", "args": {"relation": "in", "target": "washing_machine_1", "next_to": null}, "source_step": 10, "ok": true, "reason": null, "time": 104.3, "holding": null, "said": [], "detail": null, "wall_s": 45.3}
+{"index": 6, "tool": "navigate", "args": {"target": "knife_1"}, "source_step": 15, "ok": true, "reason": null, "time": 131.9, "holding": null, "said": [], "detail": null, "wall_s": 100.8}
+{"index": 7, "tool": "pick", "args": {"target": "knife_1"}, "source_step": 15, "ok": true, "reason": null, "time": 132.5, "holding": "knife_1", "said": [], "detail": null, "wall_s": 4.3}
+{"index": 8, "tool": "navigate", "args": {"target": "bed_1"}, "source_step": 18, "ok": true, "reason": null, "time": 146.5, "holding": "knife_1", "said": [], "detail": null, "wall_s": 58.1}
+{"index": 9, "tool": "place", "args": {"relation": "on", "target": "bed_1", "next_to": null}, "source_step": 18, "ok": true, "reason": null, "time": 153.9, "holding": null, "said": [], "detail": null, "wall_s": 32.5}
+{"index": 10, "tool": "navigate", "args": {"target": "pillow_2"}, "source_step": 22, "ok": true, "reason": null, "time": 168.5, "holding": null, "said": [], "detail": null, "wall_s": 58.6}
+{"index": 11, "tool": "pick", "args": {"target": "pillow_2"}, "source_step": 22, "ok": true, "reason": null, "time": 169.1, "holding": "pillow_2", "said": [], "detail": null, "wall_s": 4.4}
+{"index": 12, "tool": "navigate", "args": {"target": "pillow_1"}, "source_step": 26, "ok": true, "reason": null, "time": 197.6, "holding": "pillow_2", "said": [], "detail": null, "wall_s": 109.4}
+{"index": 13, "tool": "place", "args": {"relation": "on", "target": "pillow_1", "next_to": null}, "source_step": 26, "ok": true, "reason": null, "time": 207.7, "holding": null, "said": [], "detail": null, "wall_s": 42.3}
+{"index": 14, "tool": "navigate", "args": {"target": "knife_1"}, "source_step": 31, "ok": true, "reason": null, "time": 243.0, "holding": null, "said": [], "detail": null, "wall_s": 132.9}
+{"index": 15, "tool": "pick", "args": {"target": "knife_1"}, "source_step": 31, "ok": true, "reason": null, "time": 243.6, "holding": "knife_1", "said": [], "detail": null, "wall_s": 3.6}
+{"index": 16, "tool": "navigate", "args": {"target": "laundry_basket_1"}, "source_step": 34, "ok": true, "reason": null, "time": 258.0, "holding": "knife_1", "said": [], "detail": null, "wall_s": 59.1}
+{"index": 17, "tool": "place", "args": {"relation": "in", "target": "laundry_basket_1", "next_to": null}, "source_step": 34, "ok": true, "reason": null, "time": 266.0, "holding": null, "said": [], "detail": null, "wall_s": 37.6}
+{"index": 18, "tool": "navigate", "args": {"target": "washing_machine_1"}, "source_step": 38, "ok": true, "reason": null, "time": 294.5, "holding": null, "said": [], "detail": null, "wall_s": 106.3}
+{"index": 19, "tool": "close", "args": {"target": "washing_machine_1"}, "source_step": 38, "ok": true, "reason": null, "time": 296.9, "holding": null, "said": [], "detail": null, "wall_s": 10.9}

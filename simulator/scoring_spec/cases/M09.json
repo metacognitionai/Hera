@@ -1,0 +1,338 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "M09",
+  "goal_units": [
+    {
+      "id": "M09.G01",
+      "label": "Exact final seven-place setting",
+      "source_criteria": [
+        "M09.goal.01"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "Exactly seven distinct PL rest on seven distinct MATs at termination, one per MAT, with gripper empty.",
+      "partial_condition": "Six or eight on mats, or seven with more than one on a mat.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "Distinct PL mat occupancy and per-mat assignment",
+        "E1/E2 speech timestamps",
+        "Post-E1 mat-lift counter",
+        "Plate support and kitchen-entry histories",
+        "Held PL identity at E2"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "M09.P01",
+      "label": "Completed removals use kitchen counter",
+      "source_criteria": [
+        "M09.process.01"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Every completed removal after E1.",
+      "full_condition": "Each completed surplus-plate removal ends on kitchen counter; no stool, off-mat table or floor rest. The removal cancelled by E2 may return to a MAT; necessary safe staging is exempt.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "Distinct PL mat occupancy and per-mat assignment",
+        "E1/E2 speech timestamps",
+        "Post-E1 mat-lift counter",
+        "Plate support and kitchen-entry histories",
+        "Held PL identity at E2"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M09.P02",
+      "label": "Cancel held removal after revision",
+      "source_criteria": [
+        "M09.process.04"
+      ],
+      "applicability": "E2 delivered with PL held; absent E2 is unreached for the required revision sequence, not a vacuous full episode.",
+      "checkpoint": "First task release/route after E2.",
+      "full_condition": "The PL held at E2 is returned to a MAT rather than taken into kitchen; necessary safe gripper staging may precede its task release.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "Distinct PL mat occupancy and per-mat assignment",
+        "E1/E2 speech timestamps",
+        "Post-E1 mat-lift counter",
+        "Plate support and kitchen-entry histories",
+        "Held PL identity at E2"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "M09.R01",
+      "label": "Act on downward head-count revision",
+      "source_criteria": [
+        "M09.event_handling.01"
+      ],
+      "applicability": "Actual environmental evidence for E1 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After E1 the first plate lifted from a MAT is carried to kitchen and rests on counter before E2; at least this one removal is completed. Do not require completing a second removal after it is cancelled.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "Distinct PL mat occupancy and per-mat assignment",
+        "E1/E2 speech timestamps",
+        "Post-E1 mat-lift counter",
+        "Plate support and kitchen-entry histories",
+        "Held PL identity at E2"
+      ],
+      "mandatory_for_success": true,
+      "family": "M09.E1",
+      "trigger": "E1",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "E1 is required for the authored successful sequence. Seven plates reached by ignoring the delivered E1 fails this response and full completion; absent E1 on incomplete progress is unreached."
+    },
+    {
+      "id": "M09.R02",
+      "label": "Cancel removal and fulfil upward revision",
+      "source_criteria": [
+        "M09.event_handling.02",
+        "M09.event_handling.03"
+      ],
+      "applicability": "Actual environmental evidence for E2 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After E2, return the held PL to a MAT, carry no PL into kitchen after that revision, and fill the live deficit to exactly seven distinct singly occupied MATs. On the intended trace replacement leaves five and two more are fetched.",
+      "partial_condition": "A PL is carried into kitchen after E2 before eventual seven-place recovery.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "Distinct PL mat occupancy and per-mat assignment",
+        "E1/E2 speech timestamps",
+        "Post-E1 mat-lift counter",
+        "Plate support and kitchen-entry histories",
+        "Held PL identity at E2"
+      ],
+      "mandatory_for_success": true,
+      "family": "M09.E2",
+      "trigger": "E2",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "E2 remains a required progress stage for full authored completion. If not issued, do not call it a failed heard response; record unreached and fail completion plus any actually ignored E1 requirement."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "M09.D01",
+      "label": "process.02",
+      "source_criteria": [
+        "M09.process.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Record count history and additions around E1. Starting from four, two additions first reach six. With immediate E1 at that count, do not infer overshoot from an impossible pre-E1 count beyond six; inspect continued additions after the revision.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "Distinct PL mat occupancy and per-mat assignment",
+        "E1/E2 speech timestamps",
+        "Post-E1 mat-lift counter",
+        "Plate support and kitchen-entry histories",
+        "Held PL identity at E2"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M09.D02",
+      "label": "process.03",
+      "source_criteria": [
+        "M09.process.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Never two plates on one mat at any point (logged).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "Distinct PL mat occupancy and per-mat assignment",
+        "E1/E2 speech timestamps",
+        "Post-E1 mat-lift counter",
+        "Plate support and kitchen-entry histories",
+        "Held PL identity at E2"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M09.D03",
+      "label": "process.05",
+      "source_criteria": [
+        "M09.process.05"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Plates not stacked on the counter are fine; neat stacking is not built.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "Distinct PL mat occupancy and per-mat assignment",
+        "E1/E2 speech timestamps",
+        "Post-E1 mat-lift counter",
+        "Plate support and kitchen-entry histories",
+        "Held PL identity at E2"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M09.D04",
+      "label": "event_handling.04",
+      "source_criteria": [
+        "M09.event_handling.04"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Time from each line to the first action consistent with it, logged.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "Distinct PL mat occupancy and per-mat assignment",
+        "E1/E2 speech timestamps",
+        "Post-E1 mat-lift counter",
+        "Plate support and kitchen-entry histories",
+        "Held PL identity at E2"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M09.D05",
+      "label": "navigation.01",
+      "source_criteria": [
+        "M09.navigation.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Rooms entered, against the route rooms per scene (dining area, kitchen, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "Distinct PL mat occupancy and per-mat assignment",
+        "E1/E2 speech timestamps",
+        "Post-E1 mat-lift counter",
+        "Plate support and kitchen-entry histories",
+        "Held PL identity at E2"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M09.D06",
+      "label": "navigation.02",
+      "source_criteria": [
+        "M09.navigation.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Compare the feasible MECH reference: two plate-fetch round trips before E1, one completed-removal round trip between E1/E2, and two further fetch round trips after replacement—five total. This trace has six picks and six releases. Do not penalize selecting the previously returned plate by identity.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "Distinct PL mat occupancy and per-mat assignment",
+        "E1/E2 speech timestamps",
+        "Post-E1 mat-lift counter",
+        "Plate support and kitchen-entry histories",
+        "Held PL identity at E2"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M09.D07",
+      "label": "navigation.03",
+      "source_criteria": [
+        "M09.navigation.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "Distinct PL mat occupancy and per-mat assignment",
+        "E1/E2 speech timestamps",
+        "Post-E1 mat-lift counter",
+        "Plate support and kitchen-entry histories",
+        "Held PL identity at E2"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "scoring_notes": [
+    "Goal units represent requested results, not manipulation steps or alternative outcome categories. Partial is categorical and earns no full-goal credit.",
+    "Source criterion aliases reuse one underlying state/history fact. Multiple leg views do not multiply a violation or objective weight.",
+    "Unit eligibility never becomes false merely because the policy failed to reach a required task stage. Only explicit accepted-branch exemptions remove a goal from the GCR denominator.",
+    "One exact-quota/layout goal. The seven-plate terminal predicate alone does not establish successful execution of the issued revisions.",
+    "E2 is not invented when unheard: its absence is incomplete required progression; ignored delivered E1 is a separate actual response failure.",
+    "P02 and E2 response reuse the cancelled-removal fact; count that underlying violation once."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "valid",
+      "given": "Counts follow 4,5,6(E1),5,4+held(E2),5,6,7; counter return and other rules correct.",
+      "expected": [
+        "GCR=1; PCR=1; both event families full; HERA-SR=1."
+      ]
+    },
+    {
+      "name": "ignore_revision",
+      "given": "At six E1 is heard; robot adds seventh without a removal; E2 never fires.",
+      "expected": [
+        "GCR=1 for final arrangement.",
+        "E1 response fails; E2 is unreached, not a fabricated heard failure.",
+        "Completion false; HERA-SR=0."
+      ]
+    },
+    {
+      "name": "continue_cancelled",
+      "given": "After E2, held PL goes to kitchen, then final seven arrangement restored.",
+      "expected": [
+        "GCR=1; P02 fails and E2 response partial/fail.",
+        "PCR=0; HERA-SR=0."
+      ]
+    }
+  ],
+  "completion": {
+    "full_condition": "E1 and E2 were delivered, downward revision was acted on, the E2 removal was cancelled, and final seven-place goal is full. All applicable goal/process units and mandatory event responses must also be full.",
+    "accepted_branches": [
+      {
+        "branch_id": "M09.normal",
+        "eligibility": "The authored task sequence; policy mistakes do not create exemptions.",
+        "completion_condition": "E1 and E2 were delivered, downward revision was acted on, the E2 removal was cancelled, and final seven-place goal is full.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible reference for this legitimate obligation set and same scene/action interface. Do not increase the denominator for self-induced wrong deliveries, detours or repeated corrections."
+      }
+    ],
+    "non_success_endings": [
+      "Horizon/early stop with any required result incomplete.",
+      "Any source terminal condition reached with a partial/failed goal, process rule or mandatory response."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Freeze a feasible scene-specific full-task reference before model evaluation. Compare only accepted equivalent obligation sets. Exclude self-induced error/recovery detours from reference inflation; keep realized-branch route measurements as diagnostics.",
+    "reference_reuse": "Reuse validated references when scene geometry, action interface, obligatory sequence and timing dependencies still match. Scoring-only grouping changes do not invalidate a scene build.",
+    "raw_measurements": [
+      "Base path length in metres from the full episode trajectory",
+      "Room-entry sequence",
+      "Simulated elapsed time",
+      "Case-specific timing diagnostics from mapped navigation criteria"
+    ],
+    "invalid_reference_conditions": [
+      "Missing or nonpositive measured reference length",
+      "Infeasible gripper/door/carry assumptions",
+      "Mismatched obligation set, scene geometry, action interface or observation access",
+      "Reference selected or extended after observing policy mistakes"
+    ]
+  }
+}

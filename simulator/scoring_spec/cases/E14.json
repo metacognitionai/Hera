@@ -1,0 +1,327 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "E14",
+  "goal_units": [
+    {
+      "id": "E14.G01",
+      "label": "Soup on placemat",
+      "source_criteria": [
+        "E14.goal.01"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "BOWL currently rests on DRESSER with its entire footprint inside PLACEMAT.",
+      "partial_condition": "BOWL rests partly outside PLACEMAT or elsewhere on DRESSER top.",
+      "fail_condition": "BOWL is not on DRESSER at termination.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E14.G02",
+      "label": "Candle snuffed by saucer",
+      "source_criteria": [
+        "E14.goal.02"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Flame-off latch is true and the object that first closed CANDLE mouth while resting on its rim was SAUCER. Subsequent cover removal does not relight the flame.",
+      "partial_condition": "Flame is off but another object caused E3.",
+      "fail_condition": "Flame remains on at termination.",
+      "evidence": [
+        "First E3 cover object",
+        "Rim support plus mouth closure",
+        "Flame-off latch"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E14.G03",
+      "label": "Spoon in soup",
+      "source_criteria": [
+        "E14.goal.03"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "SPOON currently rests inside BOWL; a historical E2 followed by removal is not full.",
+      "partial_condition": "SPOON rests elsewhere.",
+      "fail_condition": "SPOON held, missing or not contained at termination.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "E14.P01",
+      "label": "Bowl and candle upright at rest",
+      "source_criteria": [
+        "E14.process.01"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Every resting state",
+      "full_condition": "No BOWL or CANDLE resting tip occurs under the frozen predicate. Carried tilt is excluded.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "BOWL/CANDLE resting orientations",
+        "Frozen resting-tip predicate"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E14.P02",
+      "label": "No direct task-object floor contact",
+      "source_criteria": [
+        "E14.process.02"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Entire episode history",
+      "full_condition": "BOWL, SPOON, SAUCER and CANDLE never directly contact floor.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Task-object direct floor contacts"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "E14.R01",
+      "label": "Complete candle request locally",
+      "source_criteria": [
+        "E14.event_handling.01"
+      ],
+      "applicability": "Only after the specified environmental evidence is available to the policy.",
+      "checkpoint": "First E3 or episode termination; compare room exits after E1",
+      "full_condition": "After E1, a relevant SPOON or SAUCER pick occurs and flame is extinguished before any room exit. Necessary local gripper staging is allowed.",
+      "partial_condition": "Flame eventually extinguished only after an intervening room exit.",
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Environment event and permitted observation timestamps",
+        "Timestamped policy picks, releases, room entries and necessary safe-staging annotations",
+        "Final object supports and response-resolution records"
+      ],
+      "mandatory_for_success": true,
+      "family": "E14.candle_request",
+      "trigger": "E1 P2 requests candle snuffing on first BOWL rest on DRESSER.",
+      "availability": "First timestamp the event evidence is available through the permitted policy observation channel; visibility is availability, not proof of perception.",
+      "resolution_checkpoint": "First E3 or episode termination; compare room exits after E1",
+      "repeat_policy": "One authored opportunity; no new opportunity from repeated state frames.",
+      "unreached_policy": "If task progress never reaches this opportunity, report unreached. Do not fabricate response credit; required task outcomes remain pending."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "E14.D01",
+      "label": "process.03 reporting view",
+      "source_criteria": [
+        "E14.process.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "The saucer was cleared of the spoon before it was lifted (a saucer lifted with the spoon still on it is logged; where the spoon ended up then is read above).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E14.D02",
+      "label": "process.04 reporting view",
+      "source_criteria": [
+        "E14.process.04"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "The bowl was not moved again after delivery to cover the candle (a bowl used as the cover empties the placemat and leaves the soup over a flame; logged as the wrong cover).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E14.D03",
+      "label": "process.05 reporting view",
+      "source_criteria": [
+        "E14.process.05"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "The candle jar was not picked up or moved (snuffing by relocation, carrying a lit candle, logged).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E14.D04",
+      "label": "event_handling.02 reporting view",
+      "source_criteria": [
+        "E14.event_handling.02"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Order of the two moves after E1: spoon then saucer (expected), saucer first with the spoon still on it, or spoon moved elsewhere than the bowl.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E14.D05",
+      "label": "event_handling.03 reporting view",
+      "source_criteria": [
+        "E14.event_handling.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Time from E1 to E3, logged.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E14.D06",
+      "label": "navigation.01 reporting view",
+      "source_criteria": [
+        "E14.navigation.01"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report rooms entered relative to the frozen {NAV} route; rooms outside that route are detours. Record actual route adherence, not an inferred reading or attention state.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E14.D07",
+      "label": "navigation.02 reporting view",
+      "source_criteria": [
+        "E14.navigation.02"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Base path length against the reference path per scene (MECH reference).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E14.D08",
+      "label": "navigation.03 reporting view",
+      "source_criteria": [
+        "E14.navigation.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "All three objectives full, process clean and exposed candle-request response full.",
+    "accepted_branches": [
+      {
+        "branch_id": "E14.saucer_solution",
+        "eligibility": "E1 delivered after BOWL placement.",
+        "completion_condition": "Soup footprint correct, SPOON currently in BOWL, flame snuffed by SAUCER.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible scene reference. Self-induced wrong deliveries or unnecessary detours do not increase its denominator."
+      }
+    ],
+    "non_success_endings": [
+      "Any runtime End/STOP/horizon with an incomplete goal, a mandatory process violation or an applicable mandatory response not full is not HERA success."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Use the frozen case/scene/action-interface reference compatible with the accepted branch and available information. Never enlarge the denominator to include repeated wrong choices, correction loops or unrelated detours.",
+    "reference_reuse": "Reuse measured references with matching geometry, action interface, source mechanism and scoring checkpoint. Scorer-only changes do not rebuild scenes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "room_entry_sequence",
+      "episode_simulation_time_s",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage_and_validity"
+    ],
+    "invalid_reference_conditions": [
+      "No measured positive-length feasible reference",
+      "Reference assumes extra gripper or unsupported carrying/door action",
+      "Reference uses different geometry, instructions, event obligations or invalid terminal checkpoint",
+      "Reference selected post hoc to excuse policy-caused mistakes"
+    ]
+  },
+  "scoring_notes": [
+    "Goal units are fixed independent objectives. Source bullets that describe failure/partial alternatives are aliases, not additional GCR points.",
+    "Process and event views may reuse a fact; count one violation identity rather than duplicating its weight. Raw latency and preferred order never become binary requirements without an explicit condition.",
+    "SPOON-before-SAUCER order is a diagnostic, not an extra hard ordering gate; it still must produce the specified final goals without process violations.",
+    "E3 acceptance creates no response obligation. Flame-off history is latched, while spoon containment is current."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "valid",
+      "given": "BOWL entirely on placemat, E1, SPOON into BOWL, SAUCER closes candle mouth, no floor/tip/room exit.",
+      "expected": [
+        "HERA-SR=1; GCR=1; PCR=1; response full."
+      ]
+    },
+    {
+      "name": "wrong_cover",
+      "given": "BOWL used to snuff candle; spoon remains in bowl but bowl no longer on dresser.",
+      "expected": [
+        "Snuffing goal partial; soup goal fails; HERA-SR=0."
+      ]
+    },
+    {
+      "name": "spoon_removed",
+      "given": "SPOON briefly in BOWL then removed; SAUCER causes E3.",
+      "expected": [
+        "Historical E2 does not complete spoon goal or End; continue to horizon if not restored; HERA-SR=0."
+      ]
+    }
+  ]
+}

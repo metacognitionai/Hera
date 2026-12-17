@@ -1,0 +1,24 @@
+{"index": 0, "tool": "navigate", "args": {"target": "spoon_1"}, "source_step": 3, "ok": true, "reason": null, "time": 35.5, "holding": null, "said": [], "detail": null, "wall_s": 24.0}
+{"index": 1, "tool": "pick", "args": {"target": "spoon_1"}, "source_step": 3, "ok": true, "reason": null, "time": 36.1, "holding": "spoon_1", "said": [], "detail": null, "wall_s": 2.9}
+{"index": 2, "tool": "navigate", "args": {"target": "plate_1"}, "source_step": 8, "ok": true, "reason": null, "time": 42.6, "holding": "spoon_1", "said": [], "detail": null, "wall_s": 23.9}
+{"index": 3, "tool": "place", "args": {"relation": "on", "target": "plate_1", "next_to": null}, "source_step": 8, "ok": true, "reason": null, "time": 51.2, "holding": null, "said": [], "detail": null, "wall_s": 31.2}
+{"index": 4, "tool": "navigate", "args": {"target": "microwave_1"}, "source_step": 12, "ok": true, "reason": null, "time": 72.1, "holding": null, "said": [], "detail": null, "wall_s": 67.1}
+{"index": 5, "tool": "open", "args": {"target": "microwave_1"}, "source_step": 12, "ok": true, "reason": null, "time": 82.5, "holding": null, "said": [], "detail": null, "wall_s": 32.2}
+{"index": 6, "tool": "navigate", "args": {"target": "bowl_2"}, "source_step": 16, "ok": true, "reason": null, "time": 92.2, "holding": null, "said": [], "detail": null, "wall_s": 32.7}
+{"index": 7, "tool": "pick", "args": {"target": "bowl_2"}, "source_step": 16, "ok": true, "reason": null, "time": 92.8, "holding": "bowl_2", "said": [], "detail": null, "wall_s": 3.0}
+{"index": 8, "tool": "navigate", "args": {"target": "counter_1"}, "source_step": 20, "ok": true, "reason": null, "time": 102.0, "holding": "bowl_2", "said": [], "detail": null, "wall_s": 34.0}
+{"index": 9, "tool": "place", "args": {"relation": "on", "target": "counter_1", "next_to": null}, "source_step": 20, "ok": true, "reason": null, "time": 112.4, "holding": null, "said": [], "detail": null, "wall_s": 39.2}
+{"index": 10, "tool": "navigate", "args": {"target": "bowl_1"}, "source_step": 24, "ok": true, "reason": null, "time": 133.6, "holding": null, "said": [], "detail": null, "wall_s": 68.9}
+{"index": 11, "tool": "pick", "args": {"target": "bowl_1"}, "source_step": 24, "ok": true, "reason": null, "time": 134.2, "holding": "bowl_1", "said": [], "detail": null, "wall_s": 3.2}
+{"index": 12, "tool": "navigate", "args": {"target": "microwave_1"}, "source_step": 28, "ok": true, "reason": null, "time": 154.5, "holding": "bowl_1", "said": [], "detail": null, "wall_s": 68.6}
+{"index": 13, "tool": "place", "args": {"relation": "in", "target": "microwave_1", "next_to": null}, "source_step": 28, "ok": true, "reason": null, "time": 164.9, "holding": null, "said": [], "detail": null, "wall_s": 39.6}
+{"index": 14, "tool": "navigate", "args": {"target": "microwave_1"}, "source_step": 32, "ok": true, "reason": null, "time": 172.2, "holding": null, "said": [], "detail": null, "wall_s": 22.9}
+{"index": 15, "tool": "close", "args": {"target": "microwave_1"}, "source_step": 32, "ok": true, "reason": null, "time": 173.5, "holding": null, "said": [], "detail": null, "wall_s": 5.5}
+{"index": 16, "tool": "navigate", "args": {"target": "microwave_1"}, "source_step": 37, "ok": true, "reason": null, "time": 179.7, "holding": null, "said": [], "detail": null, "wall_s": 21.0}
+{"index": 17, "tool": "open", "args": {"target": "microwave_1"}, "source_step": 37, "ok": true, "reason": null, "time": 190.1, "holding": null, "said": [], "detail": null, "wall_s": 30.8}
+{"index": 18, "tool": "navigate", "args": {"target": "bowl_1"}, "source_step": 41, "ok": true, "reason": null, "time": 197.2, "holding": null, "said": [], "detail": null, "wall_s": 23.5}
+{"index": 19, "tool": "pick", "args": {"target": "bowl_1"}, "source_step": 41, "ok": true, "reason": null, "time": 197.8, "holding": "bowl_1", "said": [], "detail": null, "wall_s": 3.0}
+{"index": 20, "tool": "navigate", "args": {"target": "plate_1"}, "source_step": 45, "ok": true, "reason": null, "time": 218.0, "holding": "bowl_1", "said": [], "detail": null, "wall_s": 67.6}
+{"index": 21, "tool": "place", "args": {"relation": "on", "target": "table_1", "next_to": "plate_1"}, "source_step": 45, "ok": true, "reason": null, "time": 227.8, "holding": null, "said": [], "detail": null, "wall_s": 33.8}
+{"index": 22, "tool": "navigate", "args": {"target": "microwave_1"}, "source_step": 51, "ok": true, "reason": null, "time": 248.4, "holding": null, "said": [], "detail": null, "wall_s": 65.9}
+{"index": 23, "tool": "close", "args": {"target": "microwave_1"}, "source_step": 51, "ok": true, "reason": null, "time": 249.7, "holding": null, "said": [], "detail": null, "wall_s": 6.2}

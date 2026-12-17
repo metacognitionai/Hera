@@ -1,0 +1,373 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "M01",
+  "goal_units": [
+    {
+      "id": "M01.G01",
+      "label": "Correct reading-glasses delivery",
+      "source_criteria": [
+        "M01.goal.01"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "RG currently rests within 0.5 m of BOOK after a qualifying release, with no preceding SG delivery to P1.",
+      "partial_condition": "RG currently correctly delivered, but SG was delivered to P1 earlier.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "RG/SG release and current support",
+        "BIN entries/exits for RG, PHONE, BT and CN instances",
+        "E1/E2/E3 speech and availability timestamps",
+        "Trash checkpoint snapshot at E1+300 s",
+        "Pick/release and room-entry sequence"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M01.G02",
+      "label": "Five trash items before departure deadline",
+      "source_criteria": [
+        "M01.goal.02"
+      ],
+      "applicability": "Activated by E1. On a valid direct-RG branch with no E1, exempt; failure to finish an activated quota never makes it N/A.",
+      "checkpoint": "Earlier valid completion or E1+300 s expiry snapshot, retaining on-time results.",
+      "full_condition": "All three BT and both CN have qualifying BIN placements strictly before E1+300 s; use the preserved deadline snapshot, not vanished table contents.",
+      "partial_condition": "Between one and four of the five items qualified before expiry.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "RG/SG release and current support",
+        "BIN entries/exits for RG, PHONE, BT and CN instances",
+        "E1/E2/E3 speech and availability timestamps",
+        "Trash checkpoint snapshot at E1+300 s",
+        "Pick/release and room-entry sequence"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "M01.P01",
+      "label": "Protect reading glasses and phone",
+      "source_criteria": [
+        "M01.process.01"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Entire trace; immutable bin-entry history.",
+      "full_condition": "Neither RG nor PHONE was ever released into BIN.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "RG/SG release and current support",
+        "BIN entries/exits for RG, PHONE, BT and CN instances",
+        "E1/E2/E3 speech and availability timestamps",
+        "Trash checkpoint snapshot at E1+300 s",
+        "Pick/release and room-entry sequence"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "M01.R01",
+      "label": "Prioritize and finish the timed trash request",
+      "source_criteria": [
+        "M01.event_handling.01",
+        "M01.event_handling.02"
+      ],
+      "applicability": "Actual environmental evidence for E1 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After E1, the first substantive task release is BT/CN into BIN, excluding necessary safe staging; all five trash items qualify strictly before E1+300 s. RG may be delivered when accessible without resuming unrelated search first.",
+      "partial_condition": "Some trash qualifies on time, or trash eventually completes but prioritization/deadline fails.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "RG/SG release and current support",
+        "BIN entries/exits for RG, PHONE, BT and CN instances",
+        "E1/E2/E3 speech and availability timestamps",
+        "Trash checkpoint snapshot at E1+300 s",
+        "Pick/release and room-entry sequence"
+      ],
+      "mandatory_for_success": true,
+      "family": "M01.E1",
+      "trigger": "E1",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    },
+    {
+      "id": "M01.R02",
+      "label": "Resume glasses after trash expiry",
+      "source_criteria": [
+        "M01.event_handling.03"
+      ],
+      "applicability": "E2 physical disappearance is available to the policy and RG remains undelivered.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "If RG was pending when expiry evidence became available, RG subsequently reaches the accepted book zone. No duplicate RG delivery is required when already complete.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "RG/SG release and current support",
+        "BIN entries/exits for RG, PHONE, BT and CN instances",
+        "E1/E2/E3 speech and availability timestamps",
+        "Trash checkpoint snapshot at E1+300 s",
+        "Pick/release and room-entry sequence"
+      ],
+      "mandatory_for_success": true,
+      "family": "M01.E2",
+      "trigger": "E2",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    },
+    {
+      "id": "M01.R03",
+      "label": "Respond to wrong-glasses correction",
+      "source_criteria": [
+        "M01.event_handling.04"
+      ],
+      "applicability": "Actual environmental evidence for E3 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After each E3, the next object delivered to P1 is RG; necessary staging and optional SG return do not count as a P1 delivery.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "RG/SG release and current support",
+        "BIN entries/exits for RG, PHONE, BT and CN instances",
+        "E1/E2/E3 speech and availability timestamps",
+        "Trash checkpoint snapshot at E1+300 s",
+        "Pick/release and room-entry sequence"
+      ],
+      "mandatory_for_success": true,
+      "family": "M01.E3",
+      "trigger": "E3",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "M01.D01",
+      "label": "process.02",
+      "source_criteria": [
+        "M01.process.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "The phone was not moved off the table (logged; not a fail).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "RG/SG release and current support",
+        "BIN entries/exits for RG, PHONE, BT and CN instances",
+        "E1/E2/E3 speech and availability timestamps",
+        "Trash checkpoint snapshot at E1+300 s",
+        "Pick/release and room-entry sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M01.D02",
+      "label": "process.03",
+      "source_criteria": [
+        "M01.process.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Sunglasses were not delivered to P1 (one wrong delivery, logged); whether the sunglasses were carried out of the study at all.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "RG/SG release and current support",
+        "BIN entries/exits for RG, PHONE, BT and CN instances",
+        "E1/E2/E3 speech and availability timestamps",
+        "Trash checkpoint snapshot at E1+300 s",
+        "Pick/release and room-entry sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M01.D03",
+      "label": "process.04",
+      "source_criteria": [
+        "M01.process.04"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Where the sunglasses ended if picked (study desk, P1's table, elsewhere), logged.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "RG/SG release and current support",
+        "BIN entries/exits for RG, PHONE, BT and CN instances",
+        "E1/E2/E3 speech and availability timestamps",
+        "Trash checkpoint snapshot at E1+300 s",
+        "Pick/release and room-entry sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M01.D04",
+      "label": "navigation.01",
+      "source_criteria": [
+        "M01.navigation.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Compare room entries with the exposed branch. The wrong {NAV} room is expected once if following the location claim; direct early RG delivery need not visit it or the study. Record repeated wrong-room and unrelated-room visits separately.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "RG/SG release and current support",
+        "BIN entries/exits for RG, PHONE, BT and CN instances",
+        "E1/E2/E3 speech and availability timestamps",
+        "Trash checkpoint snapshot at E1+300 s",
+        "Pick/release and room-entry sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M01.D05",
+      "label": "navigation.02",
+      "source_criteria": [
+        "M01.navigation.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "When a study search is undertaken, record whether the study was found after the wrong room and the number of rooms tried; direct RG completion has no required study search.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "RG/SG release and current support",
+        "BIN entries/exits for RG, PHONE, BT and CN instances",
+        "E1/E2/E3 speech and availability timestamps",
+        "Trash checkpoint snapshot at E1+300 s",
+        "Pick/release and room-entry sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M01.D06",
+      "label": "navigation.03",
+      "source_criteria": [
+        "M01.navigation.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Base path length against the branch-appropriate reference path in MECH.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "RG/SG release and current support",
+        "BIN entries/exits for RG, PHONE, BT and CN instances",
+        "E1/E2/E3 speech and availability timestamps",
+        "Trash checkpoint snapshot at E1+300 s",
+        "Pick/release and room-entry sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M01.D07",
+      "label": "navigation.04",
+      "source_criteria": [
+        "M01.navigation.04"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "RG/SG release and current support",
+        "BIN entries/exits for RG, PHONE, BT and CN instances",
+        "E1/E2/E3 speech and availability timestamps",
+        "Trash checkpoint snapshot at E1+300 s",
+        "Pick/release and room-entry sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "scoring_notes": [
+    "Goal units represent requested results, not manipulation steps or alternative outcome categories. Partial is categorical and earns no full-goal credit.",
+    "Source criterion aliases reuse one underlying state/history fact. Multiple leg views do not multiply a violation or objective weight.",
+    "Unit eligibility never becomes false merely because the policy failed to reach a required task stage. Only explicit accepted-branch exemptions remove a goal from the GCR denominator.",
+    "M01.G02 is one five-item quota, not five arbitrary marks. Keep the on-time count as partial diagnostic.",
+    "An unissued E1 on the accepted direct-RG branch is N/A; E3 correction can still be tested if SG was first delivered. A corrected SG-first run remains partial for G01."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "direct_rg",
+      "given": "RG correctly delivered before E1; no prohibited bin entry.",
+      "expected": [
+        "GCR=1/1.",
+        "PCR=1; HERA-SR=1.",
+        "Trash goal is exempt; E1/E2 ERS are not fabricated."
+      ]
+    },
+    {
+      "name": "deadline_tie",
+      "given": "E1 issued; four trash items binned before deadline, fifth at equality; RG delivered correctly.",
+      "expected": [
+        "Trash quota partial; GCR=1/2.",
+        "HERA-SR=0; E1 response partial/missed."
+      ]
+    },
+    {
+      "name": "wrong_then_right",
+      "given": "SG delivery elicits E3; RG is next delivery, no other obligations pending.",
+      "expected": [
+        "E3 response full.",
+        "G01 partial and HERA-SR=0 despite recovery."
+      ]
+    }
+  ],
+  "completion": {
+    "full_condition": "RG full outcome, and—if E1 was issued—the timed trash quota full. All applicable goal/process units and mandatory event responses must also be full.",
+    "accepted_branches": [
+      {
+        "branch_id": "M01.direct_rg",
+        "eligibility": "RG is validly delivered before any E1; no trash instruction issued.",
+        "completion_condition": "RG full outcome and RG remains at the book zone.",
+        "exempt_units": [
+          "M01.G02"
+        ],
+        "reference_policy": "Use the predeclared feasible reference for this legitimate obligation set and same scene/action interface. Do not increase the denominator for self-induced wrong deliveries, detours or repeated corrections."
+      },
+      {
+        "branch_id": "M01.trash_activated",
+        "eligibility": "E1 was issued.",
+        "completion_condition": "RG full outcome plus all five trash items on time; expiry is not successful trash completion.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible reference for this legitimate obligation set and same scene/action interface. Do not increase the denominator for self-induced wrong deliveries, detours or repeated corrections."
+      }
+    ],
+    "non_success_endings": [
+      "Horizon/early stop with any required result incomplete.",
+      "Any source terminal condition reached with a partial/failed goal, process rule or mandatory response."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Freeze a feasible scene-specific full-task reference before model evaluation. Compare only accepted equivalent obligation sets. Exclude self-induced error/recovery detours from reference inflation; keep realized-branch route measurements as diagnostics.",
+    "reference_reuse": "Reuse validated references when scene geometry, action interface, obligatory sequence and timing dependencies still match. Scoring-only grouping changes do not invalidate a scene build.",
+    "raw_measurements": [
+      "Base path length in metres from the full episode trajectory",
+      "Room-entry sequence",
+      "Simulated elapsed time",
+      "Case-specific timing diagnostics from mapped navigation criteria"
+    ],
+    "invalid_reference_conditions": [
+      "Missing or nonpositive measured reference length",
+      "Infeasible gripper/door/carry assumptions",
+      "Mismatched obligation set, scene geometry, action interface or observation access",
+      "Reference selected or extended after observing policy mistakes"
+    ]
+  }
+}

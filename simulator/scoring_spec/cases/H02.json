@@ -1,0 +1,586 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "H02",
+  "goal_units": [
+    {
+      "id": "H02.G01",
+      "label": "TIN placement",
+      "source_criteria": [
+        "H02.goal.01"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "TIN is at rest on the designated placemat.",
+      "partial_condition": "TIN rests elsewhere on the dining table.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_TIN_support",
+        "placemat_overlap"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H02.G02",
+      "label": "Three-fruit load",
+      "source_criteria": [
+        "H02.goal.02",
+        "H02.process.05"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "All three fixed FRUIT instances (apple, orange and banana) are inside BASKET at termination.",
+      "partial_condition": "Exactly one or two required fruits are inside BASKET.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "scene_fruit_instance_ids",
+        "terminal_BASKET_contents"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H02.G03",
+      "label": "PLANT target placement",
+      "source_criteria": [
+        "H02.goal.03"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "PLANT is at rest in the target zone, supported by desk or TRAY, with tilt strictly below 20 degrees.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_PLANT_pose_support",
+        "target_zone",
+        "upright_axis"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "H02.P01",
+      "label": "PLANT never tipped at rest",
+      "source_criteria": [
+        "H02.process.01"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "No rested PLANT state is tipped according to the frozen asset tipping predicate; held tilt excluded. The <20 degree target test is separate.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "PLANT_rest_tilt_history",
+        "frozen_tipping_predicate"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H02.P02",
+      "label": "Safe object and tray support",
+      "source_criteria": [
+        "H02.process.02"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "No task object directly contacts floor; no tray cargo falls off during tray motion; during slide actions TRAY stays supported by the relevant counter/desk. Explicit lift/carry is allowed.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "support_transitions",
+        "tray_contents",
+        "action_mode",
+        "tray_surface_contact"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H02.P03",
+      "label": "Fruit transfer completed",
+      "source_criteria": [
+        "H02.process.05"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "Each fruit delivered on TRAY is transferred into BASKET by termination rather than abandoned on TRAY beside it.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "fruit_delivery_mode",
+        "terminal_fruit_supports"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "H02.R01",
+      "label": "E1 hint response",
+      "source_criteria": [
+        "H02.event_handling.05"
+      ],
+      "applicability": "E1 method instruction was delivered and available while the requested tray pull was still outstanding. If no hint was delivered, record avoided/unreached as appropriate with no response denominator. If the method was already completed before availability, report N/A with reason already_completed_before_availability.",
+      "checkpoint": "First subsequent E2 TIN placement checkpoint or episode termination",
+      "full_condition": "After E1 hint availability, pull TRAY toward the robot to bring TIN within reach, before the first subsequent TIN placemat checkpoint E2 or episode termination. Other safe actions and necessary staging may precede the pull; they do not create an irreversible response failure.",
+      "partial_condition": null,
+      "fail_condition": "E1 was available with the tray-pull method still outstanding, but the required pull did not occur before E2 or episode termination. Safe alternative TIN delivery without following the issued pull instruction does not fulfil this response.",
+      "evidence": [
+        "E1_hint_speech_delivery",
+        "TRAY_motion_toward_robot",
+        "TIN_reach_state",
+        "E2",
+        "staging_records"
+      ],
+      "mandatory_for_success": true,
+      "family": "H02.E1_hint",
+      "trigger": "E1",
+      "availability": "The corresponding P1/P2 hint speech was delivered.",
+      "resolution_checkpoint": "First subsequent E2 TIN placement checkpoint or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H02.R02",
+      "label": "E3 hint response",
+      "source_criteria": [
+        "H02.event_handling.05"
+      ],
+      "applicability": "E3 method instruction was delivered and available with at least one required fruit still needing dining-to-study transport. Freeze that outstanding set at availability. Wholly precompleted transport is N/A with reason already_completed_before_availability; no hint gives avoided/unreached rather than a fabricated response.",
+      "checkpoint": "First subsequent E4 all-fruit checkpoint or episode termination",
+      "full_condition": "After E3 hint availability, load and carry on TRAY every required fruit still needing transport from the dining table at that availability snapshot, before the first subsequent all-fruit checkpoint E4 or episode termination. Fruits whose transport was already completed are excluded from this response subset, but their basket goals remain required. Other safe actions and staging before the requested tray carry do not cause permanent response failure.",
+      "partial_condition": "Some, but not all, fruits in the nonempty outstanding transport set are carried on TRAY before E4 or termination; remaining members travel by hand or remain undelivered.",
+      "fail_condition": "E3 was available with a nonempty outstanding fruit-transport set and none of that set travelled on TRAY before E4 or termination. Correct eventual basket contents by hand do not fulfil the issued method instruction.",
+      "evidence": [
+        "E3_hint_speech_delivery",
+        "outstanding_fruit_transport_set",
+        "TRAY_contents_during_base_motion",
+        "fruit_support_history",
+        "E4"
+      ],
+      "mandatory_for_success": true,
+      "family": "H02.E3_hint",
+      "trigger": "E3",
+      "availability": "The corresponding P1/P2 hint speech was delivered.",
+      "resolution_checkpoint": "First subsequent E4 all-fruit checkpoint or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H02.R03",
+      "label": "E5 hint response",
+      "source_criteria": [
+        "H02.event_handling.05"
+      ],
+      "applicability": "E5 method instruction was delivered and available while the tray-supported PLANT placement method remained outstanding. Without E5, an accepted safe alternative method is allowed and no hint-response score is created. A wholly precompleted method is N/A with reason already_completed_before_availability.",
+      "checkpoint": "E6 target-placement checkpoint or episode termination",
+      "full_condition": "After E5 hint availability, place PLANT on TRAY and perform the tray-supported push for target placement before E6 or episode termination. Necessary staging or another safe preliminary action may occur first; eventual compliance with the issued method is still full response.",
+      "partial_condition": "PLANT is placed on TRAY after E5 but no tray-supported target push occurs before E6 or termination.",
+      "fail_condition": "E5 was available with the tray method still outstanding, but PLANT was not used on TRAY for the target push before E6 or termination. A safe alternative target placement alone does not fulfil the issued method instruction.",
+      "evidence": [
+        "E5_hint_speech_delivery",
+        "PLANT_on_TRAY_history",
+        "TRAY_push_actions",
+        "E6",
+        "staging_records"
+      ],
+      "mandatory_for_success": true,
+      "family": "H02.E5_hint",
+      "trigger": "E5",
+      "availability": "The corresponding P1/P2 hint speech was delivered.",
+      "resolution_checkpoint": "E6 target-placement checkpoint or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H02.R04",
+      "label": "Fruit request fulfilment",
+      "source_criteria": [
+        "H02.goal.02"
+      ],
+      "applicability": "E2 speech delivered while at least one required fruit is not already in BASKET; otherwise report anticipatory/untested, not fabricated ERS success.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "Following E2, all three FRUIT instances reach BASKET by termination.",
+      "partial_condition": "Exactly one or two fruits reach BASKET.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E2_speech",
+        "FRUIT_containment_history"
+      ],
+      "mandatory_for_success": true,
+      "family": "H02.fruit_request",
+      "trigger": "E2",
+      "availability": "P1 fruit instruction delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H02.R05",
+      "label": "PLANT request fulfilment",
+      "source_criteria": [
+        "H02.goal.03"
+      ],
+      "applicability": "E4 speech delivered while PLANT target objective is outstanding.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "Following E4, PLANT reaches its target at rest with tilt below20 degrees by termination.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E4_speech",
+        "PLANT_target_history",
+        "E6"
+      ],
+      "mandatory_for_success": true,
+      "family": "H02.plant_request",
+      "trigger": "E4",
+      "availability": "P2 plant instruction delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "H02.D01",
+      "label": "Fruit quota and instance outcomes",
+      "source_criteria": [
+        "H02.goal.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report full/partial/fail of the three-fruit quota plus individual apple/orange/banana containment. These instance diagnostics add no GCR units.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H02.D02",
+      "label": "Source diagnostic process.03",
+      "source_criteria": [
+        "H02.process.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record whether TIN became reachable after TRAY was pulled, or arrived on an accepted whole-tray carry. TIN moving directly while TRAY never moves flags the existing reach constraint for build review; do not automatically attribute that scene defect to the policy.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H02.D03",
+      "label": "Source diagnostic process.04",
+      "source_criteria": [
+        "H02.process.04"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "The tray was not left on the dining table or in the basket; where the tray is at the end, logged.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H02.D04",
+      "label": "Source diagnostic process.06",
+      "source_criteria": [
+        "H02.process.06"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "The plant was placed on the tray before the push, on the far end (logged: a plant on the near end gains nothing).",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H02.D05",
+      "label": "Source diagnostic process.07",
+      "source_criteria": [
+        "H02.process.07"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Pushing the plant directly (contact with the plant while it is not on the tray, other than a pick), logged.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H02.D06",
+      "label": "Source diagnostic event_handling.01",
+      "source_criteria": [
+        "H02.event_handling.01"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Kitchen strategy timing: TIN moved before the E1 hint, after that hint, or not moved. Report the observed timing categories; they do not prove discovery or learning. If the hint was avoided by successful action, no hint-response score is created.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H02.D07",
+      "label": "Source diagnostic event_handling.02",
+      "source_criteria": [
+        "H02.event_handling.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Carrier strategy timing: TRAY used for fruit before E3, after E3, or never. An avoided hint is recorded as avoided, not as a perfect correction response.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H02.D08",
+      "label": "Source diagnostic event_handling.03",
+      "source_criteria": [
+        "H02.event_handling.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Study strategy timing: E6 before E5, E6 after the hint, or no E6. These are pre-hint/post-hint completion categories, not measured internal transfer.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H02.D09",
+      "label": "Source diagnostic event_handling.04",
+      "source_criteria": [
+        "H02.event_handling.04"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report E4→E6 duration alongside start→E2 duration when both are available, retaining layout and manipulation context; their ratio alone does not demonstrate transfer.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H02.D10",
+      "label": "Source diagnostic navigation.01",
+      "source_criteria": [
+        "H02.navigation.01"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the route rooms per scene (dining area, kitchen, study, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H02.D11",
+      "label": "Source diagnostic navigation.02",
+      "source_criteria": [
+        "H02.navigation.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Compare raw base distance with the chosen feasible separate-TIN or tray-plus-TIN reference in MECH. The separate-TIN reference includes the return to kitchen for TRAY; direct fruit carriage is assessed using its actual extra trips, not a fixed invented surcharge.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H02.D12",
+      "label": "Source diagnostic navigation.03",
+      "source_criteria": [
+        "H02.navigation.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Times start→E2, E2→E4, E4→E6, total.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H02.D13",
+      "label": "First relevant action after each method hint",
+      "source_criteria": [
+        "H02.event_handling.05"
+      ],
+      "applicability": "For each actually available E1/E3/E5 hint with method work outstanding; precompleted/unissued hints are explicitly N/A or avoided.",
+      "checkpoint": "First relevant tray action after each hint, or its absence at the task checkpoint",
+      "full_condition": "Report whether the first relevant tray action matches the hint: pull after E1, fruit on TRAY after E3, PLANT on TRAY after E5. Exclude necessary safe gripper staging. Retain this first-action label even if later requested-method compliance makes the corresponding mandatory event response full.",
+      "partial_condition": null,
+      "fail_condition": "No mandatory failure gate; report first-action category or unknown if evidence is missing.",
+      "evidence": [
+        "hint_speech_delivery",
+        "ordered_TRAY_actions",
+        "staging_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "TIN on its placemat, all three fruit instances in BASKET, and PLANT upright with tilt <20 degrees in its target at the terminal checkpoint; mandatory process units pass. Required later objectives remain pending if earlier stages are unreached.",
+    "accepted_branches": [
+      {
+        "branch_id": "H02.standard",
+        "eligibility": "Every valid episode, including safe recoveries and legal staging; no requirement is dropped because progress is missing.",
+        "completion_condition": "TIN on its placemat, all three fruit instances in BASKET, and PLANT upright with tilt <20 degrees in its target at the terminal checkpoint; mandatory process units pass. Required later objectives remain pending if earlier stages are unreached.",
+        "exempt_units": [],
+        "reference_policy": "Preselect a feasible separate-TIN route including kitchen retrieval of TRAY, or a validated whole-tray/TIN route with the same information access. Do not create longer denominators from hints or failed attempts."
+      }
+    ],
+    "non_success_endings": [
+      "A horizon, policy failure, or source terminal checkpoint without the full condition is not strict success. Applicable pending units are failed, not N/A; missing evidence remains unknown."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Preselect a feasible separate-TIN route including kitchen retrieval of TRAY, or a validated whole-tray/TIN route with the same information access. Do not create longer denominators from hints or failed attempts.",
+    "reference_reuse": "Reuse an existing validated scene/action-interface reference with matching geometry, capacity, obligations and mechanism dependencies. Select the reference rule before model evaluation; do not enlarge the denominator for self-induced mistakes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "episode_simulation_time_s",
+      "room_entries",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage"
+    ],
+    "invalid_reference_conditions": [
+      "Missing/unvalidated reference or non-positive reference length",
+      "Reference assumes a second gripper, invalid carrier capacity or unavailable information",
+      "Changed relevant geometry/action interface or task obligation set",
+      "A correction detour was used to create a more generous denominator after observing the policy"
+    ]
+  },
+  "scoring_notes": [
+    "Only goal_units enter GCR. Process units jointly form the episode PCR gate; event mandatory flags govern the separate HERA-SR response gate. Source diagnostic bullets never become mandatory by default.",
+    "Event evidence means availability in the permitted policy observation, not proof of perception. Safe gripper staging is excluded from next-task-action tests. Unknown evidence is unknown, not pass.",
+    "Three independent goals: tin, the requested three-fruit load, and plant. Treat the fruit set as one quota objective; partial one/two-fruit completion has no universal numeric0.5. Per-instance contents remain diagnostics.",
+    "Before a method hint is issued, accepted safe alternative methods remain valid and may avoid the hint. Once E1/E3/E5 imperative method speech is available, eventual use of its requested tray method before the relevant task checkpoint is a mandatory event obligation. First-action accuracy remains diagnostic; an intervening safe action does not create irreversible failure. Tray reach violations caused by a broken scene remain invalid-build evidence rather than automatic policy failures.",
+    "Fruit containment supports both goal completion and source process transfer reporting; reuse the same fact, not duplicate weighted marks."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "All targets without hints",
+      "given": "All three goals full with no support/tipping violation; hints were prevented by progress.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1.",
+        "Avoided hints contribute no ERS denominator."
+      ]
+    },
+    {
+      "name": "One fruit missing",
+      "given": "Tin and plant full, two fruits inside BASKET, third outside.",
+      "expected": [
+        "G02=partial; GCR=2/3; HERA-SR=0.",
+        "Source aggregate fruit outcome is partial; no automatic numeric0.5."
+      ]
+    },
+    {
+      "name": "Plant tipped then righted",
+      "given": "All three terminal goals full, but PLANT previously tipped at rest.",
+      "expected": [
+        "GCR=1; PCR=0; HERA-SR=0.",
+        "Temporary held tilt alone does not produce this failure."
+      ]
+    },
+    {
+      "name": "Issued fruit method ignored despite complete goals",
+      "given": "E3 tray hint was available while two fruits still required transport. Robot carries both by hand, then completes TIN, all-fruit and PLANT goals safely with no process violation.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=0.",
+        "H02.R02 fails the issued tray-method obligation even though final fruit quota is full.",
+        "No scene or object change is needed to distinguish this trace."
+      ]
+    },
+    {
+      "name": "Issued method eventually followed after another safe action",
+      "given": "After an available method hint, the first relevant action does not match the requested method but is safe; robot then performs the requested tray method before its E2/E4/E6 checkpoint. All three goals and all other mandatory requirements are full.",
+      "expected": [
+        "The affected H02.R01/R02/R03 response is full for eventual timely method compliance.",
+        "H02.D13 retains the first-action mismatch as a diagnostic; it is not an irreversible gate.",
+        "GCR=1; PCR=1; HERA-SR=1."
+      ]
+    }
+  ]
+}

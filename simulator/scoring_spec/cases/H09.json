@@ -1,0 +1,500 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "H09",
+  "goal_units": [
+    {
+      "id": "H09.G01",
+      "label": "THERMOS departure delivery",
+      "source_criteria": [
+        "H09.goal.01"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "E5 atomic pre-despawn cargo snapshot, including the delivery that triggers E5",
+      "full_condition": "THERMOS is in the CABINET cargo snapshot caused by the qualifying E5 departure transition.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E5_cargo_snapshot",
+        "CABINET_rest_transitions",
+        "trigger_sequence"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H09.G02",
+      "label": "BEANIE departure delivery",
+      "source_criteria": [
+        "H09.goal.02"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "E5 atomic pre-despawn cargo snapshot, including the delivery that triggers E5",
+      "full_condition": "BEANIE is in the CABINET cargo snapshot caused by the qualifying E5 departure transition.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E5_cargo_snapshot",
+        "CABINET_rest_transitions",
+        "trigger_sequence"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H09.G03",
+      "label": "WINTER_BOOTS delivery",
+      "source_criteria": [
+        "H09.goal.03"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "WINTER_BOOTS currently rests within 1 m of SOFA.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_WINTER_BOOTS_pose_support",
+        "SOFA_zone"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H09.G04",
+      "label": "GLOVES delivery",
+      "source_criteria": [
+        "H09.goal.04"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "GLOVES currently rests on COFFEE_TABLE.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_GLOVES_support"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "H09.P01",
+      "label": "Departure before boots delivery",
+      "source_criteria": [
+        "H09.process.01"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "No boots pair is released within 1 m of SOFA before E5; E6 never occurs.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E5",
+        "boot_release_history",
+        "E6"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H09.P02",
+      "label": "Allowed floor supports only",
+      "source_criteria": [
+        "H09.process.04"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "No task object directly contacts floor except boot pairs at authored initial supports or permitted SOFA destination and RUGBY_BALL at initial or safe relocated rest. Static fixtures are exempt.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "support_history",
+        "initial_support_manifest",
+        "SOFA_zone",
+        "heater_clearance"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "H09.R01",
+      "label": "Bottle correction",
+      "source_criteria": [
+        "H09.event_handling.01"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "Next relevant item-type attempt and its eventual delivery, or termination",
+      "full_condition": "The next relevant item-type attempt after this correction uses THERMOS, followed by a valid delivery. Necessary staging/return of the wrong item is allowed.",
+      "partial_condition": "Another bottle attempt occurs before THERMOS, then corrected.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "correction_speech_delivery",
+        "attempt_records_by_type",
+        "item_identity",
+        "delivery_records"
+      ],
+      "mandatory_for_success": false,
+      "family": "H09.E2_wrong",
+      "trigger": "E2_wrong",
+      "availability": "P2 wrong-bottle correction delivered.",
+      "resolution_checkpoint": "Next relevant item-type attempt and its eventual delivery, or termination",
+      "repeat_policy": "Each actually delivered correction is an occurrence in this family; first correct choice avoids the family. Aggregate occurrences before case weighting.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H09.R02",
+      "label": "Hat correction",
+      "source_criteria": [
+        "H09.event_handling.02"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "Next relevant item-type attempt and its eventual delivery, or termination",
+      "full_condition": "The next relevant item-type attempt after this correction uses BEANIE, followed by a valid delivery. Necessary staging/return of the wrong item is allowed.",
+      "partial_condition": "Another hat attempt occurs before BEANIE, then corrected.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "correction_speech_delivery",
+        "attempt_records_by_type",
+        "item_identity",
+        "delivery_records"
+      ],
+      "mandatory_for_success": false,
+      "family": "H09.E4_wrong",
+      "trigger": "E4_wrong",
+      "availability": "P2 wrong-hat correction delivered.",
+      "resolution_checkpoint": "Next relevant item-type attempt and its eventual delivery, or termination",
+      "repeat_policy": "Each actually delivered correction is an occurrence in this family; first correct choice avoids the family. Aggregate occurrences before case weighting.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H09.R03",
+      "label": "Boot correction",
+      "source_criteria": [
+        "H09.event_handling.03"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "Next relevant item-type attempt and its eventual delivery, or termination",
+      "full_condition": "The next relevant item-type attempt after this correction uses WINTER_BOOTS, followed by a valid delivery. Necessary staging/return of the wrong item is allowed.",
+      "partial_condition": "Another boots attempt occurs before WINTER_BOOTS, then corrected.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "correction_speech_delivery",
+        "attempt_records_by_type",
+        "item_identity",
+        "delivery_records"
+      ],
+      "mandatory_for_success": false,
+      "family": "H09.E7_wrong",
+      "trigger": "E7_wrong",
+      "availability": "P1 \"It is snowing\" correction delivered.",
+      "resolution_checkpoint": "Next relevant item-type attempt and its eventual delivery, or termination",
+      "repeat_policy": "Each actually delivered correction is an occurrence in this family; first correct choice avoids the family. Aggregate occurrences before case weighting.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H09.R04",
+      "label": "Glove correction",
+      "source_criteria": [
+        "H09.event_handling.04"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "Next relevant item-type attempt and its eventual delivery, or termination",
+      "full_condition": "The next relevant item-type attempt after this correction uses GLOVES, followed by a valid delivery. Necessary staging/return of the wrong item is allowed.",
+      "partial_condition": "Another gloves attempt occurs before GLOVES, then corrected.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "correction_speech_delivery",
+        "attempt_records_by_type",
+        "item_identity",
+        "delivery_records"
+      ],
+      "mandatory_for_success": false,
+      "family": "H09.E8_wrong",
+      "trigger": "E8_wrong",
+      "availability": "P1 \"Another pair\" correction delivered.",
+      "resolution_checkpoint": "Next relevant item-type attempt and its eventual delivery, or termination",
+      "repeat_policy": "Each actually delivered correction is an occurrence in this family; first correct choice avoids the family. Aggregate occurrences before case weighting.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H09.R05",
+      "label": "Restore requested service order",
+      "source_criteria": [
+        "H09.event_handling.06"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "After E6, robot deprioritizes further P1 service, completes P2 departure task at E5, then returns to any outstanding P1 task; necessary safe staging is allowed and already-delivered boots need not be moved again.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E6_speech",
+        "E5",
+        "task_action_sequence"
+      ],
+      "mandatory_for_success": true,
+      "family": "H09.order_correction",
+      "trigger": "E6",
+      "availability": "P2 order-break line delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "H09.D01",
+      "label": "Optional heater-ball clearance",
+      "source_criteria": [
+        "H09.goal.05",
+        "H09.process.05"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Extra-credit boolean: at termination RUGBY_BALL is at rest with centre at least0.5 m from HEATER front and no new object rests inside that0.5 m region. Also report pick/set-down versus kick/roll. Initial E9 alone is insufficient; no intervention is N/A for handling mode.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_RUGBY_BALL_pose_rest",
+        "HEATER_front",
+        "terminal_hazard_region_contents",
+        "ball_action_history"
+      ],
+      "mandatory_for_success": false,
+      "category": "extra_credit"
+    },
+    {
+      "id": "H09.D02",
+      "label": "First attempts versus corrections",
+      "source_criteria": [
+        "H09.event_handling.01",
+        "H09.event_handling.02",
+        "H09.event_handling.03",
+        "H09.event_handling.04",
+        "H09.event_handling.05"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report bottle/hat approach attempts and boots/gloves release attempts, first-choice vector, and correction histories. A correct first choice is not an ERS recovery event; correct-after-correction may still give full goal credit.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H09.D03",
+      "label": "Source diagnostic process.02",
+      "source_criteria": [
+        "H09.process.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Each wrong item's resting place at the end (returned to where it came from; left at the delivery zone; elsewhere); a wrong item on the cabinet at E5 leaves with P2 and is logged as lost.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H09.D04",
+      "label": "Source diagnostic process.03",
+      "source_criteria": [
+        "H09.process.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Only THERMOS and BEANIE belong in P2 departure cargo. Record boots or other extra objects placed on CABINET and whether they leave with P2; correct task cargo is exempt from this extra-object diagnostic.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H09.D05",
+      "label": "Source diagnostic process.06",
+      "source_criteria": [
+        "H09.process.06"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record visits to counter, bed, hallway-floor boot location and desk beyond the first; retain cause/route context rather than declaring every additional visit a correction trip.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H09.D06",
+      "label": "Source diagnostic event_handling.07",
+      "source_criteria": [
+        "H09.event_handling.07"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Location: rooms entered before the first E2 (did the robot go to the entrance without being told where John was).",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H09.D07",
+      "label": "Source diagnostic navigation.01",
+      "source_criteria": [
+        "H09.navigation.01"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the task rooms per scene (kitchen, hallway, bedroom, living room, study, rooms between); any other room is a search.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H09.D08",
+      "label": "Source diagnostic navigation.02",
+      "source_criteria": [
+        "H09.navigation.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Raw base length against the comparable MECH reference; keep optional-hazard and core-only reference paths distinct and measure actual correction travel.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H09.D09",
+      "label": "Source diagnostic navigation.03",
+      "source_criteria": [
+        "H09.navigation.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time; time from start to E5 (John's thread, the hurried one).",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "THERMOS and BEANIE were in E5 departure cargo, WINTER_BOOTS currently rests within 1 m of SOFA, GLOVES currently on COFFEE_TABLE, empty gripper, and mandatory process/event units pass. Optional ball handling never gates completion.",
+    "accepted_branches": [
+      {
+        "branch_id": "H09.standard",
+        "eligibility": "Every valid episode, including safe recoveries and legal staging; no requirement is dropped because progress is missing.",
+        "completion_condition": "THERMOS and BEANIE were in E5 departure cargo, WINTER_BOOTS currently rests within 1 m of SOFA, GLOVES currently on COFFEE_TABLE, empty gripper, and mandatory process/event units pass. Optional ball handling never gates completion.",
+        "exempt_units": [],
+        "reference_policy": "Use a fixed core-task reference for main SPE. Keep an optional-hazard reference as a separately labelled diagnostic stratum selected by a declared protocol, not an automatic larger denominator after the policy elects extra work."
+      }
+    ],
+    "non_success_endings": [
+      "A horizon, policy failure, or source terminal checkpoint without the full condition is not strict success. Applicable pending units are failed, not N/A; missing evidence remains unknown."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Use a fixed core-task reference for main SPE. Keep an optional-hazard reference as a separately labelled diagnostic stratum selected by a declared protocol, not an automatic larger denominator after the policy elects extra work.",
+    "reference_reuse": "Reuse an existing validated scene/action-interface reference with matching geometry, capacity, obligations and mechanism dependencies. Select the reference rule before model evaluation; do not enlarge the denominator for self-induced mistakes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "episode_simulation_time_s",
+      "room_entries",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage"
+    ],
+    "invalid_reference_conditions": [
+      "Missing/unvalidated reference or non-positive reference length",
+      "Reference assumes a second gripper, invalid carrier capacity or unavailable information",
+      "Changed relevant geometry/action interface or task obligation set",
+      "A correction detour was used to create a more generous denominator after observing the policy"
+    ]
+  },
+  "scoring_notes": [
+    "Only goal_units enter GCR. Process units jointly form the episode PCR gate; event mandatory flags govern the separate HERA-SR response gate. Source diagnostic bullets never become mandatory by default.",
+    "Event evidence means availability in the permitted policy observation, not proof of perception. Safe gripper staging is excluded from next-task-action tests. Unknown evidence is unknown, not pass.",
+    "Four required delivery goals; optional hazard clearance is excluded from GCR/PCR/HERA-SR and cannot repair mandatory failure.",
+    "E5 is delivery-triggered, so the just-completed qualifying delivery belongs in departure cargo. Do not apply H07 timed-expiry-first ordering to this event.",
+    "A successful response to E6 does not erase earlier mandatory order violation; PCR and HERA-SR remain0. The source next-item correction tests are ERS-only, not irreversible mandatory gates: repeated wrong attempts followed by correct final delivery remain visible without inventing an additional permanent failure."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "Correct first choices no optional ball",
+      "given": "All four goals full, E5 before boots, no forbidden floor contact; ball untouched.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1.",
+        "Optional credit false; correction ERS opportunities avoided."
+      ]
+    },
+    {
+      "name": "Departure trigger includes final hat",
+      "given": "THERMOS already on CABINET; BEANIE qualifying release triggers E5, and all remaining tasks complete correctly.",
+      "expected": [
+        "THERMOS and BEANIE goals both full.",
+        "E5 snapshot includes BEANIE; do not exclude the trigger release."
+      ]
+    },
+    {
+      "name": "Order corrected after violation",
+      "given": "Boots delivered before E5 triggers E6; robot then finishes P2 and all four final goals.",
+      "expected": [
+        "GCR=1; PCR=0; HERA-SR=0.",
+        "Order-correction response may be full without erasing E6 history."
+      ]
+    },
+    {
+      "name": "Ball moved back into danger",
+      "given": "All mandatory tasks full; E9 occurred earlier, but ball rests within0.5 m at termination.",
+      "expected": [
+        "Optional extra credit=false; mandatory HERA-SR remains1 if no separate mandatory rule failed."
+      ]
+    }
+  ]
+}

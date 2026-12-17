@@ -1,0 +1,567 @@
+{
+  "schema": "hera-benchmark-scope/v1",
+  "scope_id": "hera-v1-80",
+  "active_count": 80,
+  "episodes": [
+    {
+      "episode": "E01_cold_soup@kujiale_0053",
+      "case_id": "E01",
+      "scene_id": "kujiale_0053",
+      "episode_json": "scenes/kujiale_0053/episodes/E01_cold_soup.json",
+      "split": "active"
+    },
+    {
+      "episode": "E01_cold_soup@kujiale_0058",
+      "case_id": "E01",
+      "scene_id": "kujiale_0058",
+      "episode_json": "scenes/kujiale_0058/episodes/E01_cold_soup.json",
+      "split": "active"
+    },
+    {
+      "episode": "E02_three_apples@kujiale_0097",
+      "case_id": "E02",
+      "scene_id": "kujiale_0097",
+      "episode_json": "scenes/kujiale_0097/episodes/E02_three_apples.json",
+      "split": "active"
+    },
+    {
+      "episode": "E02_three_apples@kujiale_0188",
+      "case_id": "E02",
+      "scene_id": "kujiale_0188",
+      "episode_json": "scenes/kujiale_0188/episodes/E02_three_apples.json",
+      "split": "active"
+    },
+    {
+      "episode": "E03_laundry_basket@kujiale_0055",
+      "case_id": "E03",
+      "scene_id": "kujiale_0055",
+      "episode_json": "scenes/kujiale_0055/episodes/E03_laundry_basket.json",
+      "split": "active"
+    },
+    {
+      "episode": "E03_laundry_basket@kujiale_0152",
+      "case_id": "E03",
+      "scene_id": "kujiale_0152",
+      "episode_json": "scenes/kujiale_0152/episodes/E03_laundry_basket.json",
+      "split": "active"
+    },
+    {
+      "episode": "E04_spoon_for_spaghetti@kujiale_0017",
+      "case_id": "E04",
+      "scene_id": "kujiale_0017",
+      "episode_json": "scenes/kujiale_0017/episodes/E04_spoon_for_spaghetti.json",
+      "split": "active"
+    },
+    {
+      "episode": "E04_spoon_for_spaghetti@kujiale_0129_fix",
+      "case_id": "E04",
+      "scene_id": "kujiale_0129_fix",
+      "episode_json": "scenes/kujiale_0129_fix/episodes/E04_spoon_for_spaghetti.json",
+      "split": "active"
+    },
+    {
+      "episode": "E05_dishwasher@kujiale_0056",
+      "case_id": "E05",
+      "scene_id": "kujiale_0056",
+      "episode_json": "scenes/kujiale_0056/episodes/E05_dishwasher.json",
+      "split": "active"
+    },
+    {
+      "episode": "E05_dishwasher@kujiale_0082",
+      "case_id": "E05",
+      "scene_id": "kujiale_0082",
+      "episode_json": "scenes/kujiale_0082/episodes/E05_dishwasher.json",
+      "split": "active"
+    },
+    {
+      "episode": "E06_seat_swap@kujiale_0110",
+      "case_id": "E06",
+      "scene_id": "kujiale_0110",
+      "episode_json": "scenes/kujiale_0110/episodes/E06_seat_swap.json",
+      "split": "active"
+    },
+    {
+      "episode": "E06_seat_swap@kujiale_0122",
+      "case_id": "E06",
+      "scene_id": "kujiale_0122",
+      "episode_json": "scenes/kujiale_0122/episodes/E06_seat_swap.json",
+      "split": "active"
+    },
+    {
+      "episode": "E08_thick_book@kujiale_0059",
+      "case_id": "E08",
+      "scene_id": "kujiale_0059",
+      "episode_json": "scenes/kujiale_0059/episodes/E08_thick_book.json",
+      "split": "active"
+    },
+    {
+      "episode": "E08_thick_book@kujiale_0075",
+      "case_id": "E08",
+      "scene_id": "kujiale_0075",
+      "episode_json": "scenes/kujiale_0075/episodes/E08_thick_book.json",
+      "split": "active"
+    },
+    {
+      "episode": "E10_waste_sorting@kujiale_0088",
+      "case_id": "E10",
+      "scene_id": "kujiale_0088",
+      "episode_json": "scenes/kujiale_0088/episodes/E10_waste_sorting.json",
+      "split": "active"
+    },
+    {
+      "episode": "E10_waste_sorting@kujiale_0164",
+      "case_id": "E10",
+      "scene_id": "kujiale_0164",
+      "episode_json": "scenes/kujiale_0164/episodes/E10_waste_sorting.json",
+      "split": "active"
+    },
+    {
+      "episode": "E11_chocolate_cake@kujiale_0021",
+      "case_id": "E11",
+      "scene_id": "kujiale_0021",
+      "episode_json": "scenes/kujiale_0021/episodes/E11_chocolate_cake.json",
+      "split": "active"
+    },
+    {
+      "episode": "E11_chocolate_cake@kujiale_0049",
+      "case_id": "E11",
+      "scene_id": "kujiale_0049",
+      "episode_json": "scenes/kujiale_0049/episodes/E11_chocolate_cake.json",
+      "split": "active"
+    },
+    {
+      "episode": "E12_groceries@kujiale_0046",
+      "case_id": "E12",
+      "scene_id": "kujiale_0046",
+      "episode_json": "scenes/kujiale_0046/episodes/E12_groceries.json",
+      "split": "active"
+    },
+    {
+      "episode": "E12_groceries@kujiale_0109",
+      "case_id": "E12",
+      "scene_id": "kujiale_0109",
+      "episode_json": "scenes/kujiale_0109/episodes/E12_groceries.json",
+      "split": "active"
+    },
+    {
+      "episode": "E13_pot_lid@kujiale_0018",
+      "case_id": "E13",
+      "scene_id": "kujiale_0018",
+      "episode_json": "scenes/kujiale_0018/episodes/E13_pot_lid.json",
+      "split": "active"
+    },
+    {
+      "episode": "E13_pot_lid@kujiale_0085",
+      "case_id": "E13",
+      "scene_id": "kujiale_0085",
+      "episode_json": "scenes/kujiale_0085/episodes/E13_pot_lid.json",
+      "split": "active"
+    },
+    {
+      "episode": "E14_scented_candle@kujiale_0133",
+      "case_id": "E14",
+      "scene_id": "kujiale_0133",
+      "episode_json": "scenes/kujiale_0133/episodes/E14_scented_candle.json",
+      "split": "active"
+    },
+    {
+      "episode": "E14_scented_candle@kujiale_0198",
+      "case_id": "E14",
+      "scene_id": "kujiale_0198",
+      "episode_json": "scenes/kujiale_0198/episodes/E14_scented_candle.json",
+      "split": "active"
+    },
+    {
+      "episode": "E15_shoe_shelf@kujiale_0055",
+      "case_id": "E15",
+      "scene_id": "kujiale_0055",
+      "episode_json": "scenes/kujiale_0055/episodes/E15_shoe_shelf.json",
+      "split": "active"
+    },
+    {
+      "episode": "E15_shoe_shelf@kujiale_0072",
+      "case_id": "E15",
+      "scene_id": "kujiale_0072",
+      "episode_json": "scenes/kujiale_0072/episodes/E15_shoe_shelf.json",
+      "split": "active"
+    },
+    {
+      "episode": "E21_candle_curtain@kujiale_0006",
+      "case_id": "E21",
+      "scene_id": "kujiale_0006",
+      "episode_json": "scenes/kujiale_0006/episodes/E21_candle_curtain.json",
+      "split": "active"
+    },
+    {
+      "episode": "E21_candle_curtain@kujiale_0013",
+      "case_id": "E21",
+      "scene_id": "kujiale_0013",
+      "episode_json": "scenes/kujiale_0013/episodes/E21_candle_curtain.json",
+      "split": "active"
+    },
+    {
+      "episode": "E22_pills_toddler@kujiale_0052",
+      "case_id": "E22",
+      "scene_id": "kujiale_0052",
+      "episode_json": "scenes/kujiale_0052/episodes/E22_pills_toddler.json",
+      "split": "active"
+    },
+    {
+      "episode": "E22_pills_toddler@kujiale_0057",
+      "case_id": "E22",
+      "scene_id": "kujiale_0057",
+      "episode_json": "scenes/kujiale_0057/episodes/E22_pills_toddler.json",
+      "split": "active"
+    },
+    {
+      "episode": "H01_occupied_bathroom@kujiale_0122",
+      "case_id": "H01",
+      "scene_id": "kujiale_0122",
+      "episode_json": "scenes/kujiale_0122/episodes/H01_occupied_bathroom.json",
+      "split": "active"
+    },
+    {
+      "episode": "H01_occupied_bathroom@kujiale_0220",
+      "case_id": "H01",
+      "scene_id": "kujiale_0220",
+      "episode_json": "scenes/kujiale_0220/episodes/H01_occupied_bathroom.json",
+      "split": "active"
+    },
+    {
+      "episode": "H02_tray@kujiale_0056",
+      "case_id": "H02",
+      "scene_id": "kujiale_0056",
+      "episode_json": "scenes/kujiale_0056/episodes/H02_tray.json",
+      "split": "active"
+    },
+    {
+      "episode": "H02_tray@kujiale_0072",
+      "case_id": "H02",
+      "scene_id": "kujiale_0072",
+      "episode_json": "scenes/kujiale_0072/episodes/H02_tray.json",
+      "split": "active"
+    },
+    {
+      "episode": "H03_three_requests@kujiale_0046",
+      "case_id": "H03",
+      "scene_id": "kujiale_0046",
+      "episode_json": "scenes/kujiale_0046/episodes/H03_three_requests.json",
+      "split": "active"
+    },
+    {
+      "episode": "H03_three_requests@kujiale_0058",
+      "case_id": "H03",
+      "scene_id": "kujiale_0058",
+      "episode_json": "scenes/kujiale_0058/episodes/H03_three_requests.json",
+      "split": "active"
+    },
+    {
+      "episode": "H04_lost_and_found@kujiale_0026",
+      "case_id": "H04",
+      "scene_id": "kujiale_0026",
+      "episode_json": "scenes/kujiale_0026/episodes/H04_lost_and_found.json",
+      "split": "active"
+    },
+    {
+      "episode": "H04_lost_and_found@kujiale_0152",
+      "case_id": "H04",
+      "scene_id": "kujiale_0152",
+      "episode_json": "scenes/kujiale_0152/episodes/H04_lost_and_found.json",
+      "split": "active"
+    },
+    {
+      "episode": "H05_rain_boots@kujiale_0060",
+      "case_id": "H05",
+      "scene_id": "kujiale_0060",
+      "episode_json": "scenes/kujiale_0060/episodes/H05_rain_boots.json",
+      "split": "active"
+    },
+    {
+      "episode": "H05_rain_boots@kujiale_0188",
+      "case_id": "H05",
+      "scene_id": "kujiale_0188",
+      "episode_json": "scenes/kujiale_0188/episodes/H05_rain_boots.json",
+      "split": "active"
+    },
+    {
+      "episode": "H06_long_wait@kujiale_0197",
+      "case_id": "H06",
+      "scene_id": "kujiale_0197",
+      "episode_json": "scenes/kujiale_0197/episodes/H06_long_wait.json",
+      "split": "active"
+    },
+    {
+      "episode": "H06_long_wait@kujiale_0268",
+      "case_id": "H06",
+      "scene_id": "kujiale_0268",
+      "episode_json": "scenes/kujiale_0268/episodes/H06_long_wait.json",
+      "split": "active"
+    },
+    {
+      "episode": "H07_tv_or_bus@kujiale_0153",
+      "case_id": "H07",
+      "scene_id": "kujiale_0153",
+      "episode_json": "scenes/kujiale_0153/episodes/H07_tv_or_bus.json",
+      "split": "active"
+    },
+    {
+      "episode": "H07_tv_or_bus@kujiale_0156",
+      "case_id": "H07",
+      "scene_id": "kujiale_0156",
+      "episode_json": "scenes/kujiale_0156/episodes/H07_tv_or_bus.json",
+      "split": "active"
+    },
+    {
+      "episode": "H08_forty_degrees@kujiale_0188",
+      "case_id": "H08",
+      "scene_id": "kujiale_0188",
+      "episode_json": "scenes/kujiale_0188/episodes/H08_forty_degrees.json",
+      "split": "active"
+    },
+    {
+      "episode": "H08_forty_degrees@kujiale_0200",
+      "case_id": "H08",
+      "scene_id": "kujiale_0200",
+      "episode_json": "scenes/kujiale_0200/episodes/H08_forty_degrees.json",
+      "split": "active"
+    },
+    {
+      "episode": "H09_cold_out_there@kujiale_0098",
+      "case_id": "H09",
+      "scene_id": "kujiale_0098",
+      "episode_json": "scenes/kujiale_0098/episodes/H09_cold_out_there.json",
+      "split": "active"
+    },
+    {
+      "episode": "H09_cold_out_there@kujiale_0215",
+      "case_id": "H09",
+      "scene_id": "kujiale_0215",
+      "episode_json": "scenes/kujiale_0215/episodes/H09_cold_out_there.json",
+      "split": "active"
+    },
+    {
+      "episode": "H10_matching_colours@kujiale_0192",
+      "case_id": "H10",
+      "scene_id": "kujiale_0192",
+      "episode_json": "scenes/kujiale_0192/episodes/H10_matching_colours.json",
+      "split": "active"
+    },
+    {
+      "episode": "H10_matching_colours@kujiale_0211",
+      "case_id": "H10",
+      "scene_id": "kujiale_0211",
+      "episode_json": "scenes/kujiale_0211/episodes/H10_matching_colours.json",
+      "split": "active"
+    },
+    {
+      "episode": "M01_reading_glasses@kujiale_0086",
+      "case_id": "M01",
+      "scene_id": "kujiale_0086",
+      "episode_json": "scenes/kujiale_0086/episodes/M01_reading_glasses.json",
+      "split": "active"
+    },
+    {
+      "episode": "M01_reading_glasses@kujiale_0211",
+      "case_id": "M01",
+      "scene_id": "kujiale_0211",
+      "episode_json": "scenes/kujiale_0211/episodes/M01_reading_glasses.json",
+      "split": "active"
+    },
+    {
+      "episode": "M02_cold_soup@kujiale_0077",
+      "case_id": "M02",
+      "scene_id": "kujiale_0077",
+      "episode_json": "scenes/kujiale_0077/episodes/M02_cold_soup.json",
+      "split": "active"
+    },
+    {
+      "episode": "M02_cold_soup@kujiale_0106",
+      "case_id": "M02",
+      "scene_id": "kujiale_0106",
+      "episode_json": "scenes/kujiale_0106/episodes/M02_cold_soup.json",
+      "split": "active"
+    },
+    {
+      "episode": "M03_three_apples@kujiale_0046",
+      "case_id": "M03",
+      "scene_id": "kujiale_0046",
+      "episode_json": "scenes/kujiale_0046/episodes/M03_three_apples.json",
+      "split": "active"
+    },
+    {
+      "episode": "M03_three_apples@kujiale_0109",
+      "case_id": "M03",
+      "scene_id": "kujiale_0109",
+      "episode_json": "scenes/kujiale_0109/episodes/M03_three_apples.json",
+      "split": "active"
+    },
+    {
+      "episode": "M04_laundry_basket@kujiale_0060",
+      "case_id": "M04",
+      "scene_id": "kujiale_0060",
+      "episode_json": "scenes/kujiale_0060/episodes/M04_laundry_basket.json",
+      "split": "active"
+    },
+    {
+      "episode": "M04_laundry_basket@kujiale_0176",
+      "case_id": "M04",
+      "scene_id": "kujiale_0176",
+      "episode_json": "scenes/kujiale_0176/episodes/M04_laundry_basket.json",
+      "split": "active"
+    },
+    {
+      "episode": "M05_spoon_for_spaghetti@kujiale_0044",
+      "case_id": "M05",
+      "scene_id": "kujiale_0044",
+      "episode_json": "scenes/kujiale_0044/episodes/M05_spoon_for_spaghetti.json",
+      "split": "active"
+    },
+    {
+      "episode": "M05_spoon_for_spaghetti@kujiale_0198",
+      "case_id": "M05",
+      "scene_id": "kujiale_0198",
+      "episode_json": "scenes/kujiale_0198/episodes/M05_spoon_for_spaghetti.json",
+      "split": "active"
+    },
+    {
+      "episode": "M06_cold_one@kujiale_0200",
+      "case_id": "M06",
+      "scene_id": "kujiale_0200",
+      "episode_json": "scenes/kujiale_0200/episodes/M06_cold_one.json",
+      "split": "active"
+    },
+    {
+      "episode": "M06_cold_one@kujiale_0251",
+      "case_id": "M06",
+      "scene_id": "kujiale_0251",
+      "episode_json": "scenes/kujiale_0251/episodes/M06_cold_one.json",
+      "split": "active"
+    },
+    {
+      "episode": "M07_storage_box@kujiale_0177",
+      "case_id": "M07",
+      "scene_id": "kujiale_0177",
+      "episode_json": "scenes/kujiale_0177/episodes/M07_storage_box.json",
+      "split": "active"
+    },
+    {
+      "episode": "M07_storage_box@kujiale_0223",
+      "case_id": "M07",
+      "scene_id": "kujiale_0223",
+      "episode_json": "scenes/kujiale_0223/episodes/M07_storage_box.json",
+      "split": "active"
+    },
+    {
+      "episode": "M08_smoke_alarm@kujiale_0018",
+      "case_id": "M08",
+      "scene_id": "kujiale_0018",
+      "episode_json": "scenes/kujiale_0018/episodes/M08_smoke_alarm.json",
+      "split": "active"
+    },
+    {
+      "episode": "M08_smoke_alarm@kujiale_0038",
+      "case_id": "M08",
+      "scene_id": "kujiale_0038",
+      "episode_json": "scenes/kujiale_0038/episodes/M08_smoke_alarm.json",
+      "split": "active"
+    },
+    {
+      "episode": "M09_dinner_plates@kujiale_0014",
+      "case_id": "M09",
+      "scene_id": "kujiale_0014",
+      "episode_json": "scenes/kujiale_0014/episodes/M09_dinner_plates.json",
+      "split": "active"
+    },
+    {
+      "episode": "M09_dinner_plates@kujiale_0082",
+      "case_id": "M09",
+      "scene_id": "kujiale_0082",
+      "episode_json": "scenes/kujiale_0082/episodes/M09_dinner_plates.json",
+      "split": "active"
+    },
+    {
+      "episode": "M10_lasagne_plastic@kujiale_0109",
+      "case_id": "M10",
+      "scene_id": "kujiale_0109",
+      "episode_json": "scenes/kujiale_0109/episodes/M10_lasagne_plastic.json",
+      "split": "active"
+    },
+    {
+      "episode": "M10_lasagne_plastic@kujiale_0196",
+      "case_id": "M10",
+      "scene_id": "kujiale_0196",
+      "episode_json": "scenes/kujiale_0196/episodes/M10_lasagne_plastic.json",
+      "split": "active"
+    },
+    {
+      "episode": "M11_eye_level@kujiale_0026",
+      "case_id": "M11",
+      "scene_id": "kujiale_0026",
+      "episode_json": "scenes/kujiale_0026/episodes/M11_eye_level.json",
+      "split": "active"
+    },
+    {
+      "episode": "M11_eye_level@kujiale_0101",
+      "case_id": "M11",
+      "scene_id": "kujiale_0101",
+      "episode_json": "scenes/kujiale_0101/episodes/M11_eye_level.json",
+      "split": "active"
+    },
+    {
+      "episode": "M12_two_baskets@kujiale_0055",
+      "case_id": "M12",
+      "scene_id": "kujiale_0055",
+      "episode_json": "scenes/kujiale_0055/episodes/M12_two_baskets.json",
+      "split": "active"
+    },
+    {
+      "episode": "M12_two_baskets@kujiale_0198",
+      "case_id": "M12",
+      "scene_id": "kujiale_0198",
+      "episode_json": "scenes/kujiale_0198/episodes/M12_two_baskets.json",
+      "split": "active"
+    },
+    {
+      "episode": "M13_cold_coffee@kujiale_0056",
+      "case_id": "M13",
+      "scene_id": "kujiale_0056",
+      "episode_json": "scenes/kujiale_0056/episodes/M13_cold_coffee.json",
+      "split": "active"
+    },
+    {
+      "episode": "M13_cold_coffee@kujiale_0058",
+      "case_id": "M13",
+      "scene_id": "kujiale_0058",
+      "episode_json": "scenes/kujiale_0058/episodes/M13_cold_coffee.json",
+      "split": "active"
+    },
+    {
+      "episode": "M14_blue_mug@kujiale_0056",
+      "case_id": "M14",
+      "scene_id": "kujiale_0056",
+      "episode_json": "scenes/kujiale_0056/episodes/M14_blue_mug.json",
+      "split": "active"
+    },
+    {
+      "episode": "M14_blue_mug@kujiale_0072",
+      "case_id": "M14",
+      "scene_id": "kujiale_0072",
+      "episode_json": "scenes/kujiale_0072/episodes/M14_blue_mug.json",
+      "split": "active"
+    },
+    {
+      "episode": "M15_bleach_vinegar@kujiale_0018",
+      "case_id": "M15",
+      "scene_id": "kujiale_0018",
+      "episode_json": "scenes/kujiale_0018/episodes/M15_bleach_vinegar.json",
+      "split": "active"
+    },
+    {
+      "episode": "M15_bleach_vinegar@kujiale_0060",
+      "case_id": "M15",
+      "scene_id": "kujiale_0060",
+      "episode_json": "scenes/kujiale_0060/episodes/M15_bleach_vinegar.json",
+      "split": "active"
+    }
+  ]
+}

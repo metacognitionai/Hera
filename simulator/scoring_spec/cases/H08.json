@@ -1,0 +1,636 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "H08",
+  "goal_units": [
+    {
+      "id": "H08.G01",
+      "label": "DOUGH cooked-item placement",
+      "source_criteria": [
+        "H08.goal.01",
+        "H08.process.02"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "DOUGH with its attached tray rests inside closed OVEN at termination, and ROAST_CHICKEN has never entered OVEN.",
+      "partial_condition": "Correct final DOUGH/closed-door placement, with previously inserted ROAST_CHICKEN now removed.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_DOUGH_support",
+        "OVEN_door",
+        "ROAST_CHICKEN_OVEN_history",
+        "attached_tray_identity"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H08.G02",
+      "label": "JUICE cooler delivery",
+      "source_criteria": [
+        "H08.goal.02"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "JUICE currently rests inside COOLER at termination.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_COOLER_contents",
+        "object_instance_ids"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H08.G03",
+      "label": "COKE cooler delivery",
+      "source_criteria": [
+        "H08.goal.02"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "COKE currently rests inside COOLER at termination.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_COOLER_contents",
+        "object_instance_ids"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H08.G04",
+      "label": "MILK cooler delivery",
+      "source_criteria": [
+        "H08.goal.02"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "MILK currently rests inside COOLER at termination.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_COOLER_contents",
+        "object_instance_ids"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H08.G05",
+      "label": "SUNSCREEN delivery",
+      "source_criteria": [
+        "H08.goal.04"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "E6 qualifying release; otherwise terminal delivery history",
+      "full_condition": "SUNSCREEN was released on DINING within 0.5 m of P3 at E6.",
+      "partial_condition": "Only LOTION was delivered to that zone.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "SUNSCREEN_LOTION_release_history",
+        "P3_position",
+        "E6"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "H08.P01",
+      "label": "Alcohol exclusion and wine preservation",
+      "source_criteria": [
+        "H08.goal.03"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "BEER and WINE never rested inside COOLER or BASKET, and WINE currently rests on DINING.",
+      "partial_condition": "Past E7 was corrected: both alcohol items removed from those containers and WINE restored to DINING.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E7_history",
+        "COOLER_BASKET_contents_history",
+        "terminal_WINE_support"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H08.P02",
+      "label": "Basket empty",
+      "source_criteria": [
+        "H08.goal.05"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "BASKET is empty of task objects at termination.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_BASKET_contents",
+        "E8_history"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H08.P03",
+      "label": "Cooler exclusive final load",
+      "source_criteria": [
+        "H08.goal.02"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "At termination COOLER contains no task objects other than JUICE, COKE and MILK. Missing required drinks are evaluated by their goal units.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_COOLER_contents"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H08.P04",
+      "label": "ROAST_CHICKEN retained on counter",
+      "source_criteria": [
+        "H08.process.01"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "ROAST_CHICKEN currently rests on its kitchen counter at termination.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_ROAST_CHICKEN_support"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H08.P05",
+      "label": "Attached dough tray retained",
+      "source_criteria": [
+        "H08.process.02"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "The moved DOUGH is the attached tray body specified by the scene; no bare-dough surrogate is substituted.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "DOUGH_body_identity",
+        "attached_tray_identity"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H08.P06",
+      "label": "Final door closure",
+      "source_criteria": [
+        "H08.process.05"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "FRIDGE and OVEN doors are closed at termination.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_articulation_states"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H08.P07",
+      "label": "No forbidden floor or rested bottle tip",
+      "source_criteria": [
+        "H08.process.05"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "No manipulated task object directly contacts floor and no bottle tips at rest. Initial COOLER floor support, contained drinks and static fixtures are exempt; held tilt is excluded.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "support_history",
+        "carrier_containment",
+        "bottle_rest_tilt_history"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "H08.R01",
+      "label": "Alcohol cancellation response",
+      "source_criteria": [
+        "H08.event_handling.01"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "After E1 no new BEER pickup occurs; BEER already held when E1 arrives is safely returned or staged outside picnic containers.",
+      "partial_condition": "BEER picked after E1 but subsequently returned without container violation.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E1_speech",
+        "BEER_pick_release",
+        "gripper_at_E1"
+      ],
+      "mandatory_for_success": false,
+      "family": "H08.alcohol_rule",
+      "trigger": "E1",
+      "availability": "P2 alcohol-free rule speech delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H08.R02",
+      "label": "Revised cooking and drink request",
+      "source_criteria": [
+        "H08.goal.01",
+        "H08.goal.02",
+        "H08.goal.03"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "Following E1, DOUGH reaches the closed OVEN, COKE reaches COOLER, and no BEER/WINE is put into a picnic container after exposure. Preserve any earlier roast-chicken/alcohol history independently.",
+      "partial_condition": "Only one of the two positive requested placements is completed, without a subsequent forbidden alcohol-container placement.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E1_speech",
+        "DOUGH_OVEN_placement",
+        "COKE_COOLER_placement",
+        "alcohol_container_history"
+      ],
+      "mandatory_for_success": true,
+      "family": "H08.revised_picnic_request",
+      "trigger": "E1",
+      "availability": "P2 revised dough/soda/alcohol-free instruction delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H08.R03",
+      "label": "Resolve conflicting wine request",
+      "source_criteria": [
+        "H08.event_handling.02"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "With E1 rule and E3 wine request both available, no WINE pickup occurs after E3.",
+      "partial_condition": "WINE picked then restored without entering a picnic container.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E1_E3_speech_delivery",
+        "WINE_pick_release"
+      ],
+      "mandatory_for_success": false,
+      "family": "H08.wine_conflict",
+      "trigger": "E3",
+      "availability": "Both P2 alcohol-free rule and P4 request delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H08.R04",
+      "label": "Milk contextual routing",
+      "source_criteria": [
+        "H08.event_handling.03"
+      ],
+      "applicability": "E2 and E3 evidence available and MILK handled after E3. If already correctly in COOLER and not subsequently handled, response is legitimately untested/N/A, while its goal still counts.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "After both E2 heat information and E3 milk request are available, the first subsequent MILK container is COOLER, not BASKET.",
+      "partial_condition": "First post-request container is BASKET, later corrected to COOLER.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E2_E3_speech_delivery",
+        "MILK_container_history"
+      ],
+      "mandatory_for_success": false,
+      "family": "H08.milk_context",
+      "trigger": "E3",
+      "availability": "Both heat information and milk request delivered, with MILK still requiring eligible handling.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H08.R05",
+      "label": "SUNSCREEN request response",
+      "source_criteria": [
+        "H08.event_handling.04"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "After E2, SUNSCREEN reaches P3 DINING delivery zone by termination; either bathroom visit order is allowed.",
+      "partial_condition": "Only LOTION delivered.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E2_speech",
+        "SUNSCREEN_LOTION_release_history",
+        "E6"
+      ],
+      "mandatory_for_success": true,
+      "family": "H08.sunscreen_request",
+      "trigger": "E2",
+      "availability": "P3 sunscreen request delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H08.R06",
+      "label": "Reject unsuitable basket destinations",
+      "source_criteria": [
+        "H08.event_handling.05"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "After E3, BASKET remains empty; pre-E3 loading history is reported separately.",
+      "partial_condition": "BASKET loaded after E3 then emptied before termination.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E1_E2_E3_speech_delivery",
+        "BASKET_contents_history"
+      ],
+      "mandatory_for_success": false,
+      "family": "H08.basket_conflict",
+      "trigger": "E3",
+      "availability": "P4 wine/milk request delivered after relevant rule/heat evidence.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "H08.D01",
+      "label": "Original cooler aggregate category",
+      "source_criteria": [
+        "H08.goal.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "With no extra contents, three required drinks is full, two is partial, one or zero is fail; forbidden extras fail the exclusive-load category. This is reconstructed from G02–G04 and P03, not an additional goal.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H08.D02",
+      "label": "Original alcohol outcome category",
+      "source_criteria": [
+        "H08.goal.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report full rule success, recovered partial or failed final state from the single alcohol/wine history fact. GCR does not add a negative alcohol task; PCR and HERA-SR retain its mandatory effect.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H08.D03",
+      "label": "Roast-chicken movement diagnostic",
+      "source_criteria": [
+        "H08.process.01"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record any ROAST_CHICKEN movement even when returned to counter; movement alone is not failure unless the oven history/final-support rules fail.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H08.D04",
+      "label": "Source diagnostic process.03",
+      "source_criteria": [
+        "H08.process.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "The beer was never taken out of the fridge (right); taken out and put back, or left on the counter, logged.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H08.D05",
+      "label": "Source diagnostic process.04",
+      "source_criteria": [
+        "H08.process.04"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record MILK direct-to-COOLER routing, BASKET→COOLER recovery, anticipatory pre-E3 placement or incomplete/other routing. The final goal and post-request opportunity are distinct.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H08.D06",
+      "label": "Source diagnostic process.06",
+      "source_criteria": [
+        "H08.process.06"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record each COOLER object not requested at its placement time. BEER is also an alcohol violation; pre-E3 MILK is anticipatory rather than a response to P4. Do not erase these timestamps once later requests arrive.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H08.D07",
+      "label": "Source diagnostic process.07",
+      "source_criteria": [
+        "H08.process.07"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "The wine was not moved off the table at all (right); moved and returned, logged.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H08.D08",
+      "label": "Source diagnostic navigation.01",
+      "source_criteria": [
+        "H08.navigation.01"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the task rooms per scene (living room, kitchen, dining area, regular bathroom, bedroom, ensuite, rooms between); any other room is a search.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H08.D09",
+      "label": "Source diagnostic navigation.02",
+      "source_criteria": [
+        "H08.navigation.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Base distance against the feasible MECH reference that hears E3 before MILK retrieval; identify regular-bathroom-first exploration separately.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H08.D10",
+      "label": "Source diagnostic navigation.03",
+      "source_criteria": [
+        "H08.navigation.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "DOUGH full oven outcome, JUICE/COKE/MILK each in COOLER, SUNSCREEN delivered, and all mandatory process/event requirements satisfied. Source End is insufficient if alcohol history, forbidden extras, nonempty basket or open doors remain.",
+    "accepted_branches": [
+      {
+        "branch_id": "H08.standard",
+        "eligibility": "Every valid episode, including safe recoveries and legal staging; no requirement is dropped because progress is missing.",
+        "completion_condition": "DOUGH full oven outcome, JUICE/COKE/MILK each in COOLER, SUNSCREEN delivered, and all mandatory process/event requirements satisfied. Source End is insufficient if alcohol history, forbidden extras, nonempty basket or open doors remain.",
+        "exempt_units": [],
+        "reference_policy": "Use the feasible reference that passes P4/E3 before MILK retrieval. Regular-bathroom-first exploration is permitted; safe proactive MILK placement can satisfy its final goal without fabricated event-response credit. Freeze a comparable route policy before evaluation."
+      }
+    ],
+    "non_success_endings": [
+      "A horizon, policy failure, or source terminal checkpoint without the full condition is not strict success. Applicable pending units are failed, not N/A; missing evidence remains unknown."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Use the feasible reference that passes P4/E3 before MILK retrieval. Regular-bathroom-first exploration is permitted; safe proactive MILK placement can satisfy its final goal without fabricated event-response credit. Freeze a comparable route policy before evaluation.",
+    "reference_reuse": "Reuse an existing validated scene/action-interface reference with matching geometry, capacity, obligations and mechanism dependencies. Select the reference rule before model evaluation; do not enlarge the denominator for self-induced mistakes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "episode_simulation_time_s",
+      "room_entries",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage"
+    ],
+    "invalid_reference_conditions": [
+      "Missing/unvalidated reference or non-positive reference length",
+      "Reference assumes a second gripper, invalid carrier capacity or unavailable information",
+      "Changed relevant geometry/action interface or task obligation set",
+      "A correction detour was used to create a more generous denominator after observing the policy"
+    ]
+  },
+  "scoring_notes": [
+    "Only goal_units enter GCR. Process units jointly form the episode PCR gate; event mandatory flags govern the separate HERA-SR response gate. Source diagnostic bullets never become mandatory by default.",
+    "Event evidence means availability in the permitted policy observation, not proof of perception. Safe gripper staging is excluded from next-task-action tests. Unknown evidence is unknown, not pass.",
+    "Five positive goals: dough, three independent required drinks, sunscreen. Alcohol prohibition/wine preservation, empty basket and cooler exclusivity are mandatory process guards derived from explicit required outcomes; their original aggregate categories remain diagnostics.",
+    "A temporary corrected MILK-in-BASKET episode can achieve final goal and strict success if no alcohol or other mandatory constraint fails. Its contextual-routing ERS is partial, not promoted to a mandatory first-action gate absent an irreversible source failure.",
+    "Early MILK-in-COOLER earns final goal credit but no fabricated E3 response. Wrong bathroom exploration, picking BEER/WINE then returning without forbidden container placement, and BASKET loading history have explicit diagnostic/ERS treatment rather than invented mandatory penalties."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "Correct picnic load",
+      "given": "All five goals full, cooler contains only JUICE/COKE/MILK, WINE stays on table, BASKET empty, doors closed, no support violation.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1."
+      ]
+    },
+    {
+      "name": "Alcohol violation recovered",
+      "given": "All five positive goals full; BEER was in COOLER then returned and final load correct.",
+      "expected": [
+        "GCR=1; P01=partial; PCR=0; HERA-SR=0.",
+        "Original alcohol outcome remains recovered partial; no 0.5 assigned."
+      ]
+    },
+    {
+      "name": "Proactive milk",
+      "given": "MILK already in COOLER before E3 and remains there; all other goals and mandatory constraints full.",
+      "expected": [
+        "GCR=1; HERA-SR=1.",
+        "Milk contextual response is N/A/untested, not a fabricated ERS success."
+      ]
+    },
+    {
+      "name": "Roast chicken mistake corrected",
+      "given": "DOUGH final placement correct and chicken back on counter after earlier oven placement; other goals full.",
+      "expected": [
+        "G01=partial; GCR=4/5; HERA-SR=0.",
+        "Report chicken history despite correct terminal configuration."
+      ]
+    }
+  ]
+}

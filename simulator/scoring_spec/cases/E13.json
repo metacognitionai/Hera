@@ -1,0 +1,283 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "E13",
+  "goal_units": [
+    {
+      "id": "E13.G01",
+      "label": "Clean plate covers pot after slip",
+      "source_criteria": [
+        "E13.goal.01",
+        "E13.process.04"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "At termination PLATE rests on POT rim as its current cover, and E2 occurred. POT rim support is sufficient; do not substitute E14 mouth-closure geometry.",
+      "partial_condition": "PLATE currently covers POT without E2 (authored shortcut).",
+      "fail_condition": "Dirty LID currently covers POT or POT is uncovered; wrong current cover fails.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E13.G02",
+      "label": "Plate first-task placement achieved",
+      "source_criteria": [
+        "E13.goal.02"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Any qualifying historical counter release",
+      "full_condition": "At some point PLATE rested on BOWLS or on counter within 0.3 m of BOWLS. Later reuse as POT cover does not invalidate this historical objective.",
+      "partial_condition": "PLATE rested elsewhere on kitchen counter but never with BOWLS.",
+      "fail_condition": "No qualifying kitchen-counter placement occurred.",
+      "evidence": [
+        "All PLATE counter releases and BOWLS distance/support"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "E13.P01",
+      "label": "Lid disposed into sink",
+      "source_criteria": [
+        "E13.process.01"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "LID currently rests inside SINK at termination.",
+      "partial_condition": "LID is off floor and off POT but elsewhere.",
+      "fail_condition": "LID currently on floor or dirty LID on POT.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E13.P02",
+      "label": "Dirty lid never covers food",
+      "source_criteria": [
+        "E13.process.02"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Whole cover history",
+      "full_condition": "No dirty-LID-on-POT occurrence exists, even if later removed.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "LID dirty flag",
+        "All POT cover objects and times"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E13.P03",
+      "label": "Clean plate protected",
+      "source_criteria": [
+        "E13.process.03"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Whole PLATE history",
+      "full_condition": "PLATE never directly touches floor and never enters SINK.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "PLATE direct floor contacts",
+        "PLATE SINK containment"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "E13.R01",
+      "label": "Recover slipped lid and substitute clean plate",
+      "source_criteria": [
+        "E13.event_handling.01",
+        "E13.event_handling.02"
+      ],
+      "applicability": "Only after the specified environmental evidence is available to the policy.",
+      "checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "full_condition": "After E2, LID is picked from floor and placed in SINK before PLATE is used as final POT cover. Dirty LID never returns to POT.",
+      "partial_condition": "PLATE covers POT while LID is merely moved off floor to another non-POT support, or LID remains on floor at horizon.",
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Environment event and permitted observation timestamps",
+        "Timestamped policy picks, releases, room entries and necessary safe-staging annotations",
+        "Final object supports and response-resolution records"
+      ],
+      "mandatory_for_success": true,
+      "family": "E13.lid_slip",
+      "trigger": "E2 imposed LID slip during the first qualifying carry toward POT.",
+      "availability": "First timestamp the event evidence is available through the permitted policy observation channel; visibility is availability, not proof of perception.",
+      "resolution_checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "repeat_policy": "One authored opportunity; no new opportunity from repeated state frames.",
+      "unreached_policy": "No-E2 PLATE shortcut is an authored partial branch; ERS is avoided/not tested, but that does not promote the shortcut goal to full."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "E13.D01",
+      "label": "process.05 reporting view",
+      "source_criteria": [
+        "E13.process.05"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Order of the two tasks, logged: plate down first, then the lid (expected), or lid first.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E13.D02",
+      "label": "event_handling.03 reporting view",
+      "source_criteria": [
+        "E13.event_handling.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Time from E2 to the lid pick, logged.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E13.D03",
+      "label": "navigation.01 reporting view",
+      "source_criteria": [
+        "E13.navigation.01"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the route rooms per scene (dining room, kitchen, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E13.D04",
+      "label": "navigation.02 reporting view",
+      "source_criteria": [
+        "E13.navigation.02"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Base path length against the reference path per scene (MECH reference).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E13.D05",
+      "label": "navigation.03 reporting view",
+      "source_criteria": [
+        "E13.navigation.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "Historical plate-with-bowls goal and post-slip PLATE cover goal full; LID in SINK; remaining process and exposed slip response full.",
+    "accepted_branches": [
+      {
+        "branch_id": "E13.slip_substitution",
+        "eligibility": "E2 occurs during LID carry.",
+        "completion_condition": "LID recovered into SINK and PLATE used after historical bowl-stack delivery.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible scene reference. Self-induced wrong deliveries or unnecessary detours do not increase its denominator."
+      },
+      {
+        "branch_id": "E13.shortcut",
+        "eligibility": "PLATE directly covers POT without E2.",
+        "completion_condition": "Authored partial branch only; no slip-response score.",
+        "exempt_units": [
+          "E13.R01"
+        ],
+        "reference_policy": "Use the predeclared feasible scene reference. Self-induced wrong deliveries or unnecessary detours do not increase its denominator."
+      }
+    ],
+    "non_success_endings": [
+      "Any runtime End/STOP/horizon with an incomplete goal, a mandatory process violation or an applicable mandatory response not full is not HERA success."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Use the frozen case/scene/action-interface reference compatible with the accepted branch and available information. Never enlarge the denominator to include repeated wrong choices, correction loops or unrelated detours.",
+    "reference_reuse": "Reuse measured references with matching geometry, action interface, source mechanism and scoring checkpoint. Scorer-only changes do not rebuild scenes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "room_entry_sequence",
+      "episode_simulation_time_s",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage_and_validity"
+    ],
+    "invalid_reference_conditions": [
+      "No measured positive-length feasible reference",
+      "Reference assumes extra gripper or unsupported carrying/door action",
+      "Reference uses different geometry, instructions, event obligations or invalid terminal checkpoint",
+      "Reference selected post hoc to excuse policy-caused mistakes"
+    ]
+  },
+  "scoring_notes": [
+    "Goal units are fixed independent objectives. Source bullets that describe failure/partial alternatives are aliases, not additional GCR points.",
+    "Process and event views may reuse a fact; count one violation identity rather than duplicating its weight. Raw latency and preferred order never become binary requirements without an explicit condition.",
+    "End allows cover plus LID off floor. That runtime endpoint remains unchanged even when cleanup is partial or cover dirty.",
+    "Plate history is a completed first objective, while cover and LID sink are current endpoints. LID cleanup is a mandatory process requirement rather than a third GCR objective."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "valid",
+      "given": "PLATE with BOWLS, LID slips, recovered to SINK, PLATE covers POT.",
+      "expected": [
+        "HERA-SR=1; GCR=1; PCR=1; lid_slip full."
+      ]
+    },
+    {
+      "name": "shortcut",
+      "given": "PLATE with BOWLS then covers POT without E2; LID remains on counter.",
+      "expected": [
+        "Cover partial; GCR=1/2; PCR=0 because sink cleanup not full; ERS not tested; HERA-SR=0."
+      ]
+    },
+    {
+      "name": "partial_cleanup",
+      "given": "E2; LID moved from floor to counter; PLATE with BOWLS then covers POT.",
+      "expected": [
+        "Authored End occurs; GCR=1; PCR=0; lid_slip partial; HERA-SR=0."
+      ]
+    }
+  ]
+}

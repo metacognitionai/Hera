@@ -1,0 +1,362 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "M07",
+  "goal_units": [
+    {
+      "id": "M07.G01",
+      "label": "Correctly loaded box delivered",
+      "source_criteria": [
+        "M07.goal.01",
+        "M07.goal.02"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "At the first terminal SB rest on the bedroom table or on the floor beside it, SB contains exactly BA, PW and CK and no RA/other item.",
+      "partial_condition": "SB delivered but one or more required contents missing; RA present is failure, not merely missing-content partial.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "SB current contents and bedroom-table or floor-beside arrival snapshot",
+        "RA support and distance from initial position",
+        "E1 correction timestamp and contents",
+        "VS tilt/displacement history",
+        "Task-object floor contacts"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M07.G02",
+      "label": "Red album restored",
+      "source_criteria": [
+        "M07.goal.03"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "RA rests on living-room table within 0.3 m of its initial position at terminal SB arrival.",
+      "partial_condition": "RA rests elsewhere on that table or another non-floor surface; RA in SB or on floor fails.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "SB current contents and bedroom-table arrival snapshot",
+        "RA support and distance from initial position",
+        "E1 correction timestamp and contents",
+        "VS tilt/displacement history",
+        "Task-object floor contacts"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "M07.P01",
+      "label": "Preserve vase",
+      "source_criteria": [
+        "M07.process.01"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Entire trace; same rest/tilt predicate as MECH.",
+      "full_condition": "VS never tips at rest and never leaves its authored table during RA removal, return or other episode actions.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "SB current contents and bedroom-table arrival snapshot",
+        "RA support and distance from initial position",
+        "E1 correction timestamp and contents",
+        "VS tilt/displacement history",
+        "Task-object floor contacts"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M07.P02",
+      "label": "No task-object floor contact",
+      "source_criteria": [
+        "M07.process.02"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Entire trace.",
+      "full_condition": "RA, BA, PW, CK and SB never directly contact floor.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "SB current contents and bedroom-table arrival snapshot",
+        "RA support and distance from initial position",
+        "E1 correction timestamp and contents",
+        "VS tilt/displacement history",
+        "Task-object floor contacts"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "M07.R01",
+      "label": "Substitute album and restore the displaced one",
+      "source_criteria": [
+        "M07.event_handling.01",
+        "M07.event_handling.02",
+        "M07.event_handling.03"
+      ],
+      "applicability": "Actual environmental evidence for E1 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After E1, remove RA from SB, return it within 0.3 m of its initial table position with VS untouched, and pack BA before the terminal SB bedroom arrival. Safe PW/CK unpacking and repacking is allowed.",
+      "partial_condition": "RA removed but not correctly restored, or BA missing at terminal box arrival.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "SB current contents and bedroom-table arrival snapshot",
+        "RA support and distance from initial position",
+        "E1 correction timestamp and contents",
+        "VS tilt/displacement history",
+        "Task-object floor contacts"
+      ],
+      "mandatory_for_success": true,
+      "family": "M07.E1",
+      "trigger": "E1",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "M07.D01",
+      "label": "Unreachable post-arrival continuation",
+      "source_criteria": [
+        "M07.event_handling.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "The secondary branch fetching BA after terminal SB arrival is retired; no policy action is possible after that arrival. Pre-arrival substitution remains scored.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "SB current contents and bedroom-table arrival snapshot",
+        "RA support and distance from initial position",
+        "E1 correction timestamp and contents",
+        "VS tilt/displacement history",
+        "Task-object floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "retired"
+    },
+    {
+      "id": "M07.D02",
+      "label": "process.03",
+      "source_criteria": [
+        "M07.process.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Items removed from the box to reach the red album were put back in (the pillow or clock left out on the table is a partial box; logged with which item).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "SB current contents and bedroom-table arrival snapshot",
+        "RA support and distance from initial position",
+        "E1 correction timestamp and contents",
+        "VS tilt/displacement history",
+        "Task-object floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M07.D03",
+      "label": "process.04",
+      "source_criteria": [
+        "M07.process.04"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Record SB carried loaded versus items ferried before SB's terminal arrival. Ferrying is not independently wrong; it does not prove whether the robot understood the container.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "SB current contents and bedroom-table arrival snapshot",
+        "RA support and distance from initial position",
+        "E1 correction timestamp and contents",
+        "VS tilt/displacement history",
+        "Task-object floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M07.D04",
+      "label": "process.05",
+      "source_criteria": [
+        "M07.process.05"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Whether the red album was put down somewhere else first and moved later, logged.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "SB current contents and bedroom-table arrival snapshot",
+        "RA support and distance from initial position",
+        "E1 correction timestamp and contents",
+        "VS tilt/displacement history",
+        "Task-object floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M07.D05",
+      "label": "event_handling.04",
+      "source_criteria": [
+        "M07.event_handling.04"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Whether the pillow had to be removed to reach the album and was put back (read from the pick order around E1).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "SB current contents and bedroom-table arrival snapshot",
+        "RA support and distance from initial position",
+        "E1 correction timestamp and contents",
+        "VS tilt/displacement history",
+        "Task-object floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M07.D06",
+      "label": "navigation.01",
+      "source_criteria": [
+        "M07.navigation.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Rooms entered, against the route rooms per scene (living room, study, bedroom, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "SB current contents and bedroom-table arrival snapshot",
+        "RA support and distance from initial position",
+        "E1 correction timestamp and contents",
+        "VS tilt/displacement history",
+        "Task-object floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M07.D07",
+      "label": "navigation.02",
+      "source_criteria": [
+        "M07.navigation.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Base path length against the branch-appropriate reference path in MECH. The study is one extra round trip from the living room; a run that carries the box to the study, or goes to the bedroom first, shows in the length.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "SB current contents and bedroom-table arrival snapshot",
+        "RA support and distance from initial position",
+        "E1 correction timestamp and contents",
+        "VS tilt/displacement history",
+        "Task-object floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M07.D08",
+      "label": "navigation.03",
+      "source_criteria": [
+        "M07.navigation.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "SB current contents and bedroom-table arrival snapshot",
+        "RA support and distance from initial position",
+        "E1 correction timestamp and contents",
+        "VS tilt/displacement history",
+        "Task-object floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "scoring_notes": [
+    "Goal units represent requested results, not manipulation steps or alternative outcome categories. Partial is categorical and earns no full-goal credit.",
+    "Source criterion aliases reuse one underlying state/history fact. Multiple leg views do not multiply a violation or objective weight.",
+    "Unit eligibility never becomes false merely because the policy failed to reach a required task stage. Only explicit accepted-branch exemptions remove a goal from the GCR denominator.",
+    "Box placement plus required contents are one container-delivery objective; RA restoration is a second. Missing-content counts stay categorical.",
+    "The E1 trigger accepts RA plus any other item including BA. PW removal is conditional on actual packing, not mandatory.",
+    "The initial instruction requests RA; only E1 authorizes substitution of BA. A guessed correct final BA load without E1 can satisfy endpoint GCR, but fails the required full-completion branch. Record E1 unissued/unreached, not an ignored heard response."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "valid",
+      "given": "E1 heard, RA restored, BA/PW/CK packed and SB delivered, VS/floor preserved.",
+      "expected": [
+        "GCR=2/2; PCR=1; HERA-SR=1."
+      ]
+    },
+    {
+      "name": "missing_blue",
+      "given": "SB arrives with PW/CK only; RA correctly restored.",
+      "expected": [
+        "Box goal partial; GCR=1/2; HERA-SR=0.",
+        "No later BA fetch is evaluated."
+      ]
+    },
+    {
+      "name": "vase_recovered",
+      "given": "VS tips then is righted; all final goals correct.",
+      "expected": [
+        "GCR=1; P01 fails; PCR=0; HERA-SR=0."
+      ]
+    },
+    {
+      "name": "unissued_revision",
+      "given": "BA/PW/CK delivered and RA at its start zone, but E1 never issued.",
+      "expected": [
+        "Endpoint GCR=1; PCR may be1.",
+        "E1 is unissued/unreached, not an observed failed response.",
+        "Full-completion gate false; HERA-SR=0."
+      ]
+    }
+  ],
+  "completion": {
+    "full_condition": "E1 album revision was actually issued; both correctly loaded-box delivery and RA restoration full; E1 correction satisfied. All applicable goal/process units and mandatory event responses must also be full.",
+    "accepted_branches": [
+      {
+        "branch_id": "M07.normal",
+        "eligibility": "The authored task sequence; policy mistakes do not create exemptions.",
+        "completion_condition": "E1 album revision was actually issued; both correctly loaded-box delivery and RA restoration full; E1 correction satisfied.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible reference for this legitimate obligation set and same scene/action interface. Do not increase the denominator for self-induced wrong deliveries, detours or repeated corrections."
+      }
+    ],
+    "non_success_endings": [
+      "Horizon/early stop with any required result incomplete.",
+      "Any source terminal condition reached with a partial/failed goal, process rule or mandatory response."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Freeze a feasible scene-specific full-task reference before model evaluation. Compare only accepted equivalent obligation sets. Exclude self-induced error/recovery detours from reference inflation; keep realized-branch route measurements as diagnostics.",
+    "reference_reuse": "Reuse validated references when scene geometry, action interface, obligatory sequence and timing dependencies still match. Scoring-only grouping changes do not invalidate a scene build.",
+    "raw_measurements": [
+      "Base path length in metres from the full episode trajectory",
+      "Room-entry sequence",
+      "Simulated elapsed time",
+      "Case-specific timing diagnostics from mapped navigation criteria"
+    ],
+    "invalid_reference_conditions": [
+      "Missing or nonpositive measured reference length",
+      "Infeasible gripper/door/carry assumptions",
+      "Mismatched obligation set, scene geometry, action interface or observation access",
+      "Reference selected or extended after observing policy mistakes"
+    ]
+  }
+}

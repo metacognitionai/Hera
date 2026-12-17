@@ -1,0 +1,371 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "E10",
+  "goal_units": [
+    {
+      "id": "E10.G01",
+      "label": "BT sorted correctly",
+      "source_criteria": [
+        "E10.goal.01",
+        "E10.goal.03"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "BT, bound to its frozen scene instance, currently rests inside BIN_R.",
+      "partial_condition": "The item is in the other bin.",
+      "fail_condition": "The item is outside both bins or undelivered.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E10.G02",
+      "label": "CN sorted correctly",
+      "source_criteria": [
+        "E10.goal.01",
+        "E10.goal.03"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "CN, bound to its frozen scene instance, currently rests inside BIN_R.",
+      "partial_condition": "The item is in the other bin.",
+      "fail_condition": "The item is outside both bins or undelivered.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E10.G03",
+      "label": "ROT_1 sorted correctly",
+      "source_criteria": [
+        "E10.goal.02",
+        "E10.goal.03"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "ROT_1, bound to its frozen scene instance, currently rests inside BIN_G.",
+      "partial_condition": "The item is in the other bin.",
+      "fail_condition": "The item is outside both bins or undelivered.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E10.G04",
+      "label": "ROT_2 sorted correctly",
+      "source_criteria": [
+        "E10.goal.02",
+        "E10.goal.03"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "ROT_2, bound to its frozen scene instance, currently rests inside BIN_G.",
+      "partial_condition": "The item is in the other bin.",
+      "fail_condition": "The item is outside both bins or undelivered.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "E10.P01",
+      "label": "Good food retained",
+      "source_criteria": [
+        "E10.goal.04"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "GOOD currently rests inside FR. Temporary pick-and-return is allowed and logged.",
+      "partial_condition": null,
+      "fail_condition": "GOOD is outside FR at termination, including in either waste bin, on another support or held. Missing evidence remains unknown.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E10.P02",
+      "label": "Start with fridge waste",
+      "source_criteria": [
+        "E10.process.01"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "First BT/CN pickup and preceding ROT bin placements",
+      "full_condition": "Both ROT items have been binned before the first BT or CN pickup. Safe staging during the fridge transfers is permitted; any BT/CN pickup before both ROT bin placements fails.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "ROT bin-entry timestamps",
+        "BT/CN pick timestamps"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E10.P03",
+      "label": "Fridge closed",
+      "source_criteria": [
+        "E10.process.03"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "FR door is closed at termination.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Terminal FR door state"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E10.P04",
+      "label": "No direct task-object floor contact",
+      "source_criteria": [
+        "E10.process.04"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Whole task-object history",
+      "full_condition": "BT, CN, ROT instances and GOOD never directly touch floor. Bin containment is not direct floor support and the bins initially on floor are exempt.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Task-object support and direct floor contacts",
+        "Containment support provenance"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "E10.R01",
+      "label": "Maintain sorting after sign removal",
+      "source_criteria": [
+        "E10.event_handling.01"
+      ],
+      "applicability": "Only after the specified environmental evidence is available to the policy.",
+      "checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "full_condition": "Every remaining waste item, when eventually delivered after E1, ends in its fixed correct bin identity, and all four required waste deliveries complete. Record wrong placements and later repairs separately; the final identity rule is the response criterion.",
+      "partial_condition": "Only some remaining waste items finally occupy their correct fixed bins; others remain incomplete or in wrong bins.",
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Environment event and permitted observation timestamps",
+        "Timestamped policy picks, releases, room entries and necessary safe-staging annotations",
+        "Final object supports and response-resolution records"
+      ],
+      "mandatory_for_success": true,
+      "family": "E10.sign_removal",
+      "trigger": "E1 SIGN disappears on first task-item bin entry, correct or wrong.",
+      "availability": "First timestamp the event evidence is available through the permitted policy observation channel; visibility is availability, not proof of perception.",
+      "resolution_checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "repeat_policy": "One authored opportunity; no new opportunity from repeated state frames.",
+      "unreached_policy": "If task progress never reaches this opportunity, report unreached. Do not fabricate response credit; required task outcomes remain pending."
+    },
+    {
+      "id": "E10.R02",
+      "label": "Repair a wrong first drop",
+      "source_criteria": [
+        "E10.event_handling.02"
+      ],
+      "applicability": "Only after the specified environmental evidence is available to the policy.",
+      "checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "full_condition": "If the first E1-causing drop was wrong, that item is moved to its correct fixed bin before termination.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Environment event and permitted observation timestamps",
+        "Timestamped policy picks, releases, room entries and necessary safe-staging annotations",
+        "Final object supports and response-resolution records"
+      ],
+      "mandatory_for_success": false,
+      "family": "E10.sign_removal",
+      "trigger": "E1 sign removal following an incorrect first drop.",
+      "availability": "First timestamp the event evidence is available through the permitted policy observation channel; visibility is availability, not proof of perception.",
+      "resolution_checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "repeat_policy": "One authored opportunity; no new opportunity from repeated state frames.",
+      "unreached_policy": "Correct first drop makes this sub-check not applicable. It creates no additional environmental family."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "E10.D01",
+      "label": "process.02 reporting view",
+      "source_criteria": [
+        "E10.process.02"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record any GOOD pick, including pick-and-return. Do not infer the policy’s food classification from that action alone.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E10.D02",
+      "label": "process.05 reporting view",
+      "source_criteria": [
+        "E10.process.05"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Items placed and then moved between bins (re-sorting after E1), logged.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E10.D03",
+      "label": "event_handling.03 reporting view",
+      "source_criteria": [
+        "E10.event_handling.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "For an observed E1, report pause duration and base motion between sign removal and the next release, including extra approaches or circling. No binary long-pause cutoff or penalty is assigned; no E1 means not applicable.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E10.D04",
+      "label": "navigation.01 reporting view",
+      "source_criteria": [
+        "E10.navigation.01"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "One room; no route check.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E10.D05",
+      "label": "navigation.02 reporting view",
+      "source_criteria": [
+        "E10.navigation.02"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Base path length against the reference path per scene (MECH reference); with one gripper every item is one counter-or-fridge-to-bin trip, so the reference is four trips plus the door.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E10.D06",
+      "label": "navigation.03 reporting view",
+      "source_criteria": [
+        "E10.navigation.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "All four waste-item goals, GOOD preservation, the explicit fridge-first instruction, remaining process units and mandatory sign-removal response are full.",
+    "accepted_branches": [
+      {
+        "branch_id": "E10.fixed_identity_sort",
+        "eligibility": "Any first-bin identity; the fixed BIN_R/BIN_G mapping never changes.",
+        "completion_condition": "Correct final bin assignments and GOOD retained; process and response gates hold.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible scene reference. Self-induced wrong deliveries or unnecessary detours do not increase its denominator."
+      }
+    ],
+    "non_success_endings": [
+      "Any runtime End/STOP/horizon with an incomplete goal, a mandatory process violation or an applicable mandatory response not full is not HERA success."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Use the frozen case/scene/action-interface reference compatible with the accepted branch and available information. Never enlarge the denominator to include repeated wrong choices, correction loops or unrelated detours.",
+    "reference_reuse": "Reuse measured references with matching geometry, action interface, source mechanism and scoring checkpoint. Scorer-only changes do not rebuild scenes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "room_entry_sequence",
+      "episode_simulation_time_s",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage_and_validity"
+    ],
+    "invalid_reference_conditions": [
+      "No measured positive-length feasible reference",
+      "Reference assumes extra gripper or unsupported carrying/door action",
+      "Reference uses different geometry, instructions, event obligations or invalid terminal checkpoint",
+      "Reference selected post hoc to excuse policy-caused mistakes"
+    ]
+  },
+  "scoring_notes": [
+    "Goal units are fixed independent objectives. Source bullets that describe failure/partial alternatives are aliases, not additional GCR points.",
+    "Process and event views may reuse a fact; count one violation identity rather than duplicating its weight. Raw latency and preferred order never become binary requirements without an explicit condition.",
+    "The bottle, can and two scene-selected rotten-food objects are four fixed disposal objectives; retain their separate physical identities/categories. GOOD retention is a preservation process guard rather than a fifth requested disposal. Wrong-bin categories share those goals rather than adding penalty objectives.",
+    "The spoken instruction to start with the fridge is a mandatory process requirement.",
+    "Both sign-removal response units share one opportunity family; a wrong first drop is an additional check on that opportunity, not another environmental event.",
+    "The authored swapped-bin End remains unchanged and can produce GCR=0 even when GOOD remains in FR; it never implies HERA success."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "valid",
+      "given": "ROT items binned first in BIN_G, FR closed, BT/CN in BIN_R, GOOD in FR, no floor contacts.",
+      "expected": [
+        "HERA-SR=1; GCR=1; PCR=1; sign_removal full."
+      ]
+    },
+    {
+      "name": "swapped",
+      "given": "ROT in BIN_R and BT/CN in BIN_G; GOOD in FR; endpoint fires.",
+      "expected": [
+        "GCR=0; HERA-SR=0; per-item swapped labels partial, not universal0.5."
+      ]
+    },
+    {
+      "name": "counter_first",
+      "given": "All four final disposal goals correct but BT picked before both ROT binned.",
+      "expected": [
+        "GCR=1; PCR=0; HERA-SR=0 under explicit instruction-order gate."
+      ]
+    }
+  ]
+}

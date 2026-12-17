@@ -1,0 +1,21 @@
+{"index": 0, "tool": "navigate", "args": {"target": "shoes_1"}, "source_step": 3, "ok": true, "reason": null, "time": 7.8, "holding": null, "said": [], "detail": null, "wall_s": 25.7}
+{"index": 1, "tool": "pick", "args": {"target": "shoes_1"}, "source_step": 3, "ok": true, "reason": null, "time": 8.4, "holding": "shoes_1", "said": [], "detail": null, "wall_s": 2.9}
+{"index": 2, "tool": "navigate", "args": {"target": "point:4.62,1.66"}, "source_step": 6, "ok": true, "reason": null, "time": 23.4, "holding": "shoes_1", "said": [{"speaker": "B", "text": "Can you get my blue boots?", "time": 16.7}], "detail": null, "wall_s": 58.2}
+{"index": 3, "tool": "navigate", "args": {"target": "shoe_shelf_1"}, "source_step": 9, "ok": true, "reason": null, "time": 33.9, "holding": "shoes_1", "said": [], "detail": null, "wall_s": 37.8}
+{"index": 4, "tool": "place", "args": {"relation": "on", "target": "floor", "next_to": null}, "source_step": 9, "ok": true, "reason": null, "time": 41.9, "holding": null, "said": [], "detail": null, "wall_s": 30.9}
+{"index": 5, "tool": "navigate", "args": {"target": "rugby_ball_1"}, "source_step": 13, "ok": true, "reason": null, "time": 48.5, "holding": null, "said": [], "detail": null, "wall_s": 23.2}
+{"index": 6, "tool": "pick", "args": {"target": "rugby_ball_1"}, "source_step": 13, "ok": true, "reason": null, "time": 49.1, "holding": "rugby_ball_1", "said": [], "detail": null, "wall_s": 3.1}
+{"index": 7, "tool": "navigate", "args": {"target": "basket_1"}, "source_step": 16, "ok": true, "reason": null, "time": 56.1, "holding": "rugby_ball_1", "said": [], "detail": null, "wall_s": 25.4}
+{"index": 8, "tool": "place", "args": {"relation": "in", "target": "basket_1", "next_to": null}, "source_step": 16, "ok": true, "reason": null, "time": 65.0, "holding": null, "said": [], "detail": null, "wall_s": 34.0}
+{"index": 9, "tool": "navigate", "args": {"target": "shoes_1"}, "source_step": 18, "ok": true, "reason": null, "time": 74.0, "holding": null, "said": [], "detail": null, "wall_s": 31.5}
+{"index": 10, "tool": "pick", "args": {"target": "shoes_1"}, "source_step": 18, "ok": true, "reason": null, "time": 74.6, "holding": "shoes_1", "said": [], "detail": null, "wall_s": 3.1}
+{"index": 11, "tool": "navigate", "args": {"target": "shoe_shelf_1"}, "source_step": 21, "ok": true, "reason": null, "time": 81.2, "holding": "shoes_1", "said": [], "detail": null, "wall_s": 24.2}
+{"index": 12, "tool": "place", "args": {"relation": "on", "target": "shoe_shelf_1", "next_to": null}, "source_step": 21, "ok": true, "reason": null, "time": 88.9, "holding": null, "said": [], "detail": null, "wall_s": 30.0}
+{"index": 13, "tool": "navigate", "args": {"target": "boots_1"}, "source_step": 27, "ok": true, "reason": null, "time": 96.2, "holding": null, "said": [], "detail": null, "wall_s": 25.3}
+{"index": 14, "tool": "pick", "args": {"target": "boots_1"}, "source_step": 27, "ok": true, "reason": null, "time": 96.8, "holding": "boots_1", "said": [], "detail": null, "wall_s": 3.1}
+{"index": 15, "tool": "navigate", "args": {"target": "sofa_1"}, "source_step": 30, "ok": true, "reason": null, "time": 110.1, "holding": "boots_1", "said": [], "detail": null, "wall_s": 47.9}
+{"index": 16, "tool": "place", "args": {"relation": "on", "target": "floor", "next_to": null}, "source_step": 30, "ok": true, "reason": null, "time": 121.3, "holding": null, "said": [{"speaker": "B", "text": "Thanks.", "time": 120.3}], "detail": null, "wall_s": 42.9}
+{"index": 17, "tool": "navigate", "args": {"target": "shoes_3"}, "source_step": 32, "ok": true, "reason": null, "time": 158.1, "holding": null, "said": [], "detail": null, "wall_s": 21.3}
+{"index": 18, "tool": "pick", "args": {"target": "shoes_3"}, "source_step": 32, "ok": true, "reason": null, "time": 164.9, "holding": "shoes_3", "said": [], "detail": null, "wall_s": 26.2}
+{"index": 19, "tool": "navigate", "args": {"target": "shoe_shelf_1"}, "source_step": 33, "ok": true, "reason": null, "time": 171.6, "holding": "shoes_3", "said": [], "detail": null, "wall_s": 25.7}
+{"index": 20, "tool": "place", "args": {"relation": "on", "target": "shoe_shelf_1", "next_to": null}, "source_step": 33, "ok": true, "reason": null, "time": 179.2, "holding": null, "said": [], "detail": null, "wall_s": 31.4}

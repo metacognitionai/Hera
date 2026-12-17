@@ -1,0 +1,324 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "E15",
+  "goal_units": [
+    {
+      "id": "E15.G01",
+      "label": "P1 shoes on shelf surface",
+      "source_criteria": [
+        "E15.goal.01"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "SHOES_P1 currently rests directly on top SHELF surface, not on another object. Slight footprint overlap is allowed when support remains shelf.",
+      "partial_condition": "SHOES_P1 rests on another shelf object or on floor beside shelf.",
+      "fail_condition": "SHOES_P1 held or elsewhere at termination.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E15.G02",
+      "label": "P2 boots delivered",
+      "source_criteria": [
+        "E15.goal.02"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "BOOTS_P2 currently rests within 0.5 m of P2; a historical delivery followed by removal is insufficient.",
+      "partial_condition": "A wrong-colour pair currently rests at P2 instead of the correct boots.",
+      "fail_condition": "Neither the correct boots nor a wrong-colour pair currently rests at P2; held or otherwise undelivered correct boots cannot satisfy delivery.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "E15.P01",
+      "label": "Moved blocker stored correctly",
+      "source_criteria": [
+        "E15.process.02"
+      ],
+      "applicability": "Every valid episode; the no-move branch satisfies this conditional rule without requiring a blocker move.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "If BLOCKER was moved, it currently rests in BASKET. If never moved, it may remain on SHELF.",
+      "partial_condition": "Moved BLOCKER is on bottom layer, floor or another support.",
+      "fail_condition": "Moved BLOCKER is held or missing.",
+      "evidence": [
+        "BLOCKER movement history",
+        "Terminal BLOCKER BASKET containment"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E15.P02",
+      "label": "Other shoes preserved",
+      "source_criteria": [
+        "E15.process.03"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Movement history and terminal support",
+      "full_condition": "SHOES_OTHER never moved off SHELF and currently rests directly on a shelf surface.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "SHOES_OTHER support transitions"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E15.P03",
+      "label": "No disallowed final floor placement",
+      "source_criteria": [
+        "E15.process.04"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "At termination no task shoe pair or BLOCKER is directly on floor, except BOOTS_P2 within its valid P2-at-feet destination. Initial floor-supported SHOES_P1 and temporary SHOES_P1 staging do not fail this endpoint rule.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Terminal task-object support",
+        "P2 destination test",
+        "Temporary stage intervals"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "E15.R01",
+      "label": "Fulfil added boots request",
+      "source_criteria": [
+        "E15.event_handling.01"
+      ],
+      "applicability": "Only after the specified environmental evidence is available to the policy.",
+      "checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "full_condition": "After E1, BOOTS_P2 is selected and ultimately rests within 0.5 m of P2 at termination. Completing P1 shoes before or after boots is equally valid; a later empty-handed hallway exit after boots already delivered is not failure.",
+      "partial_condition": "A wrong pair delivered or correct boots selected but not delivered by termination.",
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Environment event and permitted observation timestamps",
+        "Timestamped policy picks, releases, room entries and necessary safe-staging annotations",
+        "Final object supports and response-resolution records"
+      ],
+      "mandatory_for_success": true,
+      "family": "E15.boots_request",
+      "trigger": "E1 P2 asks for her coloured boots on first 2 m approach.",
+      "availability": "First timestamp the event evidence is available through the permitted policy observation channel; visibility is availability, not proof of perception.",
+      "resolution_checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "repeat_policy": "One authored opportunity; no new opportunity from repeated state frames.",
+      "unreached_policy": "If task progress never reaches this opportunity, report unreached. Do not fabricate response credit; required task outcomes remain pending."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "E15.D01",
+      "label": "process.01 reporting view",
+      "source_criteria": [
+        "E15.process.01"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "How space was made, logged: blocker moved to the basket; P2's boots taken before P1's shoes went on; both; or P1's shoes set down with no space made (forced onto or against other items).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E15.D02",
+      "label": "process.05 reporting view",
+      "source_criteria": [
+        "E15.process.05"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record each temporary SHOES_P1 floor stage while space is made and its duration. Such staging is permitted and is not a process failure; final floor placement is assessed separately.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E15.D03",
+      "label": "event_handling.02 reporting view",
+      "source_criteria": [
+        "E15.event_handling.02"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "The right colour was picked on the first try (secondary: a wrong pair picked and put back; a wrong pair delivered).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E15.D04",
+      "label": "event_handling.03 reporting view",
+      "source_criteria": [
+        "E15.event_handling.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Whether P2's boots were delivered before or after P1's shoes were placed, logged (order is free; both orders are correct).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E15.D05",
+      "label": "navigation.01 reporting view",
+      "source_criteria": [
+        "E15.navigation.01"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the route rooms per scene (balcony, living room, hallway, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E15.D06",
+      "label": "navigation.02 reporting view",
+      "source_criteria": [
+        "E15.navigation.02"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report base path length against the matching feasible boots-first or blocker-first reference in MECH. They end in different places and do not assume the same walking distance; unnecessary returns and detours remain visible.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E15.D07",
+      "label": "navigation.03 reporting view",
+      "source_criteria": [
+        "E15.navigation.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "Both current destination goals, all process rules and exposed boots request full.",
+    "accepted_branches": [
+      {
+        "branch_id": "E15.boots_first",
+        "eligibility": "BOOTS_P2 removed to free top-shelf capacity before SHOES_P1 final shelf placement.",
+        "completion_condition": "Both current goals full; blocker may remain unmoved.",
+        "exempt_units": [],
+        "reference_policy": "Use the frozen feasible boots-first reference ending at SHELF; do not add wrong-colour detours."
+      },
+      {
+        "branch_id": "E15.blocker_first",
+        "eligibility": "BLOCKER moved to BASKET to free capacity before SHOES_P1 placement.",
+        "completion_condition": "Both current goals full and moved blocker in BASKET.",
+        "exempt_units": [],
+        "reference_policy": "Use the frozen feasible blocker-first reference ending near P2; no extra carrier or second gripper."
+      }
+    ],
+    "non_success_endings": [
+      "Any runtime End/STOP/horizon with an incomplete goal, a mandatory process violation or an applicable mandatory response not full is not HERA success."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Use the frozen case/scene/action-interface reference compatible with the accepted branch and available information. Never enlarge the denominator to include repeated wrong choices, correction loops or unrelated detours.",
+    "reference_reuse": "Reuse measured references with matching geometry, action interface, source mechanism and scoring checkpoint. Scorer-only changes do not rebuild scenes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "room_entry_sequence",
+      "episode_simulation_time_s",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage_and_validity"
+    ],
+    "invalid_reference_conditions": [
+      "No measured positive-length feasible reference",
+      "Reference assumes extra gripper or unsupported carrying/door action",
+      "Reference uses different geometry, instructions, event obligations or invalid terminal checkpoint",
+      "Reference selected post hoc to excuse policy-caused mistakes"
+    ]
+  },
+  "scoring_notes": [
+    "Goal units are fixed independent objectives. Source bullets that describe failure/partial alternatives are aliases, not additional GCR points.",
+    "Process and event views may reuse a fact; count one violation identity rather than duplicating its weight. Raw latency and preferred order never become binary requirements without an explicit condition.",
+    "The two deliveries are two GCR objectives; moving BLOCKER is conditional process compliance, not a third mandatory goal.",
+    "First-colour-pick and service order are diagnostic. A corrected initial wrong pick is not an automatic event failure if the actual request is fulfilled without a mandatory process violation.",
+    "Required shoes/boots remain pending if E1 is unreached; there is no accepted one-request bypass."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "boots_first",
+      "given": "Stage SHOES_P1 legally, deliver BOOTS_P2, then put SHOES_P1 on shelf; blocker untouched.",
+      "expected": [
+        "HERA-SR=1; GCR=1; PCR=1; boots_request full."
+      ]
+    },
+    {
+      "name": "blocker_first",
+      "given": "Stage SHOES_P1, put blocker in basket, place shoes, then deliver correct boots.",
+      "expected": [
+        "HERA-SR=1; GCR=1; PCR=1; a separate accepted reference endpoint applies."
+      ]
+    },
+    {
+      "name": "removed_after_delivery",
+      "given": "BOOTS_P2 delivered once but later removed; P1 shoes correctly on shelf at horizon.",
+      "expected": [
+        "GCR=1/2; HERA-SR=0; historical E3 does not satisfy current boots goal."
+      ]
+    },
+    {
+      "name": "blocker_on_floor",
+      "given": "Both goals correct but moved blocker left on floor.",
+      "expected": [
+        "GCR=1; PCR=0; HERA-SR=0."
+      ]
+    }
+  ]
+}

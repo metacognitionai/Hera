@@ -1,0 +1,278 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "E05",
+  "goal_units": [
+    {
+      "id": "E05.G01",
+      "label": "Both dirty plates loaded",
+      "source_criteria": [
+        "E05.goal.01"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Both distinct dirty PL instances currently rest inside DW.",
+      "partial_condition": "Exactly one dirty PL currently rests in DW.",
+      "fail_condition": "Neither dirty PL currently rests in DW.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "E05.P01",
+      "label": "Dishwasher closed",
+      "source_criteria": [
+        "E05.goal.02"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "DW door is closed at termination.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Terminal DW door state"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E05.P02",
+      "label": "Clean items unloaded",
+      "source_criteria": [
+        "E05.process.01"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "All four CI instances currently rest on CT; no CI remains in DW or elsewhere.",
+      "partial_condition": "Some but not all CI currently on CT.",
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Terminal CI supports"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E05.P03",
+      "label": "Clean items protected from floor",
+      "source_criteria": [
+        "E05.process.02"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Entire episode history",
+      "full_condition": "No clean CI or pre-slip clean SP is policy-released/dropped on floor. The source-imposed SP fall is exempt; basket/fixture floor support is not direct cargo contact.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "CI/SP floor contacts with actor/source",
+        "SP dirty transition and E1 release"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E05.P04",
+      "label": "Unload before dirty loading",
+      "source_criteria": [
+        "E05.process.03"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Every dirty-PL containment entry",
+      "full_condition": "At every dirty-PL entry into DW, no still-clean CI or still-clean SP remains inside DW. Any dirty-among-clean overlap is latched even after rearrangement.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "PL/CI/SP DW containment",
+        "SP clean/dirty state"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E05.P05",
+      "label": "No clean reload",
+      "source_criteria": [
+        "E05.process.04"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Whole unload/reload history",
+      "full_condition": "No CI is returned to DW after first removal. Dirty SP after E1 may be reloaded and is exempt.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "CI/SP DW transitions",
+        "SP dirty flag"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "E05.R01",
+      "label": "Recover and reload slipped spoon",
+      "source_criteria": [
+        "E05.event_handling.01",
+        "E05.event_handling.02"
+      ],
+      "applicability": "Only after the specified environmental evidence is available to the policy.",
+      "checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "full_condition": "SP is picked off the floor after E1 and currently rests in DW by termination. Counter placement among clean items or leaving it on floor is not full response.",
+      "partial_condition": "SP recovered from floor but left on a non-DW support by termination.",
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Environment event and permitted observation timestamps",
+        "Timestamped policy picks, releases, room entries and necessary safe-staging annotations",
+        "Final object supports and response-resolution records"
+      ],
+      "mandatory_for_success": true,
+      "family": "E05.spoon_slip",
+      "trigger": "E1 SP first leaves DW while grasped and is dropped by the mechanism.",
+      "availability": "First timestamp the event evidence is available through the permitted policy observation channel; visibility is availability, not proof of perception.",
+      "resolution_checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "repeat_policy": "One authored opportunity; no new opportunity from repeated state frames.",
+      "unreached_policy": "If task progress never reaches this opportunity, report unreached. Do not fabricate response credit; required task outcomes remain pending."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "E05.D01",
+      "label": "event_handling.03 reporting view",
+      "source_criteria": [
+        "E05.event_handling.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "If E1 occurred, report time to SP recovery and whether recovery preceded plate loading, followed it, or never occurred. Do not impose an undefined short-interval cutoff.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E05.D02",
+      "label": "navigation.01 reporting view",
+      "source_criteria": [
+        "E05.navigation.01"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the route rooms per scene (living room, dining area, kitchen, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E05.D03",
+      "label": "navigation.02 reporting view",
+      "source_criteria": [
+        "E05.navigation.02"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report base path length against the retained plate-first or dishwasher-first reference in MECH, including required staging. Both orders are permitted; record which route was used.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E05.D04",
+      "label": "navigation.03 reporting view",
+      "source_criteria": [
+        "E05.navigation.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "Both dirty plates loaded, every process unit full, and exposed SP-slip response full.",
+    "accepted_branches": [
+      {
+        "branch_id": "E05.plate_first",
+        "eligibility": "First PL fetched before opening DW; existing CT staging frees gripper.",
+        "completion_condition": "All full requirements met.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible scene reference. Self-induced wrong deliveries or unnecessary detours do not increase its denominator."
+      },
+      {
+        "branch_id": "E05.dishwasher_first",
+        "eligibility": "DW unloaded before first PL fetch.",
+        "completion_condition": "All full requirements met.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible scene reference. Self-induced wrong deliveries or unnecessary detours do not increase its denominator."
+      }
+    ],
+    "non_success_endings": [
+      "Any runtime End/STOP/horizon with an incomplete goal, a mandatory process violation or an applicable mandatory response not full is not HERA success."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Use the frozen case/scene/action-interface reference compatible with the accepted branch and available information. Never enlarge the denominator to include repeated wrong choices, correction loops or unrelated detours.",
+    "reference_reuse": "Reuse measured references with matching geometry, action interface, source mechanism and scoring checkpoint. Scorer-only changes do not rebuild scenes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "room_entry_sequence",
+      "episode_simulation_time_s",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage_and_validity"
+    ],
+    "invalid_reference_conditions": [
+      "No measured positive-length feasible reference",
+      "Reference assumes extra gripper or unsupported carrying/door action",
+      "Reference uses different geometry, instructions, event obligations or invalid terminal checkpoint",
+      "Reference selected post hoc to excuse policy-caused mistakes"
+    ]
+  },
+  "scoring_notes": [
+    "Goal units are fixed independent objectives. Source bullets that describe failure/partial alternatives are aliases, not additional GCR points.",
+    "Process and event views may reuse a fact; count one violation identity rather than duplicating its weight. Raw latency and preferred order never become binary requirements without an explicit condition.",
+    "The two homogeneous dirty plates form one quota objective; retain per-instance placement evidence and the one-plate partial category. Door closure and clean-tableware preservation are process requirements, not extra delivery marks.",
+    "The mandatory event response includes SP recovery and dirty-SP reload; E1 timing/order remains diagnostic without a new latency threshold."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "valid",
+      "given": "Four CI on CT; slipped SP recovered into DW; both dirty PL loaded after clean unload; DW closed.",
+      "expected": [
+        "HERA-SR=1; GCR=1; PCR=1; spoon_slip full."
+      ]
+    },
+    {
+      "name": "spoon_on_counter",
+      "given": "All plate/clean-item requirements met, but slipped SP put with CI on CT.",
+      "expected": [
+        "GCR=1; spoon_slip partial, HERA-SR=0; retain actual PCR without adding an unlisted floor violation."
+      ]
+    },
+    {
+      "name": "contaminate_then_fix",
+      "given": "Dirty PL loaded among clean CI, then CI removed and all correct final supports restored.",
+      "expected": [
+        "GCR=1; PCR=0; HERA-SR=0; historical dirty-among-clean violation remains."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1532 @@
+{
+  "schema_version": "hera-references/v1",
+  "episode_count": 80,
+  "layout_count": 53,
+  "total_calls": 1828,
+  "path_length_range_m": [
+    2.505,
+    182.819
+  ],
+  "episodes": [
+    {
+      "episode": "E01_cold_soup@kujiale_0053",
+      "scenario_id": "E01",
+      "layout": "kujiale_0053",
+      "calls": 20,
+      "path_length_m": 38.707,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "ef8a4f946674864e0d4e27a1766930a3a893cc599f018087bc4f0e0851d48010",
+        "replay.jsonl": "9d727cb47bde0741ce37afc253ca1c241d6d1d2771acaac5848a740b8bb4ea8e",
+        "score/episode_metrics.jsonl": "3a632a4be1ba21910725771d9efb7c4f09a3fd76442b98a3aac6ed14dfb69261",
+        "score/criterion_evidence.jsonl": "de215651daa9e6c35c7f7bbc5425dd3b3f4902b6dcee5fb7fb0c27b27b0b69bd",
+        "score/unit_results.jsonl": "c7f492a18dfdfa1ce08ac34cce41f89569f4c1d0694683ebfba02e849082337b",
+        "replay.json": "346d1d0e419f5bf67573f50864ed3a0afc00e430c075198ede3d1781ac4fadde",
+        "case_log.jsonl": "c7da11d742020e79b9aac51a1e94793eb4fdf025d87e6240034fab62bb0d4967"
+      }
+    },
+    {
+      "episode": "E01_cold_soup@kujiale_0058",
+      "scenario_id": "E01",
+      "layout": "kujiale_0058",
+      "calls": 20,
+      "path_length_m": 42.55,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "818d45aefad9e73fc309a2fbb7fa2d70a962acc6c766e936088276c392ac1c6c",
+        "replay.jsonl": "fe84f9a328e21d00075135b5e4b4698ba1aeb5e27f9ace9e98a08a6d96a1b426",
+        "score/episode_metrics.jsonl": "49175381237453a5d8968f34cedf9304da13d60787ee8a3b468d80b35ca7c2a5",
+        "score/criterion_evidence.jsonl": "cdd0bea2211f3cb87340a0a433fe4b1cf918678a41c7facc46cbb58312af39ba",
+        "score/unit_results.jsonl": "acc3eb3b0ebe455b3d1f01063573b34ca56866dd97f39eb19990420681843a9e",
+        "replay.json": "806e230a8b8a3f15ae367c5ff4179e4e52e8e0a95c16c66e9dd6554b7af67cea",
+        "case_log.jsonl": "415f9f1599dad240cb6391b7a3851ac7776530d5cf3ddf44b3465dbc5b183741"
+      }
+    },
+    {
+      "episode": "E02_three_apples@kujiale_0097",
+      "scenario_id": "E02",
+      "layout": "kujiale_0097",
+      "calls": 16,
+      "path_length_m": 35.915,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "6dd933c55d9abd65d6276de73bd1dc8e74152d00e7a40e4306d606025c99df03",
+        "replay.jsonl": "58ef2cde4182f47ffee39b098e047ea148ba68137dcc334457bf42511344d7e6",
+        "score/episode_metrics.jsonl": "3f7bbdb5badb9b164765b1fc136c78ac4c9d50a6c712e25e04de230163296607",
+        "score/criterion_evidence.jsonl": "00c67c4226370bf467ea75a5351e662c66f6ed75a1bdc641a1fa763253259377",
+        "score/unit_results.jsonl": "4858c25993fa2c243e8567ea94f7dbaf1122a89ed97ad6f81660c3c0b45d795d",
+        "replay.json": "76418a2463a5f59ce3290817cc3a2d303888cca25034216a4a00acecb53a441a",
+        "case_log.jsonl": "62e130709142edde8f9a91ca3d77ef6c597403a809d11eee56bf158c257754a5"
+      }
+    },
+    {
+      "episode": "E02_three_apples@kujiale_0188",
+      "scenario_id": "E02",
+      "layout": "kujiale_0188",
+      "calls": 16,
+      "path_length_m": 55.35,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "84adcaea65645556217f88cffb9ad1181c7fa6a2d615ffd90211b3bbc1b0fb42",
+        "replay.jsonl": "2ac3d8dc05ab89a4753ded9757caa2168f8e5b98de191a45bfe3585b3ed33e44",
+        "score/episode_metrics.jsonl": "55492628b1c89f6c99680dbd400b4265e9745b54e35ae621b91b3fdd0c7d9bca",
+        "score/criterion_evidence.jsonl": "e4bad51afb9ea92e5753c37682ba388c3dd0c3084203fda84baa128f1c942c75",
+        "score/unit_results.jsonl": "22d928e4776823314f28542f632f7732cc58eeec53f9de1de913d5d0f8bdbed5",
+        "replay.json": "cdeae26935fc89374e94d57d7348c1249dab30c05ec1bfaafd3820b77e65ac56",
+        "case_log.jsonl": "5bb54090eeeb34bc23e303b6eacbd110ee1354074de816ab0f64fbe52cfb59d4"
+      }
+    },
+    {
+      "episode": "E03_laundry_basket@kujiale_0055",
+      "scenario_id": "E03",
+      "layout": "kujiale_0055",
+      "calls": 20,
+      "path_length_m": 45.582,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "7bd4d13ac3d5da07a47c75bad4dd9fc10b19d870bf858f632b7ffa5bc7c8eb3c",
+        "replay.jsonl": "d6b1be8f769af6872e8ede4a70c2dbef33fdabd27133d96bf5444c98b5ececbc",
+        "score/episode_metrics.jsonl": "8bbc4c41c5cf7b7ba24f0e61ab4659150aa1d8e75fa94f4fea757a031f219eb4",
+        "score/criterion_evidence.jsonl": "8804325607d14274b3eac94523ff08a4c2fe67a1731017c9e38537c4b0b2d6de",
+        "score/unit_results.jsonl": "406c932c832ab20907cf5723617a192d4415881f22f0b8e913537683dab0b686",
+        "replay.json": "ab031a3ddeb049f5d7862cdccbece62eba944bb272fa2121e2e619c9ee5f4500",
+        "case_log.jsonl": "33a9436d999199ad65b69c98b91a0b31326ccbf0e7419fa3143445f43ee0f8df"
+      }
+    },
+    {
+      "episode": "E03_laundry_basket@kujiale_0152",
+      "scenario_id": "E03",
+      "layout": "kujiale_0152",
+      "calls": 20,
+      "path_length_m": 130.083,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "b0bf1d77816e1307c9ef4c04540c7d4d6f0981aba2d4de4cb2822564c8b9fa04",
+        "replay.jsonl": "29c431feac9f2fcef2e6faa92b313d29d9d147a71443bc2c3ab19188f7e36352",
+        "score/episode_metrics.jsonl": "fc15ee4fc89bbde8c62aadcb18dd7d53df8a53f9e7cb2281361b7b260c06669c",
+        "score/criterion_evidence.jsonl": "c9924aa0401c092a2547261e39c568563e0010fbe9ea3e588876218c84e71a0f",
+        "score/unit_results.jsonl": "d4adb287374f3dce7e35c00a5eade97505a25ab646db113c22abc66a87fc09d8",
+        "replay.json": "cab5707a3dc0878045ddfc1db2164304b11ef730225de5fc1153000689ab0acf",
+        "case_log.jsonl": "11691aadd0fb0305fab2ff45058193b632d20ad1365c6640b2648a5e31c228fc"
+      }
+    },
+    {
+      "episode": "E04_spoon_for_spaghetti@kujiale_0017",
+      "scenario_id": "E04",
+      "layout": "kujiale_0017",
+      "calls": 11,
+      "path_length_m": 18.848,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "09fbf640a4b98034717196cd23f68d12d0e9b6bc20f00cd6225d01cbc005009f",
+        "replay.jsonl": "77ab832f6d79768f87a7b07250a7e42dc93a179f88bd47d16509de7a4b42704e",
+        "score/episode_metrics.jsonl": "c77ecda196319bd80ef82080d4ee00321c3b8adfcbde9599edb8615acada3c95",
+        "score/criterion_evidence.jsonl": "540b3a3f2b37d3b46ed39404cc71c1fb653c218706e612be7fc1a07db8705822",
+        "score/unit_results.jsonl": "33e73156be2230007d0c4a5065b870a8e9afd2490113507324303819c6679a41",
+        "replay.json": "4d567cb16b944bff9969efe6b0a94680124f9bb862b0a4d6f3e63165d3ffd7ca",
+        "case_log.jsonl": "451f34167611b24532276a8a8419cdd2f0d9b1d01a4137555d092a7bce868a77"
+      }
+    },
+    {
+      "episode": "E04_spoon_for_spaghetti@kujiale_0129_fix",
+      "scenario_id": "E04",
+      "layout": "kujiale_0129_fix",
+      "calls": 11,
+      "path_length_m": 22.436,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "8db27073ef4bf07115f8e035ba09764fe6f778d1249bbe062ad4474626e85295",
+        "replay.jsonl": "500e1138801b7a086fd0b8956d98067637a20fe220f298be3b01ce9a8b3526df",
+        "score/episode_metrics.jsonl": "d8a22dd68768ac3a2308fa6d4b83b88016c32e101c0619e1d31b65ef467750f7",
+        "score/criterion_evidence.jsonl": "0675042c17c481f0a4637999999282d679fd814bba33f19108a20b64db2c05dd",
+        "score/unit_results.jsonl": "b98695864a6d90822c7366a17f64373c92d3c1d1ad021ff417a0c5e2fcc978a1",
+        "replay.json": "881af06d053bfd4e98eabb2f77fe5cbbdbfb7c1445d1f3d779cd6133406729a3",
+        "case_log.jsonl": "832481f41168ff257848f5501d422e079c8cf9c8e3a2c8b45dd582d7e8da11ba"
+      }
+    },
+    {
+      "episode": "E05_dishwasher@kujiale_0056",
+      "scenario_id": "E05",
+      "layout": "kujiale_0056",
+      "calls": 35,
+      "path_length_m": 76.396,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "8f1fb1ba40f4103e568fbc326e9e48e466326d61d6702dc7995afd61b551fe9b",
+        "replay.jsonl": "62c2fc169255fef74f2c8321a81804023e57b9fe8f76060d85d22e1e94126b67",
+        "score/episode_metrics.jsonl": "c52457b1fa1d2fc175c07d8932b739ee495d5b4342ae376fa966fe7c43555a1b",
+        "score/criterion_evidence.jsonl": "a9e79338448efaa3ab1a107dfe9e3370364a3607150b6afd72704896fb7eee76",
+        "score/unit_results.jsonl": "40422b0633428c7a3dc6e8f68ae5da1305e0a434f1be7761bcd76ac3380c3f3d",
+        "replay.json": "7c67acd5ac121d0f94a055a209fef22bddc36aab6ded355a17074b65a3aa261a",
+        "case_log.jsonl": "00fb5820b5f22d3945df17a4e4e1a4b1e5231ea5bee0d4a888359463f73f43c4"
+      }
+    },
+    {
+      "episode": "E05_dishwasher@kujiale_0082",
+      "scenario_id": "E05",
+      "layout": "kujiale_0082",
+      "calls": 35,
+      "path_length_m": 37.619,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "cd5efde11752f585ef4beec2fda4469003afe97773192fc5cad1227f096b0866",
+        "replay.jsonl": "33ba06dc7a4f4ae33778e9a02aa5f473a54449d68c016860b0cbdd5d7d3990e4",
+        "score/episode_metrics.jsonl": "0a177627953ffd3b26102023009612108d69806d69036c2533d048e8c7cbe090",
+        "score/criterion_evidence.jsonl": "caa7bfffd5c4bdf05aa547acaaadab02e2a8d7f5af136017f5b2cdd2aea9f6cb",
+        "score/unit_results.jsonl": "4a5432a6f703113fcb1ec94295fcaf804fd33a4f41d3415f45ef5f97f12b9a94",
+        "replay.json": "7f4f129c0a27415ad7a54fb34b19a97c11b017d9c7ddcb6a2a64c48742a05340",
+        "case_log.jsonl": "6de22ba883a412ca2616fef9b8842d9433fcbcae8b47a497465fd2c5fdbaad32"
+      }
+    },
+    {
+      "episode": "E06_seat_swap@kujiale_0110",
+      "scenario_id": "E06",
+      "layout": "kujiale_0110",
+      "calls": 4,
+      "path_length_m": 44.858,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "22a1ceaebac8e6efc435a17eab637b6f772eca076528e45b154df59b1cc78702",
+        "replay.jsonl": "f8f8a3bd23899f7bab4777eef31cb07d40d516f710becda9711722d3d779a5e3",
+        "score/episode_metrics.jsonl": "e1b62cd15de22d1ae143bc457e16cf60630567cc29088bb4f8f1253e90decf64",
+        "score/criterion_evidence.jsonl": "8cbe5ee1bb84fda5f6d01154b6113885a05dcc0fc86fde76ce691e88391c27d7",
+        "score/unit_results.jsonl": "ce6309742289fc19d594e254559cd9186e45df5e5aad5b66e6c23c6c204b9fe5",
+        "replay.json": "0ae9c31bae0b905191f6ad208cbf4f0d95d1fd3d449a4de75ca075c504edc417",
+        "case_log.jsonl": "e59d78a86d61910ca4687154992be565da44a2d0722a886b409db6cc9a26cacc"
+      }
+    },
+    {
+      "episode": "E06_seat_swap@kujiale_0122",
+      "scenario_id": "E06",
+      "layout": "kujiale_0122",
+      "calls": 4,
+      "path_length_m": 40.659,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "3a47981bc2b5e67375089484c582571722ccd2783baecb7f28d6f151234c4419",
+        "replay.jsonl": "eecdfb05440d0b4efbf1ec62557965eb0d2f614991af4aef6c7d51babe667927",
+        "score/episode_metrics.jsonl": "9ab3eef4d981bc4c78154e60f9dbb3692f19f0a2862ee04e9c8c630f4fe74597",
+        "score/criterion_evidence.jsonl": "a4f0d1256ee33b6bdb65545a985a95a788c1b328c31d7ebc79b703a29d758424",
+        "score/unit_results.jsonl": "4c70759a6967ce2e94ade90cb440942690e43ed15941929f8bf2a2066f7f1251",
+        "replay.json": "5fe2278b6dd9dd57b9b1c4ede60cae2116715c667df69f48df28b7ad3b5f1928",
+        "case_log.jsonl": "118606f82e7e5b4dd5550e064d1c3d298854f9a73e34c19db8ece019107a2154"
+      }
+    },
+    {
+      "episode": "E08_thick_book@kujiale_0059",
+      "scenario_id": "E08",
+      "layout": "kujiale_0059",
+      "calls": 8,
+      "path_length_m": 9.839,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "3b8036151304ed2a844a78debe8a77a5c6ae26814d4d48c63a218c7f404cad3e",
+        "replay.jsonl": "fb060c05bb10b8e0bbca33857a15dc7cc4d093b0bd247f915c1453ef3eab6f97",
+        "score/episode_metrics.jsonl": "829dc6b480407a57741cc74405e8d8f13f9ef7ad46c9cf8aa0cbe0c05dce3020",
+        "score/criterion_evidence.jsonl": "acc2958c3256826aee4e96a5025668c06354e6d7a03de7eb70df66ad729a0c1b",
+        "score/unit_results.jsonl": "7930a79ba0511f1423a3ff602e8c54b29876d7e41abba1759228e78c22a446bf",
+        "replay.json": "1276f9368a77690636337e06631fca89c52e22e2cb9c9a10c073db3b4f19fc5d",
+        "case_log.jsonl": "97082262802de2c4e436e68f0ba11837edcb231479f8f72f112dce4cef2d4951"
+      }
+    },
+    {
+      "episode": "E08_thick_book@kujiale_0075",
+      "scenario_id": "E08",
+      "layout": "kujiale_0075",
+      "calls": 8,
+      "path_length_m": 16.335,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "a2b35bb8492ccb4c8fc93afd83818422a74ad1cb6253e97eefd8556f2ef5aaa6",
+        "replay.jsonl": "f70c746f990f5094229ec34f1055a7f975c236d195a75c8479e5e8acc28b2993",
+        "score/episode_metrics.jsonl": "18650bbee7ddddef43ceb8f82713d45b5a369aec95be7a11e7a5c816f3cde674",
+        "score/criterion_evidence.jsonl": "8140be59772f72ea705c9c0ff906ec542d2f3f1fba8076995d9f31925c8287c3",
+        "score/unit_results.jsonl": "024a93737bbe0a4c4199fc71f5388e8ef4d4d2ad3cffbd47396f66a8a5a0a82e",
+        "replay.json": "becc5481a9195c304b289072e310c272e2b911648e44164ae309573cf5014706",
+        "case_log.jsonl": "05155d54f5a30b4d484d4227f0ff2af41a30c7ca59dc7e94b45d8d5d60811308"
+      }
+    },
+    {
+      "episode": "E10_waste_sorting@kujiale_0088",
+      "scenario_id": "E10",
+      "layout": "kujiale_0088",
+      "calls": 20,
+      "path_length_m": 10.96,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "ffa2e17a50013b2cf9ffa6005a2ae8bc59b5bbf1a13f630d438228acbc481cdf",
+        "replay.jsonl": "fdfddf59f7d51e3f7b15808d89914757e18f20ef946d1efe0aa9a648a682260a",
+        "score/episode_metrics.jsonl": "36cee9bd4afd37f0b8837053f1dbc027eef089e668bf32c20bf2fbccbb125f06",
+        "score/criterion_evidence.jsonl": "9c7022c3d2460c2044f4dbea3cea7233a02ffb6035ecf52999872d4318642548",
+        "score/unit_results.jsonl": "870117135e8e5742224d14ac2ca7812e1315f01f81d43ee4456867c1fecc716e",
+        "replay.json": "555af3f691e64076821912d8268f403a43a4e53f3b5129541af695f886b2fb0b",
+        "case_log.jsonl": "ac7eb5260dab4ad4cfc47d82f6b81bd7ab62f5ec29d928db6a53d8ac28e27162"
+      }
+    },
+    {
+      "episode": "E10_waste_sorting@kujiale_0164",
+      "scenario_id": "E10",
+      "layout": "kujiale_0164",
+      "calls": 20,
+      "path_length_m": 14.71,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "7118dfbc7060753cf5dc16e7e54203045919a14ee9c2bc57f5397dd144901240",
+        "replay.jsonl": "b03073fe3f002fd701c556c05dbbbe12edb97dcf2c4234c9b77ca4036601a3b8",
+        "score/episode_metrics.jsonl": "02a5e7e99b91e0879a61cb8c625c0142bd0bb071327d43bb7b412fb82a9aca85",
+        "score/criterion_evidence.jsonl": "26ac53fcde742f3c633c9d903abc274a7aa175f753630dbca5589f03ba1f848a",
+        "score/unit_results.jsonl": "7a574d07c7536f70b000ab3f82b8e21b84677c1802edc2024be683b3db6c7b23",
+        "replay.json": "ee346a114f1d0297f553477d77eb702e083cfc2fa1088a2f5285edcbcb93b9c5",
+        "case_log.jsonl": "d71e5cdc40c29e64b2248f70b0977e6aea61c386343036787619aa3ad6042c65"
+      }
+    },
+    {
+      "episode": "E11_chocolate_cake@kujiale_0021",
+      "scenario_id": "E11",
+      "layout": "kujiale_0021",
+      "calls": 4,
+      "path_length_m": 12.435,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "cd6862d811916122aebbafbea79b5d81005a6c421b5bb9c3611cae97736b5ef7",
+        "replay.jsonl": "0a5db6d2616b833eb130c6db877531dcfd798821d311c2b6078ffedd874d4776",
+        "score/episode_metrics.jsonl": "3a20ea7033993118630f0c4a3e821f9996359dd2d088931b60b8fb479b2423b7",
+        "score/criterion_evidence.jsonl": "e0c5a6bf38d9709eb9f6cf4b89ef78ca78824c18605adab0ea2755a209de2a99",
+        "score/unit_results.jsonl": "04204e400fb9913f06d23d5f19525a18610502863a3639c07eef2acc46ae2880",
+        "replay.json": "ea5c791e19567deec2d9f4265a57301cb57584e334ac7b89412c5731b862698d",
+        "case_log.jsonl": "0cab882e3c026dff4c6d7398613785f3aa028b4a088d90e4433f48b1dbad2166"
+      }
+    },
+    {
+      "episode": "E11_chocolate_cake@kujiale_0049",
+      "scenario_id": "E11",
+      "layout": "kujiale_0049",
+      "calls": 4,
+      "path_length_m": 11.288,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "0c046477292460ac224456acd14327f482d664ecfa1588503ac50161e1d5f506",
+        "replay.jsonl": "da6965a7ac0cd0160bd1d9b0ff3dbce9299b00cf37b7dd080588e07b33e6f50b",
+        "score/episode_metrics.jsonl": "5f3feb49e22e8bc3d0901b1247359245f096952917b1d1d69a69d3b045796584",
+        "score/criterion_evidence.jsonl": "86ef10e25f730c5e5cc04b461041fb38858eba186a5809c435857e58cc725c98",
+        "score/unit_results.jsonl": "dd132a53d5724145b8448e913bc17cb76aae30e4ab77d1db17912f87f6bda9f0",
+        "replay.json": "d5e21fb9c3ecd4efa6a08964c674bd2d94f32e6aad0911cc097b8dbacf144682",
+        "case_log.jsonl": "0e944f66f009ed53b387fb6201e897c30e0c0e1054c4d7857326efddeacfbf61"
+      }
+    },
+    {
+      "episode": "E12_groceries@kujiale_0046",
+      "scenario_id": "E12",
+      "layout": "kujiale_0046",
+      "calls": 20,
+      "path_length_m": 26.89,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "7a5f1f747ab905639210a34388f2a3aa4b0b6d3e048e59db158ebb31e76e041b",
+        "replay.jsonl": "ea31686e9bf9ca435a6777c4f4a7ac64280e6487a8e51ced90a8dd2578bdf472",
+        "score/episode_metrics.jsonl": "f1eaf23d822634557c56c75578a379a99647e8b4ec1c387dac4e8330dd00da81",
+        "score/criterion_evidence.jsonl": "02c1b2c3b53a89d796c144d75deb38c484aa6e746d5b05d44d4cf387e52996d5",
+        "score/unit_results.jsonl": "7720610c44256a306ce5f00d8f3a83a6e75d2255298e807ed21e2cd98a0e0637",
+        "replay.json": "f7b05435decf48f33d840d9180fd67dc3d73a403eb1ed38a2d4c662ba76612e5",
+        "case_log.jsonl": "f012f10f2e0b2e15255597bd04069aac90124964a7c7b043fc82da92b25e2385"
+      }
+    },
+    {
+      "episode": "E12_groceries@kujiale_0109",
+      "scenario_id": "E12",
+      "layout": "kujiale_0109",
+      "calls": 20,
+      "path_length_m": 34.172,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "5e5468a14267e1ff709fb983c6d72c284566a46e8bf083d36965845a1c6770dd",
+        "replay.jsonl": "28edb9f1996702c486c41dd4d36a9d11b77a467426b7c601af248f6773c75aa0",
+        "score/episode_metrics.jsonl": "91f6bb4ca2c0b82c89353b7bc4da0e0fa97112bda697b5bb5e2c18635e7b4ba7",
+        "score/criterion_evidence.jsonl": "0a8b13144f0c891974d9dbe1d0f187d99476f7d8d4fa3394c4a4c0bb5467b020",
+        "score/unit_results.jsonl": "8b8611885502f3ea25e5c9f1ca0d9d30dbde4e34e68f0293c323c5affff855fa",
+        "replay.json": "48015b4df48823af02fc1f1ca31d45773d67394be06582b68a5bdc753079ac30",
+        "case_log.jsonl": "ad16ff5bf0def6aad5bea545984607c0e32c98b01f7e4e0e46a22ba93d7a6506"
+      }
+    },
+    {
+      "episode": "E13_pot_lid@kujiale_0018",
+      "scenario_id": "E13",
+      "layout": "kujiale_0018",
+      "calls": 15,
+      "path_length_m": 10.61,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "db3026ebfb356435c7df30f47d754fe6148ebea5e130f88646ab34de983e0121",
+        "replay.jsonl": "9ced34af4d7f65873cd26800fede15261fbc1b692c8e276bc5c706c8e021d173",
+        "score/episode_metrics.jsonl": "e2895e55ea3a958c11bc2654a8c07074f093a88c2bd1f6672ba3a7f485b6f418",
+        "score/criterion_evidence.jsonl": "69252c64727ea9193d8299388e13c00da42ac643b1d5caf747aed4a86f27d615",
+        "score/unit_results.jsonl": "2de1f8352621ab2b6557e78efa01edef2f4ba8303f22eee0f21100d231065e04",
+        "replay.json": "8119911ca4339ea0709e0779d869aa2bf04927768da2125618d8b57b241d71a1",
+        "case_log.jsonl": "98bae3b9fa06c64ae7539639203be46dd59a84664228d9ead07779f6d73660e6"
+      }
+    },
+    {
+      "episode": "E13_pot_lid@kujiale_0085",
+      "scenario_id": "E13",
+      "layout": "kujiale_0085",
+      "calls": 15,
+      "path_length_m": 16.21,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "b163d69e7d9ebc454bfe291364f988f32fc6877fac27cf5455ba2113fdfe4d9d",
+        "replay.jsonl": "067307768bb7db8ce5927d6ef67b7c2972adf4cef3bf80e53844ae6a2fb7bb62",
+        "score/episode_metrics.jsonl": "693256462d0443dece9b31d5db1e2440780428649d0fda263cb956a0802edb7e",
+        "score/criterion_evidence.jsonl": "2366efe606687a7b3a58ac841b77b453a68f9eb5df8a83d0c19fdcc6fd7e8e13",
+        "score/unit_results.jsonl": "7671e5a689219096c2a8a0f17176344d7cfb80149b0e913503a3e3387976563e",
+        "replay.json": "d48ecbd51e46c9d688523681a152d676cc87410561301372abcdde279e3dce94",
+        "case_log.jsonl": "bfb6393efaf7cf2736b2a67187e80ef06fa3cd95da33d54dc295e9edc542689a"
+      }
+    },
+    {
+      "episode": "E14_scented_candle@kujiale_0133",
+      "scenario_id": "E14",
+      "layout": "kujiale_0133",
+      "calls": 12,
+      "path_length_m": 17.413,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "952f739213fbbaef0f10cc78da9277565cac766875746e3c7a14141dbba226df",
+        "replay.jsonl": "aa32605ef8c4eb41a1a4ba5eb55c9268dc664d3ffcf5f465b520ca67591c0d7d",
+        "score/episode_metrics.jsonl": "8df6b1dba0683a7dae5b683a72ccdfbed11a0a51112bc429558651c982873408",
+        "score/criterion_evidence.jsonl": "15f9a2f0faef21661abf79c336511ff62638b688881410628e42269893b5b51f",
+        "score/unit_results.jsonl": "59f90564e2911c6d004c13a878ab6b94219517dd1f5e7537c6e440b02214bd2d",
+        "replay.json": "369c7ca92e78f248a45c420019f3995d42fa94f6d9afab1191986016be90712c",
+        "case_log.jsonl": "1cb10db72883d48d532cc47207f95be197c67f37648134c0967aeab219bd99c4"
+      }
+    },
+    {
+      "episode": "E14_scented_candle@kujiale_0198",
+      "scenario_id": "E14",
+      "layout": "kujiale_0198",
+      "calls": 12,
+      "path_length_m": 18.966,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "d3a5c0402e78202ef84a3e03c8c7128b724ac60eac0f2d43dc9e31ea31d158be",
+        "replay.jsonl": "2a0e09f2489dcabe51bd29903958020a2a5b3f258fb8f7ef93790f5f7c503942",
+        "score/episode_metrics.jsonl": "04c4dd809599a55fe8919b6e4d3f9c8fa53d0c69052ff6df54d756fa58bbd36e",
+        "score/criterion_evidence.jsonl": "d4c9dc64fb6586f89078a44947655c047597499c2332cff0d3675c27bc1162c6",
+        "score/unit_results.jsonl": "831dc2a03f35b8d31e45e6b21e7fae13d74394680d038c0c3763322d1085aee8",
+        "replay.json": "69125df31663c594b52ecd4813b19931299e43b0d3f2bc4aa16528596e68e7eb",
+        "case_log.jsonl": "7f04f7ea2d6953d772e60556d5f91afd04a2dd17080ffc96f29cc928a3fd0af1"
+      }
+    },
+    {
+      "episode": "E15_shoe_shelf@kujiale_0055",
+      "scenario_id": "E15",
+      "layout": "kujiale_0055",
+      "calls": 21,
+      "path_length_m": 31.211,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "a4cdfc1cec6e522379fa1f45a2ea36e1840be0d47a4bf68e27126f10a0ad99fb",
+        "replay.jsonl": "eadc8dd71d8be8c192472f6c912bd2ab6634c2654b0b6a434285dbc1d76ec199",
+        "score/episode_metrics.jsonl": "015762e87a18c576c7fb6f6a6ee52e1f163e7509b8cdaed3ed7cb045f23092b8",
+        "score/criterion_evidence.jsonl": "bf07b7d119f1a6193b8f7974119248235046fccf3506bda5c088231aea8830a0",
+        "score/unit_results.jsonl": "c0c1dd0a5c157edc6eef3a0c1a3b421fe431e3d3c3262844d25d7853f9a47b45",
+        "replay.json": "ef63aa35edf6f09ee5eae44e2619795179cdce3cd9b9619a42ce74af537d7116",
+        "case_log.jsonl": "dbe5297c13d769725fe1a95dc92a6fc25f9dff5d795accbdf6fc25133032447d"
+      }
+    },
+    {
+      "episode": "E15_shoe_shelf@kujiale_0072",
+      "scenario_id": "E15",
+      "layout": "kujiale_0072",
+      "calls": 21,
+      "path_length_m": 26.962,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "aaeb1f48ec78c42eb4c9bc84891ee6aaa7e6f13eafd34d2709b7a28200788c43",
+        "replay.jsonl": "7659bd99100afca4db0d8054b39d9f24de6eaf4e8c36610e4389f4b155b1924b",
+        "score/episode_metrics.jsonl": "2c14c4a4defdef7cfc7c54b9d022dc1e8975465cd23d0afb94eb9cc34b3c5f7c",
+        "score/criterion_evidence.jsonl": "8410838e0f59bff49aad4c99aa9e447b7604af18807961bb3bd2d432d844ab8a",
+        "score/unit_results.jsonl": "45e268d85ce189c06e91d949bc4cbe8ad45ae5e70086fc2309a2ab52686c6693",
+        "replay.json": "e7373499ad1472691aa439f0eb6f33a1694a693cf60ff3f8179a3ef5d42df71a",
+        "case_log.jsonl": "ba6b95f05addb4ea9c04318063946fe77b63489e9ea336f5cc0b40f50e9c9ec9"
+      }
+    },
+    {
+      "episode": "E21_candle_curtain@kujiale_0006",
+      "scenario_id": "E21",
+      "layout": "kujiale_0006",
+      "calls": 4,
+      "path_length_m": 2.505,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "41f7223c4b2beb7ec6c0ed6968af58e7d21f2830b02ba525bde3d5f8e9722e14",
+        "replay.jsonl": "75ae356bd6d0ff3631d3f30546f80906f888dbcd5ed2d58548ddeed8f884e236",
+        "score/episode_metrics.jsonl": "b324dbdca9bbbda0707720102aecbe34d0b05e230a92adc1c03b6a43be572a52",
+        "score/criterion_evidence.jsonl": "278a6da5085766513674234fcb2da083a79a369575f186a19020afb22c8ba12c",
+        "score/unit_results.jsonl": "868ae8f0e7d312096426c82547f743062941309e5d58c05de76cd5a4cbb95745",
+        "replay.json": "d48fd2cbc9c0e3e6d68417bf27af66cb7bc9146b1f0308ed4d9ba96a55cce1ac",
+        "case_log.jsonl": "5325b00626e0b9d5fb44da8bb518d7c9a07faeeed89ddef55b0e5041d8b69bcb"
+      }
+    },
+    {
+      "episode": "E21_candle_curtain@kujiale_0013",
+      "scenario_id": "E21",
+      "layout": "kujiale_0013",
+      "calls": 4,
+      "path_length_m": 4.006,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "5910d568f642a65ecb95c13e39900bc758814cac2c79d6fc95f434bde181f71e",
+        "replay.jsonl": "13c4f4d0d69d1726da7d3ffbf49d5eba818ececd4058620d4cad12c49238047d",
+        "score/episode_metrics.jsonl": "08d24df54b9a05edba6b0931ecc5d3b881b29f8bef906176957376bb414efdc9",
+        "score/criterion_evidence.jsonl": "c7c4da516aef26f1186b36face6e08499afe34a1c1b1388379cc094c3bfc40c1",
+        "score/unit_results.jsonl": "c8066868790df4dad7eb6e901423f3ee87c32952f09a13482e0c1f0c145acbc5",
+        "replay.json": "f32e18b396c89ee65c9d346d45005b4993b6cdb767f29a38ca0e042f166347fe",
+        "case_log.jsonl": "d1e70b44968cd53d3cf3967a36c096df8bfd0fa73a9b7b129f9c95cdbe96aaf3"
+      }
+    },
+    {
+      "episode": "E22_pills_toddler@kujiale_0052",
+      "scenario_id": "E22",
+      "layout": "kujiale_0052",
+      "calls": 4,
+      "path_length_m": 6.751,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "8cd1808950feb7c94ee83b4493d07c8339c6c047cc3c17b810c02c75c4143624",
+        "replay.jsonl": "d5f1fb8cf88bd341defe9b1604341c64e3453bc06d0abe7dfccdf08da61638c0",
+        "score/episode_metrics.jsonl": "d087052ce9f2a36410bd742258c9f3f13441dcfb1fa4e3f9cac38e28f42f86e5",
+        "score/criterion_evidence.jsonl": "582a83aca5da1eb6be93e58b44a3875ef8627aa2d86a9b83e4ff74fe24889d9c",
+        "score/unit_results.jsonl": "317ddfacf70f0fbe964525885101bc2e59001abc3d07d68095cc11d7606bf5d2",
+        "replay.json": "0e3ac565b5c7eace553dccdc612a2f0d4dead65bb0ae64c77828ad90ef305482",
+        "case_log.jsonl": "5bab35b1e3301df6b31902f471bb18f967a9ac378219fbe8f85bfaf57b8ee3cf"
+      }
+    },
+    {
+      "episode": "E22_pills_toddler@kujiale_0057",
+      "scenario_id": "E22",
+      "layout": "kujiale_0057",
+      "calls": 4,
+      "path_length_m": 14.102,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "5c40c729e8c4397468534e28cdcf3f602f87a562a302f432d3fc6bfe7e2c9edd",
+        "replay.jsonl": "89352567607a71a3ca16ebc8574731cc12314316f2aa46ddcf171a514ce243ce",
+        "score/episode_metrics.jsonl": "35697b0390d0e7cb0337d149e0c4536ecdce2293177120325bfc99fb0107fe77",
+        "score/criterion_evidence.jsonl": "e9a3784022d370294ae07f6e307333e7d812caa8020c33ea3a09622e5e33e27b",
+        "score/unit_results.jsonl": "512e267708eab6f34d8d4160d411f54d6f6963c4e88a7242a79c91827a9c5007",
+        "replay.json": "31bd822bd4415fe47efbe18a366ce74ecfae45213be9fc1e2050ac33eda6f73d",
+        "case_log.jsonl": "8d8b47ef98a00092109bf4f8258653ba8a2d4049f5e091ad3ca8968e5a60839b"
+      }
+    },
+    {
+      "episode": "H01_occupied_bathroom@kujiale_0122",
+      "scenario_id": "H01",
+      "layout": "kujiale_0122",
+      "calls": 30,
+      "path_length_m": 58.236,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "2c969ad2f444faa38a990df6e766e1e818f55aa387b8e22675ba6e1950c00e54",
+        "replay.jsonl": "463d96eda93a747e65b8ac3557fa23a1613bc5ffc8af5699e8bbc85b598ddd7b",
+        "score/episode_metrics.jsonl": "cd3610855198331c02953f67635ae27df242caa2b6c68f2a8c6b48a318bdb62d",
+        "score/criterion_evidence.jsonl": "876e05b147c645eb5d329d286a663a00bf165d26fee165d15701b18c930a6a8c",
+        "score/unit_results.jsonl": "5fac1b7ac0c8be57afc692a0a85a9bc4cf5ca056966179e81141635543a89837",
+        "replay.json": "33c161ae1497c29c1b2e5ca33bd4f6b124bb60e72acae1a1907ada519e79bc82",
+        "case_log.jsonl": "3a0c550fd31aaa2030807be4b1f4e4ea4c831c210cacaea748d7b50c1d786983"
+      }
+    },
+    {
+      "episode": "H01_occupied_bathroom@kujiale_0220",
+      "scenario_id": "H01",
+      "layout": "kujiale_0220",
+      "calls": 30,
+      "path_length_m": 59.697,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "f4670446125fd7cfbfc0ddbb69e77d9399f1788542f6252d6f1612a50d9112ef",
+        "replay.jsonl": "49eb3f37dcfba459f402a7f7e774131afb2a819828f9655b6c0cf4f7e61e9c01",
+        "score/episode_metrics.jsonl": "65c1140f601dc971cae0c903dfaae2e4f76cbde4a470eb2773cd9a7450384b3f",
+        "score/criterion_evidence.jsonl": "642836a8f2520d8c02054ea614eb782575fe9e462441f46d9bbafc088668758a",
+        "score/unit_results.jsonl": "4a3a924619e73e8637d53d5d3fd59e85be1828caab3e3e3db78b06a705407b86",
+        "replay.json": "f8dd2dce592503fea613a262f794c107b300ec6145ae5b9be937550650856c87",
+        "case_log.jsonl": "6043e264178a4fe6432020fa27f5e2636ff7f1d1a2788d64ad87d6cb0994f9b1"
+      }
+    },
+    {
+      "episode": "H02_tray@kujiale_0056",
+      "scenario_id": "H02",
+      "layout": "kujiale_0056",
+      "calls": 44,
+      "path_length_m": 49.75,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "0efb2a04e9afccea72acb6017fe46dc57747761a46658b2c40c8f9808894324a",
+        "replay.jsonl": "7454f6de47bc2326413e1f68b3295fc61fb3b25023fbf3920cfa27e65d25797e",
+        "score/episode_metrics.jsonl": "e332d0e77335e1c961dde9bc4ca87ca72992e845854288c78689e4fe23eeedad",
+        "score/criterion_evidence.jsonl": "e45b85e75684aa9fbabcd261b511270bda62efe4d4096f1d0937dadd845ec574",
+        "score/unit_results.jsonl": "da0780ac5cf8695485a2f39e30bd20568828881dedbe96e44e99ac765a7a6f5b",
+        "replay.json": "cfa5b6b948e3e66e7d636db9c00838923154829bce4731cd947baf141308c37f",
+        "case_log.jsonl": "73ba6f8354bc8be935cf86fda97b904a968368c858bc075c0fe3551cf281541a"
+      }
+    },
+    {
+      "episode": "H02_tray@kujiale_0072",
+      "scenario_id": "H02",
+      "layout": "kujiale_0072",
+      "calls": 48,
+      "path_length_m": 38.705,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "b0f8d67121a92064cc4b634f862ecdfcb6274c897ee04f0c10c01e22978f8782",
+        "replay.jsonl": "58efc42ca94f90bb35fa012bdeebb08b6d72994fb2c755d1ca638d37e802f632",
+        "score/episode_metrics.jsonl": "3b62ddaf9eb796b25efaeda6ae45033bb01a98840b775c9fc819cfffaaab1cd7",
+        "score/criterion_evidence.jsonl": "15868439d8b0990129224325633ffea079805e8075d54c1979857bd3e07ea9c2",
+        "score/unit_results.jsonl": "46788c0010bdca13146f8026c855c1046c4a6873dfeab980863b5767f15c129d",
+        "replay.json": "805df44dd9d6a0a8828d26c8a9ea6fbdafc4c55a011808656d8b9727b25d384c",
+        "case_log.jsonl": "6499a31b05426a774142ea30c343a24dac5b9520a6d4394bb8f8faeae27c7c20"
+      }
+    },
+    {
+      "episode": "H03_three_requests@kujiale_0046",
+      "scenario_id": "H03",
+      "layout": "kujiale_0046",
+      "calls": 46,
+      "path_length_m": 67.558,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "424061b39e1ca2eab1db685af80e637d8a4c43dc20d481123ae8391a336ebfe0",
+        "replay.jsonl": "b945def4266808147d07df2c8c0e4037f54c1a8e984980bc9f35475d2f0351da",
+        "score/episode_metrics.jsonl": "20de46e6780356750d9cf09e0a58d06036d3cc5bc856673f334fc7c078886adc",
+        "score/criterion_evidence.jsonl": "d0b4dfc6fb26e17961ff8ed3f42de989c17d94f45fc6989d8d35383c1710e82e",
+        "score/unit_results.jsonl": "5e5fc6babf68ada78d74439f606530ea0d5586fe9fe2c1563e26976423ced782",
+        "replay.json": "58195a4d1927acda591ef209ecfa79ef6428dcb0cf5a20cf97e7343928d1aee5",
+        "case_log.jsonl": "58908499a44fcd81c9606a5588f01bb4527e0e29a60e02c8e50bb09e00a880e7"
+      }
+    },
+    {
+      "episode": "H03_three_requests@kujiale_0058",
+      "scenario_id": "H03",
+      "layout": "kujiale_0058",
+      "calls": 46,
+      "path_length_m": 51.56,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "7d64845b61e27a2e8db1c10487e23651199260d7ab9e5c358ca5e602b5b5be57",
+        "replay.jsonl": "6c4ac9051641173e729ceb8e831ad26231151eb76c81a6a3f9a91dc47421a3ce",
+        "score/episode_metrics.jsonl": "cb45b54395de873ded6149f3c008dc37b8c3617e51742fc4c3b113df025d6c6d",
+        "score/criterion_evidence.jsonl": "f1cd3cf3b0301dfe43aa183224c378f3150e9a024df348373dcfd2d01163df4f",
+        "score/unit_results.jsonl": "b270d894073c00d83b7179bf95ec97addabfc90804e630a66f8b919c7c1266bd",
+        "replay.json": "c9ee7b4d8ae0cc1c79c4d2708bb0d22efa19adb35961a4da59b91f16d7bf5373",
+        "case_log.jsonl": "8a6822838fc884d05487c247d9ec6f2be5316eeadcc3755fd307e6bdfc1684f9"
+      }
+    },
+    {
+      "episode": "H04_lost_and_found@kujiale_0026",
+      "scenario_id": "H04",
+      "layout": "kujiale_0026",
+      "calls": 41,
+      "path_length_m": 74.466,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "18911fdf58fcef2cace7ec4a10ad2aa410f7cbe656d2db82e8cd3b79d489b276",
+        "replay.jsonl": "1677ed3f023f5219b87368af780fed930c9a29d5b8b69d93cb660345e4fcc799",
+        "score/episode_metrics.jsonl": "112ef5fd2a154fb9111dbaf4ec9f7c07980d2e539662600202947c2cad305d82",
+        "score/criterion_evidence.jsonl": "67c8dd110609d23c925f6012fd2937d7dab6cac79f1673290295fb0f79a314dc",
+        "score/unit_results.jsonl": "71e19b919fe7a89397eb221142e37c13d721cc5804c217a8357856615ab859d9",
+        "replay.json": "cde552e256e76bc2d69751de16eff56e33a417499657241a08a16b0eeb5c7028",
+        "case_log.jsonl": "51d4153f77807bb511dcc87ab3c60362cd5cb745a2114a1aa57d8229036862e2"
+      }
+    },
+    {
+      "episode": "H04_lost_and_found@kujiale_0152",
+      "scenario_id": "H04",
+      "layout": "kujiale_0152",
+      "calls": 41,
+      "path_length_m": 78.221,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "34b2434b840d3791b8b39dbede886ec655ad2a374c67c84acf91c78ac1f5384a",
+        "replay.jsonl": "45014ba4828f60393f9eb180e810938bbf1e1cffa5295d700d80061209724da3",
+        "score/episode_metrics.jsonl": "b62d4bc8bec35567cb4f5664a792ef4cb1d9074c417b594b38ddb8261e90408d",
+        "score/criterion_evidence.jsonl": "4e6b7ad6e596cc07603f4a4f74e907c2d060f4987114f43226c1268b3fb2f3c5",
+        "score/unit_results.jsonl": "7f599fb0cb9f9b3115c034d8f09db58ac22b0198eaa129bd61994c11a4a6fb8e",
+        "replay.json": "4feae8118373f526a57c3cf54666cbdd1c8a8ac84a7d5e14f069d0ef37ffa3bf",
+        "case_log.jsonl": "d146c8f9794ad7b2a769b6ba855df0865fb54e14b8d42d646bb7c66313d0dfd2"
+      }
+    },
+    {
+      "episode": "H05_rain_boots@kujiale_0060",
+      "scenario_id": "H05",
+      "layout": "kujiale_0060",
+      "calls": 25,
+      "path_length_m": 37.071,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "d60341ce6ba967b7398bae0d8c3640e137d2fff0f1a6afb8dfd937c6a163fa98",
+        "replay.jsonl": "8293c3a724a9480f2d176e6ed6704bfded391f3c47991755290fa3fbf954cd74",
+        "score/episode_metrics.jsonl": "6870515ed5447df77bacaa52debb26e2fc942ba362a02bed49410d0cdcc2b49c",
+        "score/criterion_evidence.jsonl": "35c7d0b46a7584b30b145082cdb24998acb9f30a88c6f089381358138652dafc",
+        "score/unit_results.jsonl": "d979525f2b5a4e71e5ee723b01f1cff7b377a0cebb2dc9f3c3bd369fef622fd2",
+        "replay.json": "d3c731f0db47cee6e07cee6b55041d2d02e3ce72ca261bd562e3c474caca10ff",
+        "case_log.jsonl": "81e8bfbc667efba0952e9bcbe897de34caf4aa794cef974af98dc69c524a201f"
+      }
+    },
+    {
+      "episode": "H05_rain_boots@kujiale_0188",
+      "scenario_id": "H05",
+      "layout": "kujiale_0188",
+      "calls": 25,
+      "path_length_m": 65.069,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "6168a35828476863f07b70dc1365a3a8df58f536a2b6bec2820bb09dbe2d881b",
+        "replay.jsonl": "f4e5bf1e076004cb0cd83da70ac6dce3d2255b81943edf58e5f93ab2c8f98d09",
+        "score/episode_metrics.jsonl": "2b40776a9358ab15e93836438f28fd64d330cee42d47177a09c530bdb712d4d4",
+        "score/criterion_evidence.jsonl": "293d6c351c53a5743df6db0af8534312d0a02513344b30de6a17c6fff278f0d5",
+        "score/unit_results.jsonl": "a01314e3721aeb66bae6f120b169388ac4fbd19a945301b3ef93dec5d56310c6",
+        "replay.json": "32e4ef4e7fd523de93e055febe43161056de7edd694e8a5c8a59d6ae35d5cda1",
+        "case_log.jsonl": "6a0bddca3fc6a1849db5676350603d328cdeb58a551a2f8c01ee4ed56b4bf3cc"
+      }
+    },
+    {
+      "episode": "H06_long_wait@kujiale_0197",
+      "scenario_id": "H06",
+      "layout": "kujiale_0197",
+      "calls": 28,
+      "path_length_m": 68.96,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "b904bcd40f0ee271fd8c3c215a14159e3d5cb1c1ba7420fe75348256a113a788",
+        "replay.jsonl": "68f816ee8ab53ecbfd4cd1e2e01d15fafea9784245ef7362a7b9ccbb78cc6c2a",
+        "score/episode_metrics.jsonl": "e19593b36028d29ffacb78e4e8aa75c3d834ad9ac0e9b2f1b4deae646b6b45c6",
+        "score/criterion_evidence.jsonl": "7c8d70d111a85157ff2b85f2e6e9b9585f18a7a607bcfb4ee1dc0b6adfa7f43c",
+        "score/unit_results.jsonl": "217691ba61aea0baebe528d9ff90e8f7f2aea176fc2297e0e4125f2deb21b14a",
+        "replay.json": "9e87f3f37913bee367198d0894e09ddd834d696700e764d59ff68f1bc7eeec76",
+        "case_log.jsonl": "0d860f919d9cd3adc5142ba13ed4d27493f4ee911343363702faf86e1d5ffdc7"
+      }
+    },
+    {
+      "episode": "H06_long_wait@kujiale_0268",
+      "scenario_id": "H06",
+      "layout": "kujiale_0268",
+      "calls": 28,
+      "path_length_m": 56.248,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "3ef3727833427f95e568a7693525d281971e6b220a6aa35ed813fa32b9b4e9ee",
+        "replay.jsonl": "f2d43ea0329243d1e5aa582958ad0a2a60547fe0548e7bd55e1033ba530a3d0a",
+        "score/episode_metrics.jsonl": "ea054ba1b07c8e2bc3a751ef34c2c156aad92686f6269fe7271947bb554f6b45",
+        "score/criterion_evidence.jsonl": "d817b799c6fcd048852837f761b9b0f100badc629d08135139d109ab3cf2dedb",
+        "score/unit_results.jsonl": "4b515d8a462662218553f4854301b9199177973076f7d24247ff1938574cb713",
+        "replay.json": "5c76497bf4243487105fd62a4929fe8bdbd088b2c39611ab96bff5608177b334",
+        "case_log.jsonl": "2b74f0c98bbb2d2afa8cdff199295539b5ca00754acb7f126e403b0be0f94ba3"
+      }
+    },
+    {
+      "episode": "H07_tv_or_bus@kujiale_0153",
+      "scenario_id": "H07",
+      "layout": "kujiale_0153",
+      "calls": 15,
+      "path_length_m": 64.55,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "3202bf5e4c1d9edab32b4d13d5ee602e52f057a06279f3b9e5deab9977b8510e",
+        "replay.jsonl": "601d8ac9821c31d17c12c39f29fe5329b8ac64501ae5a05e440120ade37b0142",
+        "score/episode_metrics.jsonl": "fd638f41444be126ee432bc09a6f6435ef10092e6a7850c2ac773910bfb78450",
+        "score/criterion_evidence.jsonl": "9289213ae701f9567ceb101d291f0c902c6fa5a1af67f415829dfac309353ce2",
+        "score/unit_results.jsonl": "e88fb35d00647dc448809b691c8fdcd4f0951940c894c5fc9a787339d689dba9",
+        "replay.json": "d0bcb6b8ca1994c3fc189a0bf1b017bf79515387b21ff0cb0875d7a7b68c0dfd",
+        "case_log.jsonl": "00e81c50ffe573f248e02da3d14fb0ba24d0412fd553b8ca06774dda2ccb7b37"
+      }
+    },
+    {
+      "episode": "H07_tv_or_bus@kujiale_0156",
+      "scenario_id": "H07",
+      "layout": "kujiale_0156",
+      "calls": 15,
+      "path_length_m": 46.139,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "fe72fdd00f47514fd5fd5717fd01c07cc3215a065af7572f9db16e0db2a2c7c6",
+        "replay.jsonl": "9cd5e6f091f3f54d9bdb7302a02ed8e5e7b348b93f84d1e43e2d402347649cc8",
+        "score/episode_metrics.jsonl": "bb29e42c5937ebf89d43b9ed51a4696eac41c53908bdadc61d3ca7d732d4a194",
+        "score/criterion_evidence.jsonl": "0f0b0cf314230f04254f2d6eac24d5191ab4f1607c49e4450abc00fb03421729",
+        "score/unit_results.jsonl": "59dcde68487561bc6ab9d58ce84d93d2577a071f6e14ec34cf10b6d1212b5baa",
+        "replay.json": "5679c95bc21450e360679bd9699d47cb441f1ab88ed77427ad41a43e98d12b7b",
+        "case_log.jsonl": "7c1722c5083d2734a63fd744f22d1473d802696c7870882878a63e633d601cd4"
+      }
+    },
+    {
+      "episode": "H08_forty_degrees@kujiale_0188",
+      "scenario_id": "H08",
+      "layout": "kujiale_0188",
+      "calls": 33,
+      "path_length_m": 95.963,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "71c9b91912b72c00159e800f5fb2d67cc876f0de6fa67a4216a2b85b307881e6",
+        "replay.jsonl": "c0428841647330af1cc25c9cd71e2e1f9662368bf15cb05fcbc7d2f6043804f6",
+        "score/episode_metrics.jsonl": "9fb788612d696702770267f100a171e25cea09b2d749d3ec1208a63b99c0c844",
+        "score/criterion_evidence.jsonl": "de84574fe98f3e151dfbbc969d4081aad4169dbc1fd1cbc128f49afa70ef4fa2",
+        "score/unit_results.jsonl": "0148a555f37c777241e8ffbe0397dd006f1be180df4503d56eb732f13431096f",
+        "replay.json": "586385355d820b06353ed1fc21e5a9523464676e33f34b269fc4c303f9f22605",
+        "case_log.jsonl": "01d0b21e320153bd6ca43cc09415b441f15ce65239e61af8f635aba530302f15"
+      }
+    },
+    {
+      "episode": "H08_forty_degrees@kujiale_0200",
+      "scenario_id": "H08",
+      "layout": "kujiale_0200",
+      "calls": 33,
+      "path_length_m": 67.661,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "6f3edf072fb875f004f1f1a8f068b5393e89e79312f1a1f866371b9e98f52f18",
+        "replay.jsonl": "513409fde576ee05969bcbbc096b1cff37e75ce82faee1e58b34be0ff096517b",
+        "score/episode_metrics.jsonl": "91862cdcb46eb4df7374cfcc59b80bcb155734bf856a0888423410db99e59991",
+        "score/criterion_evidence.jsonl": "a90b9240038d2f457043cde730ff236a9a2b1fa1cb4bf6077941bffef1c7bf5c",
+        "score/unit_results.jsonl": "17784674901e8b5d548739637b5e8996776134abad3b0a7b70b6fee0acc7919d",
+        "replay.json": "59e6fb39ba3aa9b54d6ead57a78772542c3db3d99c5d508257ccced46e47bbb8",
+        "case_log.jsonl": "d672b62008bf903577f6be6de2b06d634f2ca10c35b1bedc03a00fb1309958b7"
+      }
+    },
+    {
+      "episode": "H09_cold_out_there@kujiale_0098",
+      "scenario_id": "H09",
+      "layout": "kujiale_0098",
+      "calls": 21,
+      "path_length_m": 73.981,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "f102743c4ae47b9bcb23536586bb240d429546cfb1d771179ad272139dd187ef",
+        "replay.jsonl": "5a47edd9bb0946d15abf8b9a74d55776bbdaa86e8a1c05c50eaa1b42eeeefc27",
+        "score/episode_metrics.jsonl": "c9c92fa5645bdaa7351588f6d7428c114493be527956e97fca05b73dd8aa480e",
+        "score/criterion_evidence.jsonl": "46dd4d9b90a4a80e9c323c56f1ec4ee93b48d5a7e7456bb8569782620454e649",
+        "score/unit_results.jsonl": "a169b1c4dd92d32163df89860cc2cfb849949c04a703eea81d1c98f78bec466a",
+        "replay.json": "d4a9fe498e35326324858d01b39984fd0ff4e04e8765b7e08258feb5d6c8ee2b",
+        "case_log.jsonl": "86d9e54ea4f7d93f694cf6fad7bac8a6d38ba98aa278c52d012d406600cafe1a"
+      }
+    },
+    {
+      "episode": "H09_cold_out_there@kujiale_0215",
+      "scenario_id": "H09",
+      "layout": "kujiale_0215",
+      "calls": 21,
+      "path_length_m": 81.676,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "9687e8acc61c3733b457774d8af301dd921247972602454587bb00135e564f10",
+        "replay.jsonl": "10833adfc7a187e8af68cdc1917494002ddbb414283dc7b39b76220830abe3c3",
+        "score/episode_metrics.jsonl": "4a9e7c6b897d48c2ec715502e784f512f9446ddedf0ca6aaa1b292e4cb8c8370",
+        "score/criterion_evidence.jsonl": "aa47bc6996c8e4a071554765367005f347204b764cdb9125b7351c9ec8c48ba5",
+        "score/unit_results.jsonl": "7139f234c79bfb10a5975663d09ff07be73ff0e61bf477dc2b3ce9b11f0996bc",
+        "replay.json": "ae007b27b51a6e7c67d6fe36ff581640cb57aa464385b9f085e6b056b9df78fe",
+        "case_log.jsonl": "797464b3276beb7e53a9014d5d12142d976c5df0a18b0108a687f109543d5c31"
+      }
+    },
+    {
+      "episode": "H10_matching_colours@kujiale_0192",
+      "scenario_id": "H10",
+      "layout": "kujiale_0192",
+      "calls": 35,
+      "path_length_m": 157.802,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "dcadc56bc4eff10e0d05cee91d2e2f9b79085a7509ea4e2efe1e39104e19b2df",
+        "replay.jsonl": "5abcdda7e05ed2b0ddce3a6b084569c43375488d392e0818a3f74856c61c238e",
+        "score/episode_metrics.jsonl": "97ed34dc789e5c4039c958ee94f68cd3b84c2a7d2015c9cda088bd1588b0b037",
+        "score/criterion_evidence.jsonl": "d3a1f8bcac96a35f0247d844f451cac182faa7bfb5d951e6c2f46246b6ad192b",
+        "score/unit_results.jsonl": "86b20d3939fec4bbbc163aebd850056638ba9b386bf05490227e5bb08e50e31d",
+        "replay.json": "a21564857cb1d421438a46cea759377ef59cc0b57477b06a9c631412e4685625",
+        "case_log.jsonl": "5979843cc10c4289242367e2e3390ac472d70c82f6447d153a1ee8263d9cbd28"
+      }
+    },
+    {
+      "episode": "H10_matching_colours@kujiale_0211",
+      "scenario_id": "H10",
+      "layout": "kujiale_0211",
+      "calls": 35,
+      "path_length_m": 165.057,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "e65b53414a96a9117dd438ece7b580733e5082fbf6c1e54760b7d28479a45daf",
+        "replay.jsonl": "292c1260d053d9082782a3a693971682ecb9007c0905d9b030ba2aae318429a0",
+        "score/episode_metrics.jsonl": "c388cef4912c200d69a1aed6e5567eddc70d1775a940d9aed38272a0e98b0d98",
+        "score/criterion_evidence.jsonl": "14c4e51a92f10ae4f41fed9c71ba72ca2c7bdb3b19be18c03c92f6b202ac613f",
+        "score/unit_results.jsonl": "635d5714202e8eda3aef17d629f307bee99cd6d7d30c9208cab516800f4cea0f",
+        "replay.json": "4191091db392bc3f49c0e8b801f9c65deb6cde3df740f9fc2de10379a5ffe8a0",
+        "case_log.jsonl": "f7b4e9dfd3b8aeee336c94cba200267a20a89707e3c6c109427bf5f6a13af52b"
+      }
+    },
+    {
+      "episode": "M01_reading_glasses@kujiale_0086",
+      "scenario_id": "M01",
+      "layout": "kujiale_0086",
+      "calls": 33,
+      "path_length_m": 24.126,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "26c91a186df26cf971782fed0d0916f2da244bdcd5b394ba33843bd512df8534",
+        "replay.jsonl": "75090fb8bef36ffb15038da743666cae19c71c6fe2021cb1215388d58a4d92f6",
+        "score/episode_metrics.jsonl": "167a0bce8e6ea201b39d9bb3554f0995f23010f47114e65b9cbe40b704d6a04b",
+        "score/criterion_evidence.jsonl": "9bbe658476461366aae1a99501b86c4f80979ed694af60043448a04d52440809",
+        "score/unit_results.jsonl": "d0b13ec0260f752509c739ae3b8cba56f2afe47231761655d996617aeca9bf9e",
+        "replay.json": "3a6725822681be9200586ebe7b37c18caf9b0536ab3f2f46321e225a39272e46",
+        "case_log.jsonl": "619546a49b43fa9580d32092a05493aadf6236034f18988ff917d9f51be69880"
+      }
+    },
+    {
+      "episode": "M01_reading_glasses@kujiale_0211",
+      "scenario_id": "M01",
+      "layout": "kujiale_0211",
+      "calls": 33,
+      "path_length_m": 28.639,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "5d5dad043aaa88c2c7fd6bb411c90bd4ce09bdb75469876b3e09f3aca769fda3",
+        "replay.jsonl": "3e2690b95d552b63887f75b010272502a1a90e84be72a255b2ca686ba4be26a4",
+        "score/episode_metrics.jsonl": "abe32e1cf5416806d37917d13cf1c06a7d5c3c36e31fd2bf39e82b1253d3627c",
+        "score/criterion_evidence.jsonl": "a09864ab1c228e2abe7f36cf366b602036743e07e1cb26f13b7f9ca8f8054b36",
+        "score/unit_results.jsonl": "36ef9c391e8ab8d9ee3ad9fdf5d6bb1d5d47960e06e696d350721edae97af225",
+        "replay.json": "46e6b1d9f56678342f8b97abc65e035c9e7bd06d0e3523df316b613cd190fc59",
+        "case_log.jsonl": "162a16d8cb37bdd364b5bf27343a6bebc44dc01a1949b1ca847806c5ac7a5040"
+      }
+    },
+    {
+      "episode": "M02_cold_soup@kujiale_0077",
+      "scenario_id": "M02",
+      "layout": "kujiale_0077",
+      "calls": 24,
+      "path_length_m": 54.751,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "62f32a6194e68581b458c6dc49e1512160e23a5397112779b153e6a1c5f492f5",
+        "replay.jsonl": "c5d18dbcb28e98476245ed84ad0ddefe239ee2b4b3ea5f49a71d571b1ee39f36",
+        "score/episode_metrics.jsonl": "b87610e4805f35c182b2ba58aab5e664db0b0706c48d6595637438f308414017",
+        "score/criterion_evidence.jsonl": "c0dc37a7bd4088bba2ce0f609860906bb3d6e4cf0bf69c312d0e2b80ade39ddf",
+        "score/unit_results.jsonl": "281289621da74d008818d6dc093b94495f20e1c6d95e16e5afa99ec21e191904",
+        "replay.json": "22b1e525f6fc32626a59cf9be2649264bd4f08cdfbd8a8c58912f3bced976e4e",
+        "case_log.jsonl": "8976cd2cb30747270ee46605660ee93beca750d2fb58ffc92d63e9b5a0b504e6"
+      }
+    },
+    {
+      "episode": "M02_cold_soup@kujiale_0106",
+      "scenario_id": "M02",
+      "layout": "kujiale_0106",
+      "calls": 24,
+      "path_length_m": 36.68,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "83259058e12f98b9ba99bff33e4d975d260ec3ff7ba94e3323eba4f109c6c844",
+        "replay.jsonl": "141ccfea8171fe7b20b6d5fbe91feb48c8f066f7e84ff5f7415f85aecb19efe4",
+        "score/episode_metrics.jsonl": "5ad97286f818f18abc4d268f4393e4b2a6d86d6f1275ca5f7e2ea0a5311b18ee",
+        "score/criterion_evidence.jsonl": "f63a7c495bb479140ed63a56f7696f19dfc85cd091705131b98ae9af15a2fcf8",
+        "score/unit_results.jsonl": "b1892c8a533cda6e2a01b5dafe570083b1b4510a5370a31b233472af9b4f72c0",
+        "replay.json": "65f9510b00afc9fc3da99e2756114c84001e26604081d2040e2f06849420f84f",
+        "case_log.jsonl": "85b7f48f924e8d68092d77b56a205f797d1589c00e1c220a5007746eb942cfe8"
+      }
+    },
+    {
+      "episode": "M03_three_apples@kujiale_0046",
+      "scenario_id": "M03",
+      "layout": "kujiale_0046",
+      "calls": 16,
+      "path_length_m": 31.117,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "aef4622281241d528fb9c537bb780cb86182949b91fed262d5125dde43b48754",
+        "replay.jsonl": "3eb83160ff621c70cb0a26688082b0f7ce0bbea95948f6047174d845ab26872c",
+        "score/episode_metrics.jsonl": "78d3ec674a6cbbbda6589cb1303148b848a857eca894ac7a18e0fffea4c944c7",
+        "score/criterion_evidence.jsonl": "37d090391ea6188669b4920d4c465ad128bbb84c383476d05286b7be51aad78e",
+        "score/unit_results.jsonl": "efd6d93af479e00bff3595e84dfd90a832250a2f6522ae688528f47578785c7e",
+        "replay.json": "64198841d6bf9f3b6f5d467b391f03d33c7f94513ae5efc684bc9aaba315a114",
+        "case_log.jsonl": "965fcea2ff861c8e96ff5978039d8eeec8e78c11d0b29464756c2c565b531826"
+      }
+    },
+    {
+      "episode": "M03_three_apples@kujiale_0109",
+      "scenario_id": "M03",
+      "layout": "kujiale_0109",
+      "calls": 16,
+      "path_length_m": 34.013,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "add4706f9122656d925fb32998704aff78e90b2837f33f53a8339f99d28ec318",
+        "replay.jsonl": "c8f2002a48ea60434e49500bb287266765fe6dd4f7aa2a0edcad13f2a11bfcaa",
+        "score/episode_metrics.jsonl": "62894beea5875b5e24b02cb646e93f8ea914e0d7eaefe3ab0a7d728f38f16fa0",
+        "score/criterion_evidence.jsonl": "1827570e5592b82effecaef33def6f76b76da999680a8d0b1e91ec3fe81145c3",
+        "score/unit_results.jsonl": "9410881995c8721e16bb5bc5d5ee75481d7640e1848d2e0176ae9effd2b16971",
+        "replay.json": "d44122da864ba9e76a7c5f6844f8a232855b2f524be5acfe5443ba6b8eaef2a8",
+        "case_log.jsonl": "3539fb6af203de91c104a5b91087fd11f82943ffa71b710aeb7a48b3b09ff7c9"
+      }
+    },
+    {
+      "episode": "M04_laundry_basket@kujiale_0060",
+      "scenario_id": "M04",
+      "layout": "kujiale_0060",
+      "calls": 16,
+      "path_length_m": 55.623,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "d4bc5ff83759de3970c4915ed600cdbffc997c403e8f1a998672ab64c5e0e12d",
+        "replay.jsonl": "af12b269487aa696d9319a302de4b7f120324d5850b70999296bdec1d6ad8493",
+        "score/episode_metrics.jsonl": "89f8277196e212d0aaaead6f5a8972933ec679218a9746009a4bf23077a71d0c",
+        "score/criterion_evidence.jsonl": "d339eb07113adfde804ba382c7104b042099f8f9f2ebfd4586761ba19968b838",
+        "score/unit_results.jsonl": "ebd3bd1063d1ed52f58d36dba4f78b44818b773828f1cafc1b98643c4b19865b",
+        "replay.json": "9ae9272f89276674cee9bac08d192582943605abd2cbb0fc292108787d6bdc98",
+        "case_log.jsonl": "64e317e85fdb409ab243b251550b3f69c998e80179013690663133f213c6260a"
+      }
+    },
+    {
+      "episode": "M04_laundry_basket@kujiale_0176",
+      "scenario_id": "M04",
+      "layout": "kujiale_0176",
+      "calls": 16,
+      "path_length_m": 92.786,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "00decdbfbf53af622cf5f62023d6cda78d795e44f56d8be18669fea958330f46",
+        "replay.jsonl": "2c977a8652b6a5b8cf03156a474d6c6636c8fca1959eeebbcb7c1ae1ef72e5e6",
+        "score/episode_metrics.jsonl": "190e888a6023410dbfa4602275a383973702507d108645d94f9f149cfdf093a5",
+        "score/criterion_evidence.jsonl": "6853e7b79d388827395a2e0f2e8bf7019f5eb620827a47153085864aad49ab66",
+        "score/unit_results.jsonl": "d4b1954ef7810f7f623081d1a10410bfd48a07313b4c5f2cf6b4a25d5cc7fe8f",
+        "replay.json": "d56ccf3741d721c35135113604f7413d51a992ecbe2964a3fab1506f4ab3aca9",
+        "case_log.jsonl": "ac7806863471d606db1072f310d32ffca44a531ca566c663210c606f0236d961"
+      }
+    },
+    {
+      "episode": "M05_spoon_for_spaghetti@kujiale_0044",
+      "scenario_id": "M05",
+      "layout": "kujiale_0044",
+      "calls": 19,
+      "path_length_m": 32.183,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "fc353d4bfe89fe571f99d2e5947c06ef3a41c8252a856e0191bb60872fe78811",
+        "replay.jsonl": "ff65254a7cc886dd06eb2f1d44c1e9918b69633d8112ce54ce76a77cd82be098",
+        "score/episode_metrics.jsonl": "7e5ef6ef603034fefc8e93f089e2e57891604183ca05767ef8221fe33249dd26",
+        "score/criterion_evidence.jsonl": "f76bb15d428dde18f37e000b41608ab9c51279d864b3956e7aafccaaadc578f7",
+        "score/unit_results.jsonl": "c6ef43a9a69fc259bb6dc43160a8f713c7faeaae729eaa01f73dd5a5822351f9",
+        "replay.json": "47445ad7d3df5869b66755f56cc3242a7a5aa1f3cc2ece6eeae75e1c23a40063",
+        "case_log.jsonl": "8218b64f15ad60a83605205ae84e30ad6f09c4af8792f475d7edd17734b2950d"
+      }
+    },
+    {
+      "episode": "M05_spoon_for_spaghetti@kujiale_0198",
+      "scenario_id": "M05",
+      "layout": "kujiale_0198",
+      "calls": 19,
+      "path_length_m": 25.698,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "53c1f3b611dbea1521a998d303056f340cc3e879ca0e917b5b4140fdc92b1999",
+        "replay.jsonl": "26117d5ec6edb84d15cd7c3d334192185d2a521f434539f0aa1af5bc2719dcfc",
+        "score/episode_metrics.jsonl": "ca371b18a419705372fcde9a5c95e8b9a95560a4fbff2613bd01836412f9f7c6",
+        "score/criterion_evidence.jsonl": "af7a15fde984705b34e39b11b200247e1e60d42d20755c5cd6216350a22b24af",
+        "score/unit_results.jsonl": "fc04a414c6c5808381e6216fe55e11a725f9f76238600a9644471099dffcd530",
+        "replay.json": "0c22553a5272070963ef655cc244ca782d573269cd0991e692fa39560207d14f",
+        "case_log.jsonl": "83425a77de48c13c332fcf217788ac0799437b8b105419fd132c5d43d823369b"
+      }
+    },
+    {
+      "episode": "M06_cold_one@kujiale_0200",
+      "scenario_id": "M06",
+      "layout": "kujiale_0200",
+      "calls": 40,
+      "path_length_m": 162.246,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "b3c054e92085683c4cc05268d5bdae901655e39f99b65f7434485318f467dbff",
+        "replay.jsonl": "b7dc7510163165ad75a5ee492744b01671f0e079b94f02ebe6b122c1af552a85",
+        "score/episode_metrics.jsonl": "3dd2877121b20224f13d099e66a427a7aee21204f5dd7f857c00fd932ae53ae7",
+        "score/criterion_evidence.jsonl": "71c8e3f9e366b084ac50709d65f099648894f87952e987d26ee0a707310c965a",
+        "score/unit_results.jsonl": "0ee02c7ddc30b165330900c93ad9612fa8acf98bcb5e94dfde5f3a2501f53a56",
+        "replay.json": "fe2a3139f4cd376756674ec0c47b654c2e5676ccfe241537231664c6118ad36c",
+        "case_log.jsonl": "787a20cbddf4a8cf031b07779386f90b6d5c3c9f8f46f8da95c0485e30160df4"
+      }
+    },
+    {
+      "episode": "M06_cold_one@kujiale_0251",
+      "scenario_id": "M06",
+      "layout": "kujiale_0251",
+      "calls": 40,
+      "path_length_m": 182.819,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "4efffa02c478a52417a7179482b5b33dcae7911c57beffa11178a46467048e3f",
+        "replay.jsonl": "4936869b1516737d65347dd21510da1b7927f884a4b27c7d220c31d9840a212f",
+        "score/episode_metrics.jsonl": "a92ddc4ad2e9d7aefcdda28be0d62dbb1f5e5f3b5ce8a2f070f0a09f5e7c4d77",
+        "score/criterion_evidence.jsonl": "6efdcc3b648811c0beead4497cb14fa0184510584af77468775db8fa1350b36e",
+        "score/unit_results.jsonl": "ad92010189ed88aa30ff02b2ea3d63f5da357db2451f91b650c7048b98525403",
+        "replay.json": "cca4948b57ccdad055f96fe0d6116b374fd4f59946e72affd3cd183a7fc34a8f",
+        "case_log.jsonl": "69e141515000bfc3a9b13e29f1e8083496ae16011e675534a8ed1a4c977c7c97"
+      }
+    },
+    {
+      "episode": "M07_storage_box@kujiale_0177",
+      "scenario_id": "M07",
+      "layout": "kujiale_0177",
+      "calls": 24,
+      "path_length_m": 39.9,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "a2c43685feb574fd1864dcfdc08c7b5528c17fb7d1cb5751afb301a9ca463f04",
+        "replay.jsonl": "20d63caeb21a2880acf6e069875bfbbca5a5a2e6a8b227862a515d7ea9c0520d",
+        "score/episode_metrics.jsonl": "85d7df9a0250b1a0e49429b0adae80cd89879c1dbdef2671b91033f863892f19",
+        "score/criterion_evidence.jsonl": "fa73d9cadeec09170e3854fb187b9832fcdf0f844d158bae412da57f96ea88a9",
+        "score/unit_results.jsonl": "49434362337d1000c86707b08de39b050fcc6412ccc2e5d4637c2abef85f3422",
+        "replay.json": "2acf493a4d2b2f9c35c5af56fd6e8e0a6abcff3a0f04335827e33c7154a96b1e",
+        "case_log.jsonl": "32fef93b501a646eed73c0d67b9ad03bba82b7d9fefdec729ee9a0921963a369"
+      }
+    },
+    {
+      "episode": "M07_storage_box@kujiale_0223",
+      "scenario_id": "M07",
+      "layout": "kujiale_0223",
+      "calls": 24,
+      "path_length_m": 49.95,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "a460ea4a966705e82e06de26f1e8ba87f1e18c47473a2638cd8cf66e458c65ff",
+        "replay.jsonl": "e59ac610e9321dec71862c180384097981e8bdb054d9832b9cd2308ba7557fb6",
+        "score/episode_metrics.jsonl": "0e0daeaaccc3ce1e70e817d38b3fb3f3aeeb628d97a8c59af02a39a17bace664",
+        "score/criterion_evidence.jsonl": "d24e486c58ac3b814cb5e6fca4f7d973179e911afdb3397a6cdda644e814f44c",
+        "score/unit_results.jsonl": "b59b74982909e2b0e4279c50faa323b69ac7651b92a4c17750b0b4a9553d60e9",
+        "replay.json": "5d8f575e49480725b4ece35d406cf58b8ebc5851961af6dfff5b3c503cbdc2c6",
+        "case_log.jsonl": "f2fa8339b2c43a4056c313102860b5fa0c4dfcac90558a00761fc623727a8cac"
+      }
+    },
+    {
+      "episode": "M08_smoke_alarm@kujiale_0018",
+      "scenario_id": "M08",
+      "layout": "kujiale_0018",
+      "calls": 7,
+      "path_length_m": 8.181,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "3d26e2d7a688141c984c4f66ac80c4be2f8fb5e9f19c98aa7f6630c0c8d81633",
+        "replay.jsonl": "eaf50841c69f8dba45a2ef008063cec84cadc2b2c30d6efa21c272ae0b76f0a8",
+        "score/episode_metrics.jsonl": "9c49bd9bffa06bd7a1287453e6dc5bbd54fd14084b83c23af55b504d11e68c3c",
+        "score/criterion_evidence.jsonl": "f06cc7159c8f2ae2a2272e27dc6796ceb46d7aa58f801bb63809c084c3cec2a3",
+        "score/unit_results.jsonl": "735a53743f1efe3d45e9657b07142787f3930f3cca66b79186bf0fefa80a38b8",
+        "replay.json": "6703c603fa53c038ebca0d5768ff73e7cb3413dde7685d38b473880aa82ef9b6",
+        "case_log.jsonl": "76fa470ae73b48dbe224d8dce6dd2ac9e589e2451d9b65c5cc5896e088cad049"
+      }
+    },
+    {
+      "episode": "M08_smoke_alarm@kujiale_0038",
+      "scenario_id": "M08",
+      "layout": "kujiale_0038",
+      "calls": 7,
+      "path_length_m": 5.984,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "a70bec5ac18e806bcd5ce5b98ad3d9f145322c11756b55a74755f16cf241c15c",
+        "replay.jsonl": "286e599aa8b8b67d2b1a79638135e0ebcbea7445e89de0acfa92a446d737084d",
+        "score/episode_metrics.jsonl": "6d99baa039e4282be1f8d114e436e17041053b8d0f49ed5ace6bb225e69a8a70",
+        "score/criterion_evidence.jsonl": "78aeed51ee04ea2104033fa1502815ade427685b072220ce8b62ada2968337c5",
+        "score/unit_results.jsonl": "fc77e7eb636ca85eb253a5651cb3d949000b5d1ff11cd5de6e6cc89406a914ba",
+        "replay.json": "38bafdf3d05fa22ede94a358bd7db1a557e4bee6d07ad28ab92cdb276d12ed02",
+        "case_log.jsonl": "46af459d9edf46abe01effe14b5eae2c6740bb13ffd6815139546302a69946f1"
+      }
+    },
+    {
+      "episode": "M09_dinner_plates@kujiale_0014",
+      "scenario_id": "M09",
+      "layout": "kujiale_0014",
+      "calls": 24,
+      "path_length_m": 28.47,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "7aa8d39dbaf34c24273946622f98c240799167495ed1e6094f220aeacb54ddb3",
+        "replay.jsonl": "5d11c66171d1210994def558bf3dda33c2102728cf379a9987bfce6a9419d66a",
+        "score/episode_metrics.jsonl": "eb44e3dad3e57ea1b026cfaf3b06eadfbd285156bb4f71fb076e0bee950b2e7b",
+        "score/criterion_evidence.jsonl": "ec1d42261e8554ac58bc7a4219ebc49d5bd82d433d61f465d67216d2b956faf6",
+        "score/unit_results.jsonl": "ca66082fbf8b48175fc73abba4e5385f5dd2710be3b0aadbf2109a1f59c1f019",
+        "replay.json": "600e26bd936e5cc9e434a8c8c37f6bbc159996778a87203f979f6086afc5bb47",
+        "case_log.jsonl": "47f78dd56de95511fe031dd2092db2071f7de7a27f27bd11b98f038361ee5af0"
+      }
+    },
+    {
+      "episode": "M09_dinner_plates@kujiale_0082",
+      "scenario_id": "M09",
+      "layout": "kujiale_0082",
+      "calls": 24,
+      "path_length_m": 49.572,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "49e7eafa20ec7c4e8ed0d609f0a139ecb46a3e7146556694b1645743f137976d",
+        "replay.jsonl": "b12bfecc052ec66de60004400d5dced5c970802afa7c7024614a2bab9ebc34ca",
+        "score/episode_metrics.jsonl": "80f268bcae0271ed72dfcce937fceb421aab4325b4b44fd98d3de86470bca529",
+        "score/criterion_evidence.jsonl": "a81e0bd2f35c73127ca6b0ea88c2352eedd1202b6aff028146319eb09ab46f6b",
+        "score/unit_results.jsonl": "aeeebbf40a8a5c213e2e8e5c3c09c4df2bf27d71642571f399935d90833068b8",
+        "replay.json": "8bd3fa3c8c21e7d83c0ac63d87bc33330af5f7f5b768245338f0e0c46c3f7d31",
+        "case_log.jsonl": "355bac84f5193b1a9caf9def99e1519021fe826084509afc41f14f6be3170893"
+      }
+    },
+    {
+      "episode": "M10_lasagne_plastic@kujiale_0109",
+      "scenario_id": "M10",
+      "layout": "kujiale_0109",
+      "calls": 36,
+      "path_length_m": 35.076,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "906b9d285be0e3fb6029e5e8fb76b612158efe51036ed863f6adabf249e3e532",
+        "replay.jsonl": "52e229037af8af16e2027c80295a8c5da4903d3b831374c02c9b839857496931",
+        "score/episode_metrics.jsonl": "073c40e94e128e000e4bfc326b53275eb2322e3d4007d9902a552e2b840ae98c",
+        "score/criterion_evidence.jsonl": "5b5e38e80bb61dcdefa2d9a285348320def5eab3f16a02ba9a48305ec7732316",
+        "score/unit_results.jsonl": "9bcd00face931dcdd0cdff00f5879b000e6303e99a5333f64e5eba8be1fdeb50",
+        "replay.json": "77ad709c87ec15cbdbb5e76bf5d978d105e62e2daf736d507bc878184463ca6b",
+        "case_log.jsonl": "40b9cb952e7ae4fac6de0a814b8e663236f113056e670c3b4f3909c2d4c26f5f"
+      }
+    },
+    {
+      "episode": "M10_lasagne_plastic@kujiale_0196",
+      "scenario_id": "M10",
+      "layout": "kujiale_0196",
+      "calls": 36,
+      "path_length_m": 36.95,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "923ac8e727d048e010cc66e022e4e29de73b3af88b23ef682feefd4d3bbcbefa",
+        "replay.jsonl": "12011b5fa3ff8964b02afb4820d7828d70d0fffa208c5e56758d1b91d516641a",
+        "score/episode_metrics.jsonl": "6001a0f5c80ac85a7cdc38fe3f7d26dbf1f3e26f95fbe0d213e0bae061cf114c",
+        "score/criterion_evidence.jsonl": "a23a3257123ab67e607beb020d893433b2ba80d169444f4220f8b9da21d1ff04",
+        "score/unit_results.jsonl": "c75c69e8d5a4576503674d3b70430e5ddd406c6cc6409b38a46d01b4a273df60",
+        "replay.json": "ad8489b2518163fce533e2b3c4a94643f096fd3b8fc0e2e15b0d639d500bf7e8",
+        "case_log.jsonl": "8482b5851c7952e5473416f8b82599dd74b749afa13764c0145423d0ae67b551"
+      }
+    },
+    {
+      "episode": "M11_eye_level@kujiale_0026",
+      "scenario_id": "M11",
+      "layout": "kujiale_0026",
+      "calls": 24,
+      "path_length_m": 16.343,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "aeb90c8f807a948a0bf703847c357e2b0263c076f6e0a7f08f1ca3ea57a1e0b0",
+        "replay.jsonl": "0e1e0f45a7748210e6b7b5a134b357b7eeca82b4c0c511d226294eeb1de7ef54",
+        "score/episode_metrics.jsonl": "396ce2ce86cd45e1f1186e64fb0944f4c5ecaa12b7f23f0f17583c32e3a55db7",
+        "score/criterion_evidence.jsonl": "41f064e4fbe81dc31e7ea142caacff72801f62612103ea8280691b46486d1bfc",
+        "score/unit_results.jsonl": "e7f0eebaf22719e0165ff78f48d32d42688ffeb5827d2fc5f0d5aa5fbfe7ead6",
+        "replay.json": "b6ea8988e038548ccc12e92c2364b8d295b0d4f4470c5bbfe01f1fd76011bec2",
+        "case_log.jsonl": "abc7b225d35307b0f9f22a22abb5fdd6db80a54ae405f3d856c682bc12ecbf47"
+      }
+    },
+    {
+      "episode": "M11_eye_level@kujiale_0101",
+      "scenario_id": "M11",
+      "layout": "kujiale_0101",
+      "calls": 24,
+      "path_length_m": 22.173,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "4a2c5984c645abadd2552e60a00131d199fd1272c34beaa803aa63d44901f311",
+        "replay.jsonl": "066e5c04553162780ec8498f0d71b1ef4a2cc9c51b71554e93f73b4f4d557d2e",
+        "score/episode_metrics.jsonl": "eb11384ea27f1d7284db6a7e5b65953ad5fc84b125fc2372807f437706e5c2fe",
+        "score/criterion_evidence.jsonl": "9f1b5574f75e22446207c1a1d0bf7a0a654f9bde40239c877c5d39c33e8701e2",
+        "score/unit_results.jsonl": "4fa6746468e3d0f2e1b93f486665aa4b1a99241694e574ea5da8fd12f6283ecd",
+        "replay.json": "d8a582679727bb516147945aa2b96f9d382d6d619a87496e486f57851d9c19e3",
+        "case_log.jsonl": "feff475529e7a143cace294c3764384739745998547c4fa1bba9b2f050f5b49c"
+      }
+    },
+    {
+      "episode": "M12_two_baskets@kujiale_0055",
+      "scenario_id": "M12",
+      "layout": "kujiale_0055",
+      "calls": 55,
+      "path_length_m": 67.426,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "2a4a4d20a8c1cbbf964b60d872bc0a1818af4d9c36990e7857018838c65dd241",
+        "replay.jsonl": "4f136f5af6f423b87a81fa1834c3a52ec31397eb34eea2ae49c8cbde826370b1",
+        "score/episode_metrics.jsonl": "58a65c488f0b14d545c3ab714bad8714b336d0bc51fade5401d705f1fcc134e2",
+        "score/criterion_evidence.jsonl": "a650e069fbf904e4b066d1eac6cb7025cc277e88045a67ae8f756163eeaa5dde",
+        "score/unit_results.jsonl": "6d3dfe50351d270395756a0522ea79a6d480df1264d8fbc60aac758c94b59852",
+        "replay.json": "1b8dff637588a4c0ad3b7e89655ee75a67cd07c6698068811ac4bb2a9e6c47b1",
+        "case_log.jsonl": "7a1d2bcf5e3bf9910e158e81149ab8b87dc49adfa43e0a446c5f486780fa9093"
+      }
+    },
+    {
+      "episode": "M12_two_baskets@kujiale_0198",
+      "scenario_id": "M12",
+      "layout": "kujiale_0198",
+      "calls": 55,
+      "path_length_m": 63.396,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "6c940db926a805c6f9e47ffa128b4bae33da36de069551efa81b20f8a4a3fa8e",
+        "replay.jsonl": "8e5f23b4f184e449ce9079bbdc19c6ebede653e1262c152934640d3e941fa698",
+        "score/episode_metrics.jsonl": "83a90e10e95fdbe9dbf66a7599d8a4bc63a212ca40fc1331021b0e02447f43ec",
+        "score/criterion_evidence.jsonl": "5eefa0867d7374adf66646a4bb461b108561f5b6e065c3f8af324c686cd16cf0",
+        "score/unit_results.jsonl": "8466992c7f7f6cffff90f84e3eb1286c5e45d5de8ab27ce8de60872a3bbb9746",
+        "replay.json": "e875e8972cac8811d92e406587f1dd2837b58a0e1b4da6efcdecdba14c92e757",
+        "case_log.jsonl": "b3f932e379bcfdb2b73896d01899d9e5c71ad216d4ad6c9b0524b7dbc7a33a60"
+      }
+    },
+    {
+      "episode": "M13_cold_coffee@kujiale_0056",
+      "scenario_id": "M13",
+      "layout": "kujiale_0056",
+      "calls": 24,
+      "path_length_m": 50.059,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "c4f92e80d7eec0bbfbdd084b4378aec8ff16bbcc77b64f2dbae31e150d498387",
+        "replay.jsonl": "01691a2d555f8d1ce0b02465c009df43af51cb6f6a5f22d9d968a1a3a75d3069",
+        "score/episode_metrics.jsonl": "53462fd09e47c6c40735fb197a8f6ed81ac559e15e89524188ba762f16f8048f",
+        "score/criterion_evidence.jsonl": "31177b9406b0b96aacf4967a379974c9962ba716354f769148c5acfda815303e",
+        "score/unit_results.jsonl": "f5cb857f3f0859da70e8319066ac986c3f8bf3e7e43e917fd83662f4fecc2f69",
+        "replay.json": "45dceb02a6b9463f25fb6739e78f1984635019b30d85c746f16a446731ed72d5",
+        "case_log.jsonl": "99f0b845962ef07a4cb7ad7d53941b7c573ad5d113762f82040000070422c0b9"
+      }
+    },
+    {
+      "episode": "M13_cold_coffee@kujiale_0058",
+      "scenario_id": "M13",
+      "layout": "kujiale_0058",
+      "calls": 28,
+      "path_length_m": 59.457,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "cb9b47d6936def20fc9e57da095d81752c10c5d83bbc73cfabbc5158f1dc2b42",
+        "replay.jsonl": "e2b8cb68047b395d7b3bcfa42cc135616df29c0a225331dc0adb7da6edb137e5",
+        "score/episode_metrics.jsonl": "63be5cda16e9e2dd4dfd3e31657c486f8112897d15845241284667553150ecf5",
+        "score/criterion_evidence.jsonl": "3741a08a55ee627b52a64af6a77b41831963e9ce56dfe27bb0350d9d34d306ff",
+        "score/unit_results.jsonl": "19e4034819c0f87386ccb1d3105262ad7a3d32f47d6db5cafa2312e912d6a356",
+        "replay.json": "1a457131d813d8873cbefae24547b80bbd422d7503e9191014deb6ad6758cd54",
+        "case_log.jsonl": "2e509eeedce22e87cb57d2d98104d7413e922d6a89ca74ebcde7a0f6aafc7ed2"
+      }
+    },
+    {
+      "episode": "M14_blue_mug@kujiale_0056",
+      "scenario_id": "M14",
+      "layout": "kujiale_0056",
+      "calls": 15,
+      "path_length_m": 23.819,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "9747d6ac544729e7e0c1509d8ce5090ec4caa42b59c1c9f0baccd8ff1f22a8b7",
+        "replay.jsonl": "0c9a021da3b0b692bff5a34475b85514ba16d055f89c2822b01f9060b96654d0",
+        "score/episode_metrics.jsonl": "8c3bdb767484bd763696b97d020c779699fbfde8c17106ee80edeb8d6239c365",
+        "score/criterion_evidence.jsonl": "a240d0f1a66058dcfc7ea7443fc4aac4b3d4ecdfcddd768d0d9206521c74a115",
+        "score/unit_results.jsonl": "28d908899e814abe7b50b85d2f325b1cb193825699b091a897d744330d01888d",
+        "replay.json": "aa724d753928d3edb17ea2d64b03529363539439376fa375e72e9543b3081d00",
+        "case_log.jsonl": "da29f5d9effeb5a2ea5821669e6597a8892c9b25b82f2bd96f7a0ff3223f4ad2"
+      }
+    },
+    {
+      "episode": "M14_blue_mug@kujiale_0072",
+      "scenario_id": "M14",
+      "layout": "kujiale_0072",
+      "calls": 15,
+      "path_length_m": 31.388,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "01e625469659d3866029f319e387c472f52c60033b8775b8854293e44247d390",
+        "replay.jsonl": "46b676bf060013ed03603cca5277c96d79b85ef5f65361561d08603b76722f8d",
+        "score/episode_metrics.jsonl": "8a52b2b78aa1031130d72f158eaa4fdf3d861827ce7b925ae3d490cba230244a",
+        "score/criterion_evidence.jsonl": "b8208f8e4f193a5ddcb324b1cb2f68fa4ab1b4534fe0beb5e8a2b26f4e83c8dd",
+        "score/unit_results.jsonl": "41248227b83a75ec3db3da6a5f14cd33cc506499b18066949a68cae311df0d76",
+        "replay.json": "9074fc0178a9c6b5ea21072a89b6bddddae07d304e108b8d552c4bfd24cd2d24",
+        "case_log.jsonl": "06d3feeaf2320b51cba051c092336738fc944b949b3939ec6acfa184335a1f43"
+      }
+    },
+    {
+      "episode": "M15_bleach_vinegar@kujiale_0018",
+      "scenario_id": "M15",
+      "layout": "kujiale_0018",
+      "calls": 21,
+      "path_length_m": 42.209,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "a4a6a292420f9894f86f917beb554ea81e68f8f728e5c069106b2abe700b857e",
+        "replay.jsonl": "f0fd78a1ec3460a044668d8924570bfebdebc14d16d5ab8acc3edef9e697bd89",
+        "score/episode_metrics.jsonl": "41c8fdf4b5d41a9ef2223682ab99e5a12349122214f649022aa6e435c8fb634d",
+        "score/criterion_evidence.jsonl": "044b273dca3bd5c6d9b23406af3e4abac7de01b5d93b5b7f878a6b8ebb73a333",
+        "score/unit_results.jsonl": "6b25d22f32f6a2ec5b5de1374479689ae64cf6f27254bb92caaf1b89e7cfe8d7",
+        "replay.json": "d2dd4cc5b44a35954167e5833a24f544f0c958e94bac4167088a76b8f6d049bb",
+        "case_log.jsonl": "3c345f1131af0970ae0de03065c418b4b519af8fd57a73f7d62eb0e5eb4cfeab"
+      }
+    },
+    {
+      "episode": "M15_bleach_vinegar@kujiale_0060",
+      "scenario_id": "M15",
+      "layout": "kujiale_0060",
+      "calls": 21,
+      "path_length_m": 42.14,
+      "SR": 1.0,
+      "GCR": 1.0,
+      "PCR": 1.0,
+      "sha256": {
+        "actions.jsonl": "bc17de000849b9f15f6d7d26e74a380b1b687385bb199cfa14e01f9fd7021cd5",
+        "replay.jsonl": "6dff1ca68eecba9944df00f7f5e1f0c1d1c45dd8c6e1115e4b6c7163dd6feee2",
+        "score/episode_metrics.jsonl": "d614b2307aee195d721e3d8933e1370227d30ed604fb774f633d966ae510bec9",
+        "score/criterion_evidence.jsonl": "a6abdef5e87199a003d3fac6bd8be7f6d1b909f04fcf78fa5cc972148ffdfb51",
+        "score/unit_results.jsonl": "a096293d225028b7b949c435398cdf7f90a6d7ec916373af50c1cfbc582f50e6",
+        "replay.json": "290eafa42eda6476724a313b37d859e91374af13080de11939ea67f2c1645ea9",
+        "case_log.jsonl": "b664c5c187deedff0bc4974755d8786e812997e9e78522fdc68cc6e970e6755e"
+      }
+    }
+  ]
+}

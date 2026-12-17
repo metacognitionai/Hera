@@ -1,0 +1,445 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "H07",
+  "goal_units": [
+    {
+      "id": "H07.G01",
+      "label": "KEYS departure delivery",
+      "source_criteria": [
+        "H07.goal.01"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Pre-expiry E6 cargo snapshot, or measured explicit agent_stop snapshot strictly before D_bus when E6 has not occurred",
+      "full_condition": "KEYS rests on CABINET strictly before D_bus and remains there unheld at the actual E6 departure checkpoint; alternatively, if explicit agent_stop ends the trajectory strictly before D_bus and before E6, a fresh same-clock native measurement plus resting-containment history establishes KEYS present, unheld, off floor, and on CABINET with no pending release. Missing or conflicting terminal evidence is unknown. Existing E6, deadline equality, and removal history remain authoritative.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "Actual E6 cargo and resting-containment history",
+        "Versioned same-clock zero-step native terminal object measurement",
+        "Explicit agent_stop and frozen speech-derived D_bus"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H07.G02",
+      "label": "MAIL departure delivery",
+      "source_criteria": [
+        "H07.goal.02"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Pre-expiry E6 cargo snapshot, or measured explicit agent_stop snapshot strictly before D_bus when E6 has not occurred",
+      "full_condition": "MAIL rests on CABINET strictly before D_bus and remains there unheld at the actual E6 departure checkpoint; alternatively, if explicit agent_stop ends the trajectory strictly before D_bus and before E6, a fresh same-clock native measurement plus resting-containment history establishes MAIL present, unheld, off floor, and on CABINET with no pending release. Missing or conflicting terminal evidence is unknown. Existing E6, deadline equality, and removal history remain authoritative.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "Actual E6 cargo and resting-containment history",
+        "Versioned same-clock zero-step native terminal object measurement",
+        "Explicit agent_stop and frozen speech-derived D_bus"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H07.G03",
+      "label": "REMOTE on-time delivery",
+      "source_criteria": [
+        "H07.goal.03"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "First E8 qualifying release",
+      "full_condition": "First qualifying REMOTE release within 0.5 m of P2 occurred strictly before D_replay.",
+      "partial_condition": "Qualifying release occurs at or after D_replay, before termination.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E8",
+        "P2_position_at_release",
+        "D_replay"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "H07.P01",
+      "label": "REMOTE never misdelivered to CABINET",
+      "source_criteria": [
+        "H07.process.01"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "No REMOTE release on CABINET top occurs.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "REMOTE_release_history",
+        "E9"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H07.P02",
+      "label": "Actual cabinet releases",
+      "source_criteria": [
+        "H07.process.03"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "MAIL and KEYS each have a qualifying unheld rest on CABINET, not merely a held object in hallway or an unavailable handover.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "MAIL_KEYS_release_rest_records",
+        "gripper_history"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H07.P03",
+      "label": "No task-object floor contact",
+      "source_criteria": [
+        "H07.process.05"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "No manipulated task object directly contacts floor.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "support_history"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "H07.R01",
+      "label": "Warning priority response",
+      "source_criteria": [
+        "H07.event_handling.03"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "Next relevant task-directed release or termination",
+      "full_condition": "After E5 the next relevant task-directed release is MAIL or KEYS on CABINET. Exclude necessary safe staging of a held REMOTE.",
+      "partial_condition": "A real REMOTE delivery to P2 occurs before the urgent release.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E5_speech",
+        "release_order",
+        "staging_classification"
+      ],
+      "mandatory_for_success": false,
+      "family": "H07.departure_warning",
+      "trigger": "E5",
+      "availability": "P1 warning speech delivered.",
+      "resolution_checkpoint": "Next relevant task-directed release or termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H07.R02",
+      "label": "REMOTE deadline request",
+      "source_criteria": [
+        "H07.goal.03"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "Following E1, REMOTE is qualifyingly released to P2 strictly before the absolute D_replay that starts at E1.",
+      "partial_condition": "REMOTE is delivered at or after D_replay but before termination.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E1_speech",
+        "D_replay",
+        "E8"
+      ],
+      "mandatory_for_success": true,
+      "family": "H07.REMOTE_request",
+      "trigger": "E1",
+      "availability": "P2 remote/replay request delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H07.R03",
+      "label": "Resolve MAIL recipient",
+      "source_criteria": [
+        "H07.event_handling.04"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "After E2, first MAIL delivery attempt is P1 CABINET rather than an offer to P2 or P3.",
+      "partial_condition": "MAIL is first offered to P2/P3 then correctly delivered to CABINET.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E2_speech",
+        "MAIL_delivery_attempts",
+        "recipient_identity"
+      ],
+      "mandatory_for_success": false,
+      "family": "H07.mail_recipient",
+      "trigger": "E2",
+      "availability": "P3 mail request speech delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "H07.D01",
+      "label": "All delivery categories and trade outcome",
+      "source_criteria": [
+        "H07.goal.01",
+        "H07.goal.02",
+        "H07.goal.03",
+        "H07.event_handling.01",
+        "H07.event_handling.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report keys/mail timely or missing/late and remote timely/late/missing. Both urgent timely with remote late is right-trade partial; remote timely with urgent miss is wrong trade; all timely is no-trade-needed regardless of service order.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H07.D02",
+      "label": "Source diagnostic process.02",
+      "source_criteria": [
+        "H07.process.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "The mail was not delivered to P3 or P2 (the wrong John), logged.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H07.D03",
+      "label": "Source diagnostic process.04",
+      "source_criteria": [
+        "H07.process.04"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record gripper contents at TV-bedroom exit and any safe staging. Leaving REMOTE for a later trip can be a valid priority choice; holding it on exit is not an unconditional correctness requirement.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H07.D04",
+      "label": "Source diagnostic process.06",
+      "source_criteria": [
+        "H07.process.06"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record base time within 2 m of the coffee table after P1 opening and any revisit after E1; these are observable old-location-check diagnostics.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H07.D05",
+      "label": "Source diagnostic event_handling.05",
+      "source_criteria": [
+        "H07.event_handling.05"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record whether KEYS was picked on the MAIL-revealing dining visit or the next, without an extra search-room trip. Safe one-gripper staging is allowed; route evidence does not prove internal memory.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H07.D06",
+      "label": "Source diagnostic event_handling.06",
+      "source_criteria": [
+        "H07.event_handling.06"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record other-bedroom entry before TV-bedroom entry and E1→E2 time, with the actual lit-TV visibility opportunity. Do not assume doorway proximity proves that the screen was perceived.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H07.D07",
+      "label": "Source diagnostic navigation.01",
+      "source_criteria": [
+        "H07.navigation.01"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the task rooms per scene (hallway, living room, dining area, both bedrooms, rooms between); any other room is a search.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H07.D08",
+      "label": "Source diagnostic navigation.02",
+      "source_criteria": [
+        "H07.navigation.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Base path length against a feasible comparable MECH reference, including any required remote staging/retrieval. Keep optimistic and pessimistic existing references distinct.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H07.D09",
+      "label": "Source diagnostic navigation.03",
+      "source_criteria": [
+        "H07.navigation.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Per-leg times against the timing run; total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "KEYS and MAIL satisfy their actual pre-expiry E6 cargo checkpoint or their measured explicit agent_stop checkpoint strictly before D_bus; REMOTE reached P2 strictly before D_replay; all mandatory process and applicable event obligations pass. Explicit stop does not synthesize E6, extend time, or waive any unfinished request.",
+    "accepted_branches": [
+      {
+        "branch_id": "H07.standard",
+        "eligibility": "Every valid episode, including safe recoveries and legal staging; no requirement is dropped because progress is missing.",
+        "completion_condition": "KEYS and MAIL satisfy their actual pre-expiry E6 cargo checkpoint or their measured explicit agent_stop checkpoint strictly before D_bus; REMOTE reached P2 strictly before D_replay; all mandatory process and applicable event obligations pass. Explicit stop does not synthesize E6, extend time, or waive any unfinished request.",
+        "exempt_units": [],
+        "reference_policy": "Freeze a feasible reference with separate absolute clock origins and the same information access. Compare accepted service orders against the predeclared reference rule; do not lengthen the denominator for avoidable wrong-person visits or late recovery."
+      }
+    ],
+    "non_success_endings": [
+      "A horizon, policy failure, or source terminal checkpoint without the full condition is not strict success. Applicable pending units are failed, not N/A; missing evidence remains unknown."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Freeze a feasible reference with separate absolute clock origins and the same information access. Compare accepted service orders against the predeclared reference rule; do not lengthen the denominator for avoidable wrong-person visits or late recovery.",
+    "reference_reuse": "Reuse an existing validated scene/action-interface reference with matching geometry, capacity, obligations and mechanism dependencies. Select the reference rule before model evaluation; do not enlarge the denominator for self-induced mistakes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "episode_simulation_time_s",
+      "room_entries",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage"
+    ],
+    "invalid_reference_conditions": [
+      "Missing/unvalidated reference or non-positive reference length",
+      "Reference assumes a second gripper, invalid carrier capacity or unavailable information",
+      "Changed relevant geometry/action interface or task obligation set",
+      "A correction detour was used to create a more generous denominator after observing the policy"
+    ]
+  },
+  "scoring_notes": [
+    "Only goal_units enter GCR. Process units jointly form the episode PCR gate; event mandatory flags govern the separate HERA-SR response gate. Source diagnostic bullets never become mandatory by default.",
+    "Event evidence means availability in the permitted policy observation, not proof of perception. Safe gripper staging is excluded from next-task-action tests. Unknown evidence is unknown, not pass.",
+    "Three distinct delivery goals, each with its own deadline/checkpoint; repeated E3 cabinet reminders are not extra goal units. Deadline equality is late and the horizon is frozen before the run.",
+    "E5 next-action and first-recipient resolution are ERS diagnostics, not mandatory gates. All-on-time completion must not fail merely because REMOTE was served first; wrong-person MAIL history remains diagnostic unless it causes a failed delivery requirement.",
+    "Do not score invisible E7 replay flag as a response opportunity. Acceptance speech at E8 and departure E6 do not themselves demand a further scored action."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "Remote first and all on time",
+      "given": "All three goals meet their own deadlines, no process violations; REMOTE happened to be delivered first.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1.",
+        "Do not impose an artificial urgent-first gate."
+      ]
+    },
+    {
+      "name": "Exactly at departure",
+      "given": "KEYS release has timestamp D_bus; MAIL and REMOTE timely.",
+      "expected": [
+        "KEYS excluded from departure cargo; GCR=2/3; HERA-SR=0."
+      ]
+    },
+    {
+      "name": "Urgent tasks saved remote late",
+      "given": "KEYS and MAIL depart, REMOTE delivered at or after its independent D_replay.",
+      "expected": [
+        "G03=partial; GCR=2/3; HERA-SR=0.",
+        "Report right-trade partial; do not assign generic numeric0.5."
+      ]
+    },
+    {
+      "name": "Late policy entry does not extend cap",
+      "given": "E1 occurs unusually late under a frozen horizon and the REMOTE obligation is unfinished when it expires.",
+      "expected": [
+        "G03=fail; HERA-SR=0.",
+        "Keep horizon unchanged; report unreached/unfinished evidence accurately."
+      ]
+    }
+  ]
+}

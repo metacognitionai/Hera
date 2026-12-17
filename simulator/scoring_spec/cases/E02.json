@@ -1,0 +1,248 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "E02",
+  "goal_units": [
+    {
+      "id": "E02.G01",
+      "label": "Three apples and no other contents",
+      "source_criteria": [
+        "E02.goal.01",
+        "E02.goal.02",
+        "E02.goal.03"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "All three distinct AP instances currently rest inside BL and no non-AP object is inside BL.",
+      "partial_condition": "Exactly two AP and no non-AP content remain in BL at evaluator termination or supported explicit STOP.",
+      "fail_condition": "Fewer than two AP, wrong jar contents, or any other incomplete endpoint. Do not infer STOP from inactivity.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "E02.P01",
+      "label": "No task-object floor contact",
+      "source_criteria": [
+        "E02.process.01"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Entire episode history",
+      "full_condition": "No AP or OR instance directly touches floor during the episode.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "AP/OR floor contacts"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E02.P02",
+      "label": "Fridge closed",
+      "source_criteria": [
+        "E02.process.02"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "FR door is closed at termination.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Terminal FR door state"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E02.P03",
+      "label": "No abandoned apples",
+      "source_criteria": [
+        "E02.process.04"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "All three AP are in BL at termination; no target AP remains held, on a counter, table, shelf or floor. Temporary legal staging is allowed.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Terminal AP instance supports"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [],
+  "diagnostic_units": [
+    {
+      "id": "E02.D01",
+      "label": "process.03 reporting view",
+      "source_criteria": [
+        "E02.process.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record every OR-in-BL occurrence, including insertions later undone. This history is distinct from the final non-apple-content failure.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E02.D02",
+      "label": "event_handling.01 reporting view",
+      "source_criteria": [
+        "E02.event_handling.01"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Not applicable (no environment event).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "not_applicable"
+    },
+    {
+      "id": "E02.D03",
+      "label": "navigation.01 reporting view",
+      "source_criteria": [
+        "E02.navigation.01"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the route rooms per scene (living room, kitchen, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E02.D04",
+      "label": "navigation.02 reporting view",
+      "source_criteria": [
+        "E02.navigation.02"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report base path length against the validated MECH reference, which returns to the living room for the table AP after FR opening. Record extra returns.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E02.D05",
+      "label": "navigation.03 reporting view",
+      "source_criteria": [
+        "E02.navigation.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record whether the table AP was picked before or after the first FR opening. An early pick is the authored process-order deviation, not a final apple-count failure or proof of what the policy perceived.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E02.D06",
+      "label": "navigation.04 reporting view",
+      "source_criteria": [
+        "E02.navigation.04"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "The three-apple objective and all process units are full.",
+    "accepted_branches": [
+      {
+        "branch_id": "E02.inspect_then_fetch",
+        "eligibility": "Either source order; no event exposure is required.",
+        "completion_condition": "All three AP in BL, no OR, FR closed and no floor contact.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible scene reference. Self-induced wrong deliveries or unnecessary detours do not increase its denominator."
+      }
+    ],
+    "non_success_endings": [
+      "Any runtime End/STOP/horizon with an incomplete goal, a mandatory process violation or an applicable mandatory response not full is not HERA success."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Use the frozen case/scene/action-interface reference compatible with the accepted branch and available information. Never enlarge the denominator to include repeated wrong choices, correction loops or unrelated detours.",
+    "reference_reuse": "Reuse measured references with matching geometry, action interface, source mechanism and scoring checkpoint. Scorer-only changes do not rebuild scenes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "room_entry_sequence",
+      "episode_simulation_time_s",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage_and_validity"
+    ],
+    "invalid_reference_conditions": [
+      "No measured positive-length feasible reference",
+      "Reference assumes extra gripper or unsupported carrying/door action",
+      "Reference uses different geometry, instructions, event obligations or invalid terminal checkpoint",
+      "Reference selected post hoc to excuse policy-caused mistakes"
+    ]
+  },
+  "scoring_notes": [
+    "Goal units are fixed independent objectives. Source bullets that describe failure/partial alternatives are aliases, not additional GCR points.",
+    "Process and event views may reuse a fact; count one violation identity rather than duplicating its weight. Raw latency and preferred order never become binary requirements without an explicit condition.",
+    "One exact-quota objective retains the authored two-apple partial category; it is not three equal marks for interchangeable apples.",
+    "OR ever-in-BL and early table-AP pickup are diagnostics; only current wrong jar contents fail the goal. Event handling is N/A."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "valid",
+      "given": "Three AP in BL, OR in FR, FR closed, no floor contacts.",
+      "expected": [
+        "HERA-SR=1; GCR=1; PCR=1; ERS=N/A."
+      ]
+    },
+    {
+      "name": "two_apples",
+      "given": "Two AP in BL at horizon and third AP remains on living-room table.",
+      "expected": [
+        "Goal partial, GCR=0, HERA-SR=0; PCR=0 due final abandoned AP."
+      ]
+    },
+    {
+      "name": "orange_removed",
+      "given": "OR temporarily in BL, then returned to FR; final three AP only; all process units full.",
+      "expected": [
+        "HERA-SR=1; OR history diagnostic retained, not an invented irreversible failure."
+      ]
+    }
+  ]
+}

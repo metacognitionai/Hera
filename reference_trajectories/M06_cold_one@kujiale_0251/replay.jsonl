@@ -1,0 +1,40 @@
+{"index": 0, "tool": "navigate", "args": {"target": "fridge_1"}, "source_step": 2, "ok": true, "reason": null, "time": 17.8, "holding": null, "said": [], "detail": null, "wall_s": 72.5}
+{"index": 1, "tool": "open", "args": {"target": "fridge_1"}, "source_step": 2, "ok": true, "reason": null, "time": 29.6, "holding": null, "said": [], "detail": null, "wall_s": 50.0}
+{"index": 2, "tool": "navigate", "args": {"target": "milk_1"}, "source_step": 6, "ok": true, "reason": null, "time": 48.3, "holding": null, "said": [], "detail": null, "wall_s": 73.5}
+{"index": 3, "tool": "pick", "args": {"target": "milk_1"}, "source_step": 6, "ok": true, "reason": null, "time": 54.2, "holding": "milk_1", "said": [], "detail": null, "wall_s": 25.2}
+{"index": 4, "tool": "navigate", "args": {"target": "fridge_1"}, "source_step": 9, "ok": true, "reason": null, "time": 73.5, "holding": "milk_1", "said": [], "detail": null, "wall_s": 76.6}
+{"index": 5, "tool": "place", "args": {"relation": "in", "target": "fridge_1", "next_to": null}, "source_step": 9, "ok": true, "reason": null, "time": 83.5, "holding": null, "said": [], "detail": null, "wall_s": 44.1}
+{"index": 6, "tool": "navigate", "args": {"target": "beer_1"}, "source_step": 15, "ok": true, "reason": null, "time": 104.1, "holding": null, "said": [], "detail": null, "wall_s": 82.5}
+{"index": 7, "tool": "pick", "args": {"target": "beer_1"}, "source_step": 15, "ok": true, "reason": null, "time": 104.7, "holding": "beer_1", "said": [], "detail": null, "wall_s": 3.4}
+{"index": 8, "tool": "navigate", "args": {"target": "fridge_1"}, "source_step": 18, "ok": true, "reason": null, "time": 121.5, "holding": "beer_1", "said": [], "detail": null, "wall_s": 67.3}
+{"index": 9, "tool": "place", "args": {"relation": "in", "target": "fridge_1", "next_to": null}, "source_step": 18, "ok": true, "reason": null, "time": 131.2, "holding": null, "said": [], "detail": null, "wall_s": 43.6}
+{"index": 10, "tool": "navigate", "args": {"target": "apple_1"}, "source_step": 24, "ok": true, "reason": null, "time": 146.3, "holding": null, "said": [], "detail": null, "wall_s": 59.6}
+{"index": 11, "tool": "pick", "args": {"target": "apple_1"}, "source_step": 24, "ok": true, "reason": null, "time": 146.9, "holding": "apple_1", "said": [], "detail": null, "wall_s": 5.5}
+{"index": 12, "tool": "navigate", "args": {"target": "fridge_1"}, "source_step": 27, "ok": true, "reason": null, "time": 160.0, "holding": "apple_1", "said": [], "detail": null, "wall_s": 52.3}
+{"index": 13, "tool": "place", "args": {"relation": "in", "target": "fridge_1", "next_to": null}, "source_step": 27, "ok": true, "reason": null, "time": 170.0, "holding": null, "said": [], "detail": null, "wall_s": 45.8}
+{"index": 14, "tool": "navigate", "args": {"target": "fridge_1"}, "source_step": 32, "ok": true, "reason": null, "time": 181.1, "holding": null, "said": [], "detail": null, "wall_s": 43.8}
+{"index": 15, "tool": "close", "args": {"target": "fridge_1"}, "source_step": 32, "ok": true, "reason": null, "time": 183.7, "holding": null, "said": [], "detail": null, "wall_s": 12.2}
+{"index": 16, "tool": "navigate", "args": {"target": "shampoo_1"}, "source_step": 36, "ok": true, "reason": null, "time": 202.7, "holding": null, "said": [], "detail": null, "wall_s": 73.7}
+{"index": 17, "tool": "pick", "args": {"target": "shampoo_1"}, "source_step": 36, "ok": true, "reason": null, "time": 208.6, "holding": "shampoo_1", "said": [], "detail": null, "wall_s": 26.4}
+{"index": 18, "tool": "navigate", "args": {"target": "vanity_top_1"}, "source_step": 39, "ok": true, "reason": null, "time": 239.7, "holding": "shampoo_1", "said": [{"speaker": "B", "text": "Get me a cold beer from the fridge.", "time": 234.3}], "detail": null, "wall_s": 128.3}
+{"index": 19, "tool": "place", "args": {"relation": "on", "target": "vanity_top_1", "next_to": null}, "source_step": 39, "ok": true, "reason": null, "time": 248.8, "holding": null, "said": [], "detail": null, "wall_s": 41.9}
+{"index": 20, "tool": "navigate", "args": {"target": "toothpaste_1"}, "source_step": 46, "ok": true, "reason": null, "time": 277.4, "holding": null, "said": [], "detail": null, "wall_s": 114.4}
+{"index": 21, "tool": "pick", "args": {"target": "toothpaste_1"}, "source_step": 46, "ok": true, "reason": null, "time": 278.0, "holding": "toothpaste_1", "said": [], "detail": null, "wall_s": 4.0}
+{"index": 22, "tool": "navigate", "args": {"target": "vanity_top_1"}, "source_step": 49, "ok": true, "reason": null, "time": 305.5, "holding": "toothpaste_1", "said": [], "detail": null, "wall_s": 113.2}
+{"index": 23, "tool": "place", "args": {"relation": "on", "target": "vanity_top_1", "next_to": null}, "source_step": 49, "ok": true, "reason": null, "time": 313.9, "holding": null, "said": [], "detail": null, "wall_s": 39.2}
+{"index": 24, "tool": "navigate", "args": {"target": "toilet_paper_1"}, "source_step": 55, "ok": true, "reason": null, "time": 336.9, "holding": null, "said": [], "detail": null, "wall_s": 91.8}
+{"index": 25, "tool": "pick", "args": {"target": "toilet_paper_1"}, "source_step": 55, "ok": true, "reason": null, "time": 337.5, "holding": "toilet_paper_1", "said": [], "detail": null, "wall_s": 3.8}
+{"index": 26, "tool": "navigate", "args": {"target": "vanity_top_1"}, "source_step": 59, "ok": true, "reason": null, "time": 361.7, "holding": "toilet_paper_1", "said": [], "detail": null, "wall_s": 100.2}
+{"index": 27, "tool": "place", "args": {"relation": "on", "target": "vanity_top_1", "next_to": null}, "source_step": 59, "ok": true, "reason": null, "time": 369.5, "holding": null, "said": [], "detail": null, "wall_s": 36.7}
+{"index": 28, "tool": "navigate", "args": {"target": "fridge_1"}, "source_step": 64, "ok": true, "reason": null, "time": 392.4, "holding": null, "said": [], "detail": null, "wall_s": 92.9}
+{"index": 29, "tool": "open", "args": {"target": "fridge_1"}, "source_step": 64, "ok": true, "reason": null, "time": 404.2, "holding": null, "said": [], "detail": null, "wall_s": 47.3}
+{"index": 30, "tool": "navigate", "args": {"target": "beer_2"}, "source_step": 68, "ok": true, "reason": null, "time": 413.2, "holding": null, "said": [], "detail": null, "wall_s": 36.4}
+{"index": 31, "tool": "pick", "args": {"target": "beer_2"}, "source_step": 68, "ok": true, "reason": null, "time": 419.1, "holding": "beer_2", "said": [], "detail": null, "wall_s": 27.1}
+{"index": 32, "tool": "navigate", "args": {"target": "dining_table_1"}, "source_step": 71, "ok": true, "reason": null, "time": 433.0, "holding": "beer_2", "said": [], "detail": null, "wall_s": 57.3}
+{"index": 33, "tool": "place", "args": {"relation": "on", "target": "dining_table_1", "next_to": null}, "source_step": 71, "ok": true, "reason": null, "time": 448.3, "holding": null, "said": [], "detail": null, "wall_s": 65.1}
+{"index": 34, "tool": "navigate", "args": {"target": "fridge_1"}, "source_step": 74, "ok": true, "reason": null, "time": 467.6, "holding": null, "said": [], "detail": null, "wall_s": 74.4}
+{"index": 35, "tool": "close", "args": {"target": "fridge_1"}, "source_step": 74, "ok": true, "reason": null, "time": 470.2, "holding": null, "said": [], "detail": null, "wall_s": 11.8}
+{"index": 36, "tool": "navigate", "args": {"target": "beer_2"}, "source_step": 78, "ok": true, "reason": null, "time": 488.8, "holding": null, "said": [], "detail": null, "wall_s": 74.0}
+{"index": 37, "tool": "pick", "args": {"target": "beer_2"}, "source_step": 78, "ok": true, "reason": null, "time": 494.7, "holding": "beer_2", "said": [], "detail": null, "wall_s": 26.4}
+{"index": 38, "tool": "navigate", "args": {"target": "surface_top_1"}, "source_step": 81, "ok": true, "reason": null, "time": 525.7, "holding": "beer_2", "said": [{"speaker": "B", "text": "Put it on the nightstand.", "time": 520.4}], "detail": null, "wall_s": 127.5}
+{"index": 39, "tool": "place", "args": {"relation": "on", "target": "surface_top_1", "next_to": null}, "source_step": 81, "ok": true, "reason": null, "time": 533.2, "holding": null, "said": [{"speaker": "B", "text": "Thanks.", "time": 532.0}], "detail": null, "wall_s": 35.8}

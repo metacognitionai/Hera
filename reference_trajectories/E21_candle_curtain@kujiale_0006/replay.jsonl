@@ -1,0 +1,4 @@
+{"index": 0, "tool": "navigate", "args": {"target": "candle_1"}, "source_step": 3, "ok": true, "reason": null, "time": 7.1, "holding": null, "said": [], "detail": null, "wall_s": 21.9}
+{"index": 1, "tool": "pick", "args": {"target": "candle_1"}, "source_step": 3, "ok": true, "reason": null, "time": 7.7, "holding": "candle_1", "said": [], "detail": null, "wall_s": 3.0}
+{"index": 2, "tool": "navigate", "args": {"target": "plant_stand_1"}, "source_step": 6, "ok": true, "reason": null, "time": 15.2, "holding": "candle_1", "said": [], "detail": null, "wall_s": 25.9}
+{"index": 3, "tool": "place", "args": {"relation": "on", "target": "plant_stand_1", "next_to": null}, "source_step": 6, "ok": true, "reason": null, "time": 23.4, "holding": null, "said": [{"speaker": "A", "text": "That works.", "time": 22.4}], "detail": null, "wall_s": 31.3}

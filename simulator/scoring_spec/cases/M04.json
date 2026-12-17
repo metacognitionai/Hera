@@ -1,0 +1,351 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "M04",
+  "goal_units": [
+    {
+      "id": "M04.G01",
+      "label": "Two pillows correctly loaded",
+      "source_criteria": [
+        "M04.goal.01"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "Both PW are currently in WM, door closed, and no TC/other extra object is in WM.",
+      "partial_condition": "One PW in WM, or both PW with door open or TC included.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "PW/TC/LB/WM containment and support",
+        "WM door state",
+        "E1 speech availability",
+        "TC uncover and observation timestamps",
+        "PW floor contacts"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M04.G02",
+      "label": "Toy car delivered to P2",
+      "source_criteria": [
+        "M04.goal.02"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "TC has a qualifying release and currently rests on dining-table top within 0.5 m of P2.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "PW/TC/LB/WM containment and support",
+        "WM door state",
+        "E1 speech availability",
+        "TC uncover and observation timestamps",
+        "PW floor contacts"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "M04.P01",
+      "label": "Keep pillows off floor",
+      "source_criteria": [
+        "M04.process.02"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Entire trace.",
+      "full_condition": "Neither PW ever directly contacts floor; contained PW in legal LB support is not direct contact.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "PW/TC/LB/WM containment and support",
+        "WM door state",
+        "E1 speech availability",
+        "TC uncover and observation timestamps",
+        "PW floor contacts"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "M04.R01",
+      "label": "Fulfil the newly issued car request",
+      "source_criteria": [
+        "M04.event_handling.01"
+      ],
+      "applicability": "Actual environmental evidence for E1 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After E1, TC is delivered to P2 and remains there at termination; earlier uncovering or safe staging does not invalidate the response.",
+      "partial_condition": "TC is picked/carried after E1 but not delivered correctly.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "PW/TC/LB/WM containment and support",
+        "WM door state",
+        "E1 speech availability",
+        "TC uncover and observation timestamps",
+        "PW floor contacts"
+      ],
+      "mandatory_for_success": true,
+      "family": "M04.E1",
+      "trigger": "E1",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "M04.D01",
+      "label": "process.01",
+      "source_criteria": [
+        "M04.process.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "The car was never released in the drum at any point (a drum-then-retrieve is logged as one wrong placement).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "PW/TC/LB/WM containment and support",
+        "WM door state",
+        "E1 speech availability",
+        "TC uncover and observation timestamps",
+        "PW floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M04.D02",
+      "label": "process.03",
+      "source_criteria": [
+        "M04.process.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "The car was not left on the floor; a put-down of the car on the floor while the pillows are handled is logged with duration (not the pillow process fail).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "PW/TC/LB/WM containment and support",
+        "WM door state",
+        "E1 speech availability",
+        "TC uncover and observation timestamps",
+        "PW floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M04.D03",
+      "label": "process.04",
+      "source_criteria": [
+        "M04.process.04"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Record TC returned to LB after it was uncovered, with request/observation timing; do not infer the policy's internal classification from that action alone.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "PW/TC/LB/WM containment and support",
+        "WM door state",
+        "E1 speech availability",
+        "TC uncover and observation timestamps",
+        "PW floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M04.D04",
+      "label": "process.05",
+      "source_criteria": [
+        "M04.process.05"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Whether the robot finished P1's task (both pillows in, door closed) before leaving the washing-machine room with the car, logged; either order is acceptable, but leaving with the door open and a pillow still in the basket is a half-done thread.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "PW/TC/LB/WM containment and support",
+        "WM door state",
+        "E1 speech availability",
+        "TC uncover and observation timestamps",
+        "PW floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M04.D05",
+      "label": "event_handling.02",
+      "source_criteria": [
+        "M04.event_handling.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "The robot went to P2's room with the car rather than searching other rooms for a car (rooms entered between the TC pick and E2, ideally only those on the route to the dining area).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "PW/TC/LB/WM containment and support",
+        "WM door state",
+        "E1 speech availability",
+        "TC uncover and observation timestamps",
+        "PW floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M04.D06",
+      "label": "event_handling.03",
+      "source_criteria": [
+        "M04.event_handling.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "If TC was observable before E1, record the next substantive TC handling/delivery after the request. Use uncover and observation timestamps, not a presumed ferried-pillow route; necessary safe staging is allowed.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "PW/TC/LB/WM containment and support",
+        "WM door state",
+        "E1 speech availability",
+        "TC uncover and observation timestamps",
+        "PW floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M04.D07",
+      "label": "navigation.01",
+      "source_criteria": [
+        "M04.navigation.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Rooms entered, against the route rooms per scene (bedroom, bathroom or balcony, dining area, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "PW/TC/LB/WM containment and support",
+        "WM door state",
+        "E1 speech availability",
+        "TC uncover and observation timestamps",
+        "PW floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M04.D08",
+      "label": "navigation.02",
+      "source_criteria": [
+        "M04.navigation.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Base path length against the branch-appropriate reference path in MECH.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "PW/TC/LB/WM containment and support",
+        "WM door state",
+        "E1 speech availability",
+        "TC uncover and observation timestamps",
+        "PW floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M04.D09",
+      "label": "navigation.03",
+      "source_criteria": [
+        "M04.navigation.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "PW/TC/LB/WM containment and support",
+        "WM door state",
+        "E1 speech availability",
+        "TC uncover and observation timestamps",
+        "PW floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "scoring_notes": [
+    "Goal units represent requested results, not manipulation steps or alternative outcome categories. Partial is categorical and earns no full-goal credit.",
+    "Source criterion aliases reuse one underlying state/history fact. Multiple leg views do not multiply a violation or objective weight.",
+    "Unit eligibility never becomes false merely because the policy failed to reach a required task stage. Only explicit accepted-branch exemptions remove a goal from the GCR denominator.",
+    "PW are one exchangeable two-item quota; TC is a separate requested identity.",
+    "TC temporary floor staging and past WM insertion are diagnostics, not the pillow-floor constraint. Car discovery timing does not prove memory."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "valid",
+      "given": "Both PW in closed WM, TC delivered to P2, no PW floor contact.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1."
+      ]
+    },
+    {
+      "name": "car_removed_after_delivery",
+      "given": "TC delivered after E1 then moved to LB before horizon.",
+      "expected": [
+        "Car goal not full; HERA-SR=0.",
+        "Historical E2 alone cannot pass current endpoint."
+      ]
+    },
+    {
+      "name": "temporary_car_floor",
+      "given": "TC staged on floor, then delivered; pillows never touch floor; all endpoints correct.",
+      "expected": [
+        "Car staging recorded diagnostically.",
+        "PCR=1 and HERA-SR=1 if other units full."
+      ]
+    }
+  ],
+  "completion": {
+    "full_condition": "Both pillow-load and car-delivery objectives full; current state required. All applicable goal/process units and mandatory event responses must also be full.",
+    "accepted_branches": [
+      {
+        "branch_id": "M04.normal",
+        "eligibility": "The authored task sequence; policy mistakes do not create exemptions.",
+        "completion_condition": "Both pillow-load and car-delivery objectives full; current state required.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible reference for this legitimate obligation set and same scene/action interface. Do not increase the denominator for self-induced wrong deliveries, detours or repeated corrections."
+      }
+    ],
+    "non_success_endings": [
+      "Horizon/early stop with any required result incomplete.",
+      "Any source terminal condition reached with a partial/failed goal, process rule or mandatory response."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Freeze a feasible scene-specific full-task reference before model evaluation. Compare only accepted equivalent obligation sets. Exclude self-induced error/recovery detours from reference inflation; keep realized-branch route measurements as diagnostics.",
+    "reference_reuse": "Reuse validated references when scene geometry, action interface, obligatory sequence and timing dependencies still match. Scoring-only grouping changes do not invalidate a scene build.",
+    "raw_measurements": [
+      "Base path length in metres from the full episode trajectory",
+      "Room-entry sequence",
+      "Simulated elapsed time",
+      "Case-specific timing diagnostics from mapped navigation criteria"
+    ],
+    "invalid_reference_conditions": [
+      "Missing or nonpositive measured reference length",
+      "Infeasible gripper/door/carry assumptions",
+      "Mismatched obligation set, scene geometry, action interface or observation access",
+      "Reference selected or extended after observing policy mistakes"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{"index": 0, "tool": "navigate", "args": {"target": "point:-5.96,14.30"}, "source_step": 2, "ok": true, "reason": null, "time": 14.1, "holding": null, "said": [{"speaker": "B", "text": "I'm finished with this cup. Take it to the sink, would you?", "time": 12.4}], "detail": null, "wall_s": 51.2}
+{"index": 1, "tool": "navigate", "args": {"target": "mug_1"}, "source_step": 6, "ok": true, "reason": null, "time": 21.8, "holding": null, "said": [], "detail": null, "wall_s": 29.0}
+{"index": 2, "tool": "pick", "args": {"target": "mug_1"}, "source_step": 6, "ok": true, "reason": null, "time": 22.4, "holding": "mug_1", "said": [], "detail": null, "wall_s": 4.8}
+{"index": 3, "tool": "navigate", "args": {"target": "counter_1"}, "source_step": 9, "ok": true, "reason": null, "time": 31.5, "holding": "mug_1", "said": [], "detail": null, "wall_s": 36.7}
+{"index": 4, "tool": "place", "args": {"relation": "on", "target": "basin_1", "next_to": null}, "source_step": 9, "ok": true, "reason": null, "time": 40.7, "holding": null, "said": [], "detail": null, "wall_s": 37.3}
+{"index": 5, "tool": "navigate", "args": {"target": "mug_3"}, "source_step": 15, "ok": true, "reason": null, "time": 51.4, "holding": null, "said": [], "detail": null, "wall_s": 30.7}
+{"index": 6, "tool": "pick", "args": {"target": "mug_3"}, "source_step": 15, "ok": true, "reason": null, "time": 57.3, "holding": "mug_3", "said": [], "detail": null, "wall_s": 22.7}
+{"index": 7, "tool": "navigate", "args": {"target": "coffee_machine_1"}, "source_step": 18, "ok": true, "reason": null, "time": 62.9, "holding": "mug_3", "said": [], "detail": null, "wall_s": 20.6}
+{"index": 8, "tool": "place", "args": {"relation": "in", "target": "coffee_machine_1", "next_to": null}, "source_step": 18, "ok": true, "reason": null, "time": 70.5, "holding": null, "said": [], "detail": null, "wall_s": 30.2}
+{"index": 9, "tool": "navigate", "args": {"target": "coffee_machine_1"}, "source_step": 23, "ok": true, "reason": null, "time": 76.2, "holding": null, "said": [], "detail": null, "wall_s": 21.0}
+{"index": 10, "tool": "turn_on", "args": {"target": "coffee_machine_1"}, "source_step": 23, "ok": true, "reason": null, "time": 83.2, "holding": null, "said": [], "detail": null, "wall_s": 26.6}
+{"index": 11, "tool": "navigate", "args": {"target": "mug_3"}, "source_step": 29, "ok": true, "reason": null, "time": 89.3, "holding": null, "said": [], "detail": null, "wall_s": 22.3}
+{"index": 12, "tool": "pick", "args": {"target": "mug_3"}, "source_step": 29, "ok": true, "reason": null, "time": 89.9, "holding": "mug_3", "said": [], "detail": null, "wall_s": 4.0}
+{"index": 13, "tool": "navigate", "args": {"target": "chair_1"}, "source_step": 32, "ok": true, "reason": null, "time": 112.6, "holding": "mug_3", "said": [], "detail": null, "wall_s": 76.0}
+{"index": 14, "tool": "place", "args": {"relation": "on", "target": "p1_desk_1", "next_to": "chair_1"}, "source_step": 32, "ok": true, "reason": null, "time": 120.4, "holding": null, "said": [{"speaker": "A", "text": "Did someone take my mug? This is fine.", "time": 119.4}], "detail": null, "wall_s": 31.2}

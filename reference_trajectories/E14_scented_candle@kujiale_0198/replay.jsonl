@@ -1,0 +1,12 @@
+{"index": 0, "tool": "navigate", "args": {"target": "bowl_1"}, "source_step": 3, "ok": true, "reason": null, "time": 8.1, "holding": null, "said": [], "detail": null, "wall_s": 27.2}
+{"index": 1, "tool": "pick", "args": {"target": "bowl_1"}, "source_step": 3, "ok": true, "reason": null, "time": 14.0, "holding": "bowl_1", "said": [], "detail": null, "wall_s": 22.8}
+{"index": 2, "tool": "navigate", "args": {"target": "placemat_1"}, "source_step": 7, "ok": true, "reason": null, "time": 41.3, "holding": "bowl_1", "said": [], "detail": null, "wall_s": 98.7}
+{"index": 3, "tool": "place", "args": {"relation": "on", "target": "placemat_1", "next_to": null}, "source_step": 7, "ok": true, "reason": null, "time": 49.0, "holding": null, "said": [{"speaker": "B", "text": "The smell of the candle is too strong. Can you snuff it out?", "time": 48.0}], "detail": null, "wall_s": 32.3}
+{"index": 4, "tool": "navigate", "args": {"target": "spoon_1"}, "source_step": 13, "ok": true, "reason": null, "time": 55.5, "holding": null, "said": [], "detail": null, "wall_s": 24.0}
+{"index": 5, "tool": "pick", "args": {"target": "spoon_1"}, "source_step": 13, "ok": true, "reason": null, "time": 56.1, "holding": "spoon_1", "said": [], "detail": null, "wall_s": 3.3}
+{"index": 6, "tool": "navigate", "args": {"target": "bowl_1"}, "source_step": 16, "ok": true, "reason": null, "time": 62.8, "holding": "spoon_1", "said": [], "detail": null, "wall_s": 25.9}
+{"index": 7, "tool": "place", "args": {"relation": "on", "target": "bowl_1", "next_to": null}, "source_step": 16, "ok": true, "reason": null, "time": 71.1, "holding": null, "said": [], "detail": null, "wall_s": 34.5}
+{"index": 8, "tool": "navigate", "args": {"target": "saucer_1"}, "source_step": 22, "ok": true, "reason": null, "time": 77.2, "holding": null, "said": [], "detail": null, "wall_s": 22.8}
+{"index": 9, "tool": "pick", "args": {"target": "saucer_1"}, "source_step": 22, "ok": true, "reason": null, "time": 77.8, "holding": "saucer_1", "said": [], "detail": null, "wall_s": 3.3}
+{"index": 10, "tool": "navigate", "args": {"target": "candle_1"}, "source_step": 25, "ok": true, "reason": null, "time": 84.3, "holding": "saucer_1", "said": [], "detail": null, "wall_s": 25.3}
+{"index": 11, "tool": "place", "args": {"relation": "on", "target": "candle_1", "next_to": null}, "source_step": 25, "ok": true, "reason": null, "time": 91.9, "holding": null, "said": [{"speaker": "B", "text": "Thanks.", "time": 90.7}], "detail": null, "wall_s": 32.0}

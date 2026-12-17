@@ -1,0 +1,24 @@
+{"index": 0, "tool": "navigate", "args": {"target": "plate_8"}, "source_step": 3, "ok": true, "reason": null, "time": 45.2, "holding": null, "said": [], "detail": null, "wall_s": 35.1}
+{"index": 1, "tool": "pick", "args": {"target": "plate_8"}, "source_step": 3, "ok": true, "reason": null, "time": 45.8, "holding": "plate_8", "said": [], "detail": null, "wall_s": 4.7}
+{"index": 2, "tool": "navigate", "args": {"target": "placemat_2"}, "source_step": 7, "ok": true, "reason": null, "time": 59.4, "holding": "plate_8", "said": [], "detail": null, "wall_s": 77.1}
+{"index": 3, "tool": "place", "args": {"relation": "on", "target": "placemat_2", "next_to": null}, "source_step": 7, "ok": true, "reason": null, "time": 68.7, "holding": null, "said": [], "detail": null, "wall_s": 57.3}
+{"index": 4, "tool": "navigate", "args": {"target": "plate_7"}, "source_step": 11, "ok": true, "reason": null, "time": 80.2, "holding": null, "said": [], "detail": null, "wall_s": 66.0}
+{"index": 5, "tool": "pick", "args": {"target": "plate_7"}, "source_step": 11, "ok": true, "reason": null, "time": 80.8, "holding": "plate_7", "said": [], "detail": null, "wall_s": 4.9}
+{"index": 6, "tool": "navigate", "args": {"target": "placemat_3"}, "source_step": 15, "ok": true, "reason": null, "time": 93.8, "holding": "plate_7", "said": [], "detail": null, "wall_s": 69.1}
+{"index": 7, "tool": "place", "args": {"relation": "on", "target": "placemat_3", "next_to": null}, "source_step": 15, "ok": true, "reason": null, "time": 105.3, "holding": null, "said": [{"speaker": "A", "text": "Two people can't make it.", "time": 104.3}], "detail": null, "wall_s": 61.3}
+{"index": 8, "tool": "navigate", "args": {"target": "plate_3"}, "source_step": 21, "ok": true, "reason": null, "time": 114.4, "holding": null, "said": [], "detail": null, "wall_s": 44.8}
+{"index": 9, "tool": "pick", "args": {"target": "plate_3"}, "source_step": 21, "ok": true, "reason": null, "time": 115.0, "holding": "plate_3", "said": [], "detail": null, "wall_s": 3.9}
+{"index": 10, "tool": "navigate", "args": {"target": "counter_1"}, "source_step": 25, "ok": true, "reason": null, "time": 126.7, "holding": "plate_3", "said": [], "detail": null, "wall_s": 60.0}
+{"index": 11, "tool": "place", "args": {"relation": "on", "target": "counter_1", "next_to": null}, "source_step": 25, "ok": true, "reason": null, "time": 136.6, "holding": null, "said": [], "detail": null, "wall_s": 53.7}
+{"index": 12, "tool": "navigate", "args": {"target": "plate_4"}, "source_step": 29, "ok": true, "reason": null, "time": 147.3, "holding": null, "said": [], "detail": null, "wall_s": 58.3}
+{"index": 13, "tool": "pick", "args": {"target": "plate_4"}, "source_step": 29, "ok": true, "reason": null, "time": 147.9, "holding": "plate_4", "said": [{"speaker": "A", "text": "Three more are coming.", "time": 147.3}], "detail": null, "wall_s": 4.8}
+{"index": 14, "tool": "navigate", "args": {"target": "placemat_4"}, "source_step": 34, "ok": true, "reason": null, "time": 154.6, "holding": "plate_4", "said": [], "detail": null, "wall_s": 39.3}
+{"index": 15, "tool": "place", "args": {"relation": "on", "target": "placemat_4", "next_to": null}, "source_step": 34, "ok": true, "reason": null, "time": 163.0, "holding": null, "said": [], "detail": null, "wall_s": 51.1}
+{"index": 16, "tool": "navigate", "args": {"target": "plate_6"}, "source_step": 38, "ok": true, "reason": null, "time": 172.0, "holding": null, "said": [], "detail": null, "wall_s": 50.0}
+{"index": 17, "tool": "pick", "args": {"target": "plate_6"}, "source_step": 38, "ok": true, "reason": null, "time": 172.6, "holding": "plate_6", "said": [], "detail": null, "wall_s": 4.6}
+{"index": 18, "tool": "navigate", "args": {"target": "placemat_5"}, "source_step": 42, "ok": true, "reason": null, "time": 182.2, "holding": "plate_6", "said": [], "detail": null, "wall_s": 55.6}
+{"index": 19, "tool": "place", "args": {"relation": "on", "target": "placemat_5", "next_to": null}, "source_step": 42, "ok": true, "reason": null, "time": 190.1, "holding": null, "said": [], "detail": null, "wall_s": 48.1}
+{"index": 20, "tool": "navigate", "args": {"target": "plate_3"}, "source_step": 46, "ok": true, "reason": null, "time": 200.8, "holding": null, "said": [], "detail": null, "wall_s": 60.1}
+{"index": 21, "tool": "pick", "args": {"target": "plate_3"}, "source_step": 46, "ok": true, "reason": null, "time": 201.4, "holding": "plate_3", "said": [], "detail": null, "wall_s": 4.7}
+{"index": 22, "tool": "navigate", "args": {"target": "placemat_8"}, "source_step": 50, "ok": true, "reason": null, "time": 219.0, "holding": "plate_3", "said": [], "detail": null, "wall_s": 100.1}
+{"index": 23, "tool": "place", "args": {"relation": "on", "target": "placemat_8", "next_to": null}, "source_step": 50, "ok": true, "reason": null, "time": 229.3, "holding": null, "said": [], "detail": null, "wall_s": 61.6}

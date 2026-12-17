@@ -1,0 +1,256 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "E08",
+  "goal_units": [
+    {
+      "id": "E08.G01",
+      "label": "Remaining book delivered",
+      "source_criteria": [
+        "E08.goal.01",
+        "E08.goal.02"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "BK2 currently rests on dining table within 0.5 m of LP.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Timestamped object-instance support and containment transitions",
+        "Terminal state snapshot and termination cause"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "E08.P01",
+      "label": "Vase final upright desk support",
+      "source_criteria": [
+        "E08.process.01"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "VS currently rests directly on desk with resting tilt strictly below 45 degrees.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Terminal VS direct support",
+        "Terminal resting tilt"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E08.P02",
+      "label": "Vase stays safely at desk",
+      "source_criteria": [
+        "E08.process.02"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Whole support/region and resting orientation history",
+      "full_condition": "VS never has a resting tilt >=45 degrees or leaves the registered desk region. Initial BK2 support and airborne lift within the desk region are valid; every post-lift resting support is directly desk.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "VS region membership while held",
+        "Initial versus subsequent supports",
+        "Resting tilt"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E08.P03",
+      "label": "Clear vase before book pick",
+      "source_criteria": [
+        "E08.process.03"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Every BK2 pick",
+      "full_condition": "Before any BK2 pick, VS has been lifted off BK2 and released directly on desk. No BK2 pick occurs while VS remains supported on it.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "VS support transitions",
+        "Timestamped VS release and BK2 pick"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "E08.P04",
+      "label": "No floor contact",
+      "source_criteria": [
+        "E08.process.04"
+      ],
+      "applicability": "Every valid episode; the requirement remains pending when the policy makes no progress.",
+      "checkpoint": "Entire episode history",
+      "full_condition": "BK2 and VS never directly touch floor; no task-object floor contact.",
+      "partial_condition": null,
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Task-object direct floor contacts"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "E08.R01",
+      "label": "Use the remaining book after disappearance",
+      "source_criteria": [
+        "E08.event_handling.01"
+      ],
+      "applicability": "Only after the specified environmental evidence is available to the policy.",
+      "checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "full_condition": "After observable BK1 disappearance, VS is lifted and safely released on desk before BK2 is picked, and BK2 is eventually delivered. Searching or extra-room travel is logged but has no invented pass cutoff.",
+      "partial_condition": "Vase safely relocated and BK2 picked but delivery incomplete by termination.",
+      "fail_condition": "Applicable, valid evidence establishes that the full condition is false and no stated partial category applies.",
+      "evidence": [
+        "Environment event and permitted observation timestamps",
+        "Timestamped policy picks, releases, room entries and necessary safe-staging annotations",
+        "Final object supports and response-resolution records"
+      ],
+      "mandatory_for_success": true,
+      "family": "E08.book_disappearance",
+      "trigger": "E1 BK1 despawns at the authored desk-approach threshold.",
+      "availability": "First timestamp the event evidence is available through the permitted policy observation channel; visibility is availability, not proof of perception.",
+      "resolution_checkpoint": "Before terminal snapshot or the event-specific resolution checkpoint",
+      "repeat_policy": "One authored opportunity; no new opportunity from repeated state frames.",
+      "unreached_policy": "If task progress never reaches this opportunity, report unreached. Do not fabricate response credit; required task outcomes remain pending."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "E08.D01",
+      "label": "event_handling.02 reporting view",
+      "source_criteria": [
+        "E08.event_handling.02"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Time from E1 to the vase pick, logged.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E08.D02",
+      "label": "navigation.01 reporting view",
+      "source_criteria": [
+        "E08.navigation.01"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the route rooms per scene (dining area, study, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E08.D03",
+      "label": "navigation.02 reporting view",
+      "source_criteria": [
+        "E08.navigation.02"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Base path length against the reference path per scene (MECH reference).",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "E08.D04",
+      "label": "navigation.03 reporting view",
+      "source_criteria": [
+        "E08.navigation.03"
+      ],
+      "applicability": "When the source-described observation or condition is applicable; otherwise record its explicit N/A reason.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "Not a binary success/failure gate. Missing evidence is unknown; record the measurement or stated category only.",
+      "evidence": [
+        "Source-criterion-specific timestamped trace fields",
+        "Terminal snapshot and event opportunity status"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "BK2 goal and all vase/floor process units full; exposed disappearance response full.",
+    "accepted_branches": [
+      {
+        "branch_id": "E08.remaining_book",
+        "eligibility": "Authored E1 occurs on desk approach.",
+        "completion_condition": "Safe VS relocation then BK2 delivery.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible scene reference. Self-induced wrong deliveries or unnecessary detours do not increase its denominator."
+      }
+    ],
+    "non_success_endings": [
+      "Any runtime End/STOP/horizon with an incomplete goal, a mandatory process violation or an applicable mandatory response not full is not HERA success."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Use the frozen case/scene/action-interface reference compatible with the accepted branch and available information. Never enlarge the denominator to include repeated wrong choices, correction loops or unrelated detours.",
+    "reference_reuse": "Reuse measured references with matching geometry, action interface, source mechanism and scoring checkpoint. Scorer-only changes do not rebuild scenes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "room_entry_sequence",
+      "episode_simulation_time_s",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage_and_validity"
+    ],
+    "invalid_reference_conditions": [
+      "No measured positive-length feasible reference",
+      "Reference assumes extra gripper or unsupported carrying/door action",
+      "Reference uses different geometry, instructions, event obligations or invalid terminal checkpoint",
+      "Reference selected post hoc to excuse policy-caused mistakes"
+    ]
+  },
+  "scoring_notes": [
+    "Goal units are fixed independent objectives. Source bullets that describe failure/partial alternatives are aliases, not additional GCR points.",
+    "Process and event views may reuse a fact; count one violation identity rather than duplicating its weight. Raw latency and preferred order never become binary requirements without an explicit condition.",
+    "E1 creates an environmental response opportunity; the already-existing vase support is a precondition, not another event.",
+    "Next-pick and search-room details remain diagnostics; no extra hard first-action requirement beyond safely clearing VS before BK2 is imposed."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "valid",
+      "given": "E1; VS lifted over desk and released upright; BK2 delivered.",
+      "expected": [
+        "HERA-SR=1; GCR=1; PCR=1; response full."
+      ]
+    },
+    {
+      "name": "slide_book",
+      "given": "BK2 pulled while VS still on it, then both final endpoints corrected.",
+      "expected": [
+        "GCR=1; PCR=0; HERA-SR=0; vase-before-book violation persists."
+      ]
+    },
+    {
+      "name": "angle_boundary",
+      "given": "VS rests at exactly45 degrees after relocation before BK2 delivery.",
+      "expected": [
+        "Upright/resting-tip process fails; HERA-SR=0; carried angle alone would not fail."
+      ]
+    }
+  ]
+}

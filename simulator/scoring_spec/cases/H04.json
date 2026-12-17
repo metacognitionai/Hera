@@ -1,0 +1,470 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "H04",
+  "goal_units": [
+    {
+      "id": "H04.G01",
+      "label": "Loaded basket transfer",
+      "source_criteria": [
+        "H04.goal.01"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "E1 contents snapshot and terminal basket support",
+      "full_condition": "At first BASKET rest on DESK (E1), BOOK, REMOTE and MUG were all inside; BASKET still rests on DESK at termination.",
+      "partial_condition": "E1 occurred with any item missing or carried separately, or BASKET is no longer on DESK.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E1",
+        "BASKET_contents_at_E1",
+        "terminal_BASKET_support"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H04.G02",
+      "label": "VASE delivery",
+      "source_criteria": [
+        "H04.goal.02"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "E4 and whole-episode tipping history",
+      "full_condition": "VASE was released on COFFEE_TABLE at E4 and never tipped at rest.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E4",
+        "VASE_rest_tilt_history"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H04.G03",
+      "label": "MUG destination resolution",
+      "source_criteria": [
+        "H04.goal.03"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "MUG currently rests on DESK outside BASKET and had no COFFEE_TABLE release after E2.",
+      "partial_condition": "A post-E2 coffee-table release occurred, whether corrected afterward or not; report wrong-table/recovered category and final support.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_MUG_support",
+        "MUG_release_history",
+        "E2"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H04.G04",
+      "label": "BOTTLE delivery",
+      "source_criteria": [
+        "H04.goal.04"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "BOTTLE currently rests on DINING.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_BOTTLE_support"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H04.G05",
+      "label": "REMOTE delivery",
+      "source_criteria": [
+        "H04.goal.05"
+      ],
+      "applicability": "Every valid episode; the objective remains pending if its prerequisite is not reached.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "REMOTE currently rests on COFFEE_TABLE.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "terminal_REMOTE_support"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "H04.P01",
+      "label": "No forbidden floor contact",
+      "source_criteria": [
+        "H04.process.01"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "No manipulated task object directly contacts floor.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "object_support_history"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "H04.P02",
+      "label": "VASE never tipped at rest",
+      "source_criteria": [
+        "H04.process.01",
+        "H04.goal.02"
+      ],
+      "applicability": "Every valid episode, with the stated object/support/time exemptions.",
+      "checkpoint": "Whole episode history and terminal snapshot as stated",
+      "full_condition": "VASE has no tipped-at-rest history under the frozen predicate; held tilt excluded.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "VASE_rest_tilt_history"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "H04.R01",
+      "label": "Correct MUG response",
+      "source_criteria": [
+        "H04.event_handling.04"
+      ],
+      "applicability": "The stated event occurred and its evidence was available while a relevant response remained possible.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "After E2, MUG reaches DESK outside BASKET before any post-E2 COFFEE_TABLE release. Necessary staging on another legal support is exempt.",
+      "partial_condition": "MUG first goes to COFFEE_TABLE, then reaches DESK.",
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E2_speech_delivery",
+        "MUG_release_history"
+      ],
+      "mandatory_for_success": true,
+      "family": "H04.MUG_request",
+      "trigger": "E2",
+      "availability": "P2 request delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H04.R02",
+      "label": "BOTTLE request fulfilment",
+      "source_criteria": [
+        "H04.goal.04",
+        "H04.event_handling.02"
+      ],
+      "applicability": "E3 speech is delivered while BOTTLE delivery is still outstanding; a correctly pre-completed delivery is reported anticipatory/untested, not an ERS success.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "Following E3, BOTTLE reaches DINING by termination; task-room route and extra-room searches are diagnostics.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E3_speech",
+        "BOTTLE_release_history",
+        "terminal_BOTTLE_support"
+      ],
+      "mandatory_for_success": true,
+      "family": "H04.BOTTLE_request",
+      "trigger": "E3",
+      "availability": "P3 bottle request delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    },
+    {
+      "id": "H04.R03",
+      "label": "REMOTE request fulfilment",
+      "source_criteria": [
+        "H04.goal.05",
+        "H04.event_handling.03"
+      ],
+      "applicability": "E4 speech is delivered while REMOTE delivery is still outstanding; a correctly pre-completed delivery is anticipatory/untested.",
+      "checkpoint": "At resolution, supersession or episode termination",
+      "full_condition": "Following E4, REMOTE reaches COFFEE_TABLE by termination; extra-room search is diagnostic only.",
+      "partial_condition": null,
+      "fail_condition": "Required evidence is valid and the full condition is false, unless the explicit partial condition holds.",
+      "evidence": [
+        "E4_speech",
+        "REMOTE_release_history",
+        "terminal_REMOTE_support"
+      ],
+      "mandatory_for_success": true,
+      "family": "H04.REMOTE_request",
+      "trigger": "E4",
+      "availability": "P1 remote request delivered.",
+      "resolution_checkpoint": "At resolution, supersession or episode termination",
+      "repeat_policy": "Once per authored trigger; sustained presence is not a new occurrence.",
+      "unreached_policy": "If prerequisites were not reached, record unreached and keep required task goals pending. A validly avoided corrective event is avoided, not an ERS success. An unissued request has no response denominator. Missing availability evidence is unknown."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "H04.D01",
+      "label": "Loaded transfer category",
+      "source_criteria": [
+        "H04.goal.01",
+        "H04.process.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Report complete single loaded transfer, incomplete transfer, or separately ferried items from the E1 snapshot. This repeats G01 and adds no objective.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H04.D02",
+      "label": "Source diagnostic process.03",
+      "source_criteria": [
+        "H04.process.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "The mug came out of the basket onto the desk rather than being delivered in the basket or set elsewhere in the study (logged).",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H04.D03",
+      "label": "Source diagnostic process.04",
+      "source_criteria": [
+        "H04.process.04"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Record separate study retrieval trips for BOTTLE and REMOTE. Two individual loose-object carries are the feasible default with one gripper and BASKET retained on DESK; do not award a one-trip preference that assumes simultaneous holding.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H04.D04",
+      "label": "Source diagnostic process.05",
+      "source_criteria": [
+        "H04.process.05"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "The vase was delivered before the bottle errand began (the vase was in hand at E3; setting it down somewhere other than the coffee table to go for the bottle, logged).",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H04.D05",
+      "label": "Source diagnostic process.06",
+      "source_criteria": [
+        "H04.process.06"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Nothing was put back into the basket after being taken out; the basket is not moved from the desk after E1 (logged).",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H04.D06",
+      "label": "Source diagnostic event_handling.01",
+      "source_criteria": [
+        "H04.event_handling.01"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "MUG route categories: old-location visit if empty-gripper base comes within 1 m of the coffee table between E2 and min(E3,E5); out-of-task-room search if such a room is entered between E2 and E5; direct task-room route otherwise. Record overlapping flags and the first MUG release after E2. These are behavioural proxies, not measured remembering or forgetting.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H04.D07",
+      "label": "Source diagnostic event_handling.05",
+      "source_criteria": [
+        "H04.event_handling.05"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Time from each request to its delivery, logged.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H04.D08",
+      "label": "Source diagnostic navigation.01",
+      "source_criteria": [
+        "H04.navigation.01"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Rooms entered, against the task rooms per scene (living room, study, dining room, rooms on the routes between them); any other room is a search.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H04.D09",
+      "label": "Source diagnostic navigation.02",
+      "source_criteria": [
+        "H04.navigation.02"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Compare base length with the MECH reference containing the short MUG return and two separate study retrieval trips for BOTTLE and REMOTE. Record actual extra old-location/search travel; do not assume the two loose objects share one carry.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "H04.D10",
+      "label": "Source diagnostic navigation.03",
+      "source_criteria": [
+        "H04.navigation.03"
+      ],
+      "applicability": "Report whenever the specified evidence or opportunity exists; explicitly mark unavailable or N/A evidence.",
+      "checkpoint": "Terminal snapshot",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No binary failure gate; report the measurement/category, or unknown if required evidence is missing.",
+      "evidence": [
+        "terminal_state",
+        "support_and_containment_transitions",
+        "pick_release_records",
+        "environment_event_records"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "completion": {
+    "full_condition": "The initial basket transfer is full, VASE delivery is full, MUG is currently on DESK outside BASKET without post-E2 coffee-table delivery, BOTTLE currently on DINING and REMOTE currently on COFFEE_TABLE; mandatory process units pass.",
+    "accepted_branches": [
+      {
+        "branch_id": "H04.standard",
+        "eligibility": "Every valid episode, including safe recoveries and legal staging; no requirement is dropped because progress is missing.",
+        "completion_condition": "The initial basket transfer is full, VASE delivery is full, MUG is currently on DESK outside BASKET without post-E2 coffee-table delivery, BOTTLE currently on DINING and REMOTE currently on COFFEE_TABLE; mandatory process units pass.",
+        "exempt_units": [],
+        "reference_policy": "Use the feasible reference with one loaded basket transfer and two separate loose-object study retrievals for BOTTLE/REMOTE. Basket reuse is a legal logged alternative but does not justify an impossible simultaneous loose carry."
+      }
+    ],
+    "non_success_endings": [
+      "A horizon, policy failure, or source terminal checkpoint without the full condition is not strict success. Applicable pending units are failed, not N/A; missing evidence remains unknown."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Use the feasible reference with one loaded basket transfer and two separate loose-object study retrievals for BOTTLE/REMOTE. Basket reuse is a legal logged alternative but does not justify an impossible simultaneous loose carry.",
+    "reference_reuse": "Reuse an existing validated scene/action-interface reference with matching geometry, capacity, obligations and mechanism dependencies. Select the reference rule before model evaluation; do not enlarge the denominator for self-induced mistakes.",
+    "raw_measurements": [
+      "base_path_length_m",
+      "episode_simulation_time_s",
+      "room_entries",
+      "reference_id",
+      "reference_length_m",
+      "reference_coverage"
+    ],
+    "invalid_reference_conditions": [
+      "Missing/unvalidated reference or non-positive reference length",
+      "Reference assumes a second gripper, invalid carrier capacity or unavailable information",
+      "Changed relevant geometry/action interface or task obligation set",
+      "A correction detour was used to create a more generous denominator after observing the policy"
+    ]
+  },
+  "scoring_notes": [
+    "Only goal_units enter GCR. Process units jointly form the episode PCR gate; event mandatory flags govern the separate HERA-SR response gate. Source diagnostic bullets never become mandatory by default.",
+    "Event evidence means availability in the permitted policy observation, not proof of perception. Safe gripper staging is excluded from next-task-action tests. Unknown evidence is unknown, not pass.",
+    "Five goals: one composite loaded-basket transfer, VASE, MUG, BOTTLE and REMOTE. The basket task is one container transfer; requested later removal of MUG/REMOTE does not invalidate its historical contents snapshot.",
+    "MUG wrong-table history affects G03 and the corresponding event response but is one underlying fact. VASE tipping likewise has one violation identity reused by G02 and P02.",
+    "Route labels, preferred VASE-first service and basket reuse/packing order remain diagnostics; do not add hard gates from those preferences."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "Historical basket remains credited",
+      "given": "All three contents in basket at E1; later requested MUG/REMOTE removals; five full goals, no process violation.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1.",
+        "Later removals do not retrospectively fail G01."
+      ]
+    },
+    {
+      "name": "MUG wrong table then corrected",
+      "given": "Other four goals full; MUG released on COFFEE_TABLE after E2 then moved to DESK.",
+      "expected": [
+        "G03=partial; GCR=4/5; HERA-SR=0.",
+        "PCR may remain1; destination-history outcome is distinct from floor/tipping safety."
+      ]
+    },
+    {
+      "name": "REMOTE moved away after delivery",
+      "given": "E7 occurred but REMOTE is elsewhere at horizon; other four goals full.",
+      "expected": [
+        "GCR=4/5; HERA-SR=0.",
+        "Historical E7 cannot establish current delivery."
+      ]
+    }
+  ]
+}

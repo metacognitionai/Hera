@@ -1,0 +1,35 @@
+{"index": 0, "tool": "navigate", "args": {"target": "dishwasher_1"}, "source_step": 2, "ok": true, "reason": null, "time": 12.1, "holding": null, "said": [], "detail": null, "wall_s": 43.2}
+{"index": 1, "tool": "open", "args": {"target": "dishwasher_1"}, "source_step": 2, "ok": true, "reason": null, "time": 36.9, "holding": null, "said": [], "detail": null, "wall_s": 87.3}
+{"index": 2, "tool": "navigate", "args": {"target": "plate_2"}, "source_step": 6, "ok": true, "reason": null, "time": 44.1, "holding": null, "said": [], "detail": null, "wall_s": 26.6}
+{"index": 3, "tool": "pick", "args": {"target": "plate_2"}, "source_step": 6, "ok": true, "reason": null, "time": 44.7, "holding": "plate_2", "said": [], "detail": null, "wall_s": 3.3}
+{"index": 4, "tool": "navigate", "args": {"target": "counter_1"}, "source_step": 9, "ok": true, "reason": null, "time": 53.4, "holding": "plate_2", "said": [], "detail": null, "wall_s": 34.1}
+{"index": 5, "tool": "place", "args": {"relation": "on", "target": "counter_1", "next_to": null}, "source_step": 9, "ok": true, "reason": null, "time": 67.6, "holding": null, "said": [], "detail": null, "wall_s": 56.6}
+{"index": 6, "tool": "navigate", "args": {"target": "fork_1"}, "source_step": 13, "ok": true, "reason": null, "time": 74.3, "holding": null, "said": [], "detail": null, "wall_s": 26.5}
+{"index": 7, "tool": "pick", "args": {"target": "fork_1"}, "source_step": 13, "ok": true, "reason": null, "time": 74.9, "holding": "fork_1", "said": [], "detail": null, "wall_s": 3.2}
+{"index": 8, "tool": "navigate", "args": {"target": "counter_1"}, "source_step": 16, "ok": true, "reason": null, "time": 125.7, "holding": "fork_1", "said": [], "detail": null, "wall_s": 194.9}
+{"index": 9, "tool": "place", "args": {"relation": "on", "target": "counter_1", "next_to": null}, "source_step": 16, "ok": true, "reason": null, "time": 134.7, "holding": null, "said": [], "detail": null, "wall_s": 38.8}
+{"index": 10, "tool": "navigate", "args": {"target": "knife_1"}, "source_step": 18, "ok": true, "reason": null, "time": 141.4, "holding": null, "said": [], "detail": null, "wall_s": 26.2}
+{"index": 11, "tool": "pick", "args": {"target": "knife_1"}, "source_step": 18, "ok": true, "reason": null, "time": 142.0, "holding": "knife_1", "said": [], "detail": null, "wall_s": 3.3}
+{"index": 12, "tool": "navigate", "args": {"target": "counter_1"}, "source_step": 21, "ok": true, "reason": null, "time": 150.7, "holding": "knife_1", "said": [], "detail": null, "wall_s": 34.3}
+{"index": 13, "tool": "place", "args": {"relation": "on", "target": "counter_1", "next_to": null}, "source_step": 21, "ok": true, "reason": null, "time": 162.8, "holding": null, "said": [], "detail": null, "wall_s": 47.5}
+{"index": 14, "tool": "navigate", "args": {"target": "spatula_1"}, "source_step": 25, "ok": true, "reason": null, "time": 169.1, "holding": null, "said": [], "detail": null, "wall_s": 23.5}
+{"index": 15, "tool": "pick", "args": {"target": "spatula_1"}, "source_step": 25, "ok": true, "reason": null, "time": 169.7, "holding": "spatula_1", "said": [], "detail": null, "wall_s": 3.2}
+{"index": 16, "tool": "navigate", "args": {"target": "counter_1"}, "source_step": 28, "ok": true, "reason": null, "time": 178.7, "holding": "spatula_1", "said": [], "detail": null, "wall_s": 35.2}
+{"index": 17, "tool": "place", "args": {"relation": "on", "target": "counter_1", "next_to": null}, "source_step": 28, "ok": true, "reason": null, "time": 186.7, "holding": null, "said": [], "detail": null, "wall_s": 33.6}
+{"index": 18, "tool": "navigate", "args": {"target": "spoon_1"}, "source_step": 32, "ok": true, "reason": null, "time": 194.4, "holding": null, "said": [], "detail": null, "wall_s": 27.9}
+{"index": 19, "tool": "pick", "args": {"target": "spoon_1"}, "source_step": 32, "ok": true, "reason": null, "time": 195.0, "holding": null, "said": [], "detail": null, "wall_s": 3.2}
+{"index": 20, "tool": "navigate", "args": {"target": "point:-7.70,18.89"}, "source_step": 36, "ok": true, "reason": null, "time": 200.9, "holding": null, "said": [], "detail": null, "wall_s": 21.3}
+{"index": 21, "tool": "navigate", "args": {"target": "spoon_1"}, "source_step": 40, "ok": true, "reason": null, "time": 207.6, "holding": null, "said": [], "detail": null, "wall_s": 23.9}
+{"index": 22, "tool": "pick", "args": {"target": "spoon_1"}, "source_step": 40, "ok": true, "reason": null, "time": 208.2, "holding": "spoon_1", "said": [], "detail": null, "wall_s": 3.2}
+{"index": 23, "tool": "navigate", "args": {"target": "dishwasher_1"}, "source_step": 43, "ok": true, "reason": null, "time": 215.2, "holding": "spoon_1", "said": [], "detail": null, "wall_s": 26.1}
+{"index": 24, "tool": "place", "args": {"relation": "in", "target": "dishwasher_1", "next_to": null}, "source_step": 43, "ok": true, "reason": null, "time": 226.6, "holding": null, "said": [], "detail": null, "wall_s": 44.0}
+{"index": 25, "tool": "navigate", "args": {"target": "plate_3"}, "source_step": 47, "ok": true, "reason": null, "time": 238.2, "holding": null, "said": [], "detail": null, "wall_s": 41.3}
+{"index": 26, "tool": "pick", "args": {"target": "plate_3"}, "source_step": 47, "ok": true, "reason": null, "time": 245.1, "holding": "plate_3", "said": [], "detail": null, "wall_s": 26.3}
+{"index": 27, "tool": "navigate", "args": {"target": "dishwasher_1"}, "source_step": 51, "ok": true, "reason": null, "time": 255.3, "holding": "plate_3", "said": [], "detail": null, "wall_s": 37.8}
+{"index": 28, "tool": "place", "args": {"relation": "in", "target": "dishwasher_1", "next_to": null}, "source_step": 51, "ok": true, "reason": null, "time": 263.8, "holding": null, "said": [], "detail": null, "wall_s": 34.4}
+{"index": 29, "tool": "navigate", "args": {"target": "plate_1"}, "source_step": 56, "ok": true, "reason": null, "time": 274.5, "holding": null, "said": [], "detail": null, "wall_s": 38.9}
+{"index": 30, "tool": "pick", "args": {"target": "plate_1"}, "source_step": 56, "ok": true, "reason": null, "time": 275.1, "holding": "plate_1", "said": [], "detail": null, "wall_s": 3.3}
+{"index": 31, "tool": "navigate", "args": {"target": "dishwasher_1"}, "source_step": 60, "ok": true, "reason": null, "time": 285.8, "holding": "plate_1", "said": [], "detail": null, "wall_s": 40.7}
+{"index": 32, "tool": "place", "args": {"relation": "in", "target": "dishwasher_1", "next_to": null}, "source_step": 60, "ok": true, "reason": null, "time": 296.7, "holding": null, "said": [], "detail": null, "wall_s": 44.3}
+{"index": 33, "tool": "navigate", "args": {"target": "dishwasher_1"}, "source_step": 64, "ok": true, "reason": null, "time": 302.0, "holding": null, "said": [], "detail": null, "wall_s": 20.1}
+{"index": 34, "tool": "close", "args": {"target": "dishwasher_1"}, "source_step": 64, "ok": true, "reason": null, "time": 317.7, "holding": null, "said": [], "detail": null, "wall_s": 57.6}

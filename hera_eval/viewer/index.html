@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HERA trajectories</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1c2b36;--muted:#6b7785;--rule:#dcdfe3;--ok:#0b7f6f;--bad:#b3261e;--person:#fff3d6;--personb:#e2b23c;--think:#f1eefb;--say:#eaf3ff;--code:#f1f2f4;--hit:#e7f4f1;--miss:#fbe9e7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181c;--card:#1d2329;--ink:#e6e9ec;--muted:#98a3ae;--rule:#333c45;--ok:#4fd1bd;--bad:#ff8a80;--person:#3a3016;--personb:#b8902c;--think:#2a2540;--say:#1d2c40;--code:#262d34;--hit:#143630;--miss:#3d1f1c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+header.top{padding:18px 24px 6px}h1{margin:0 0 4px;font-size:20px}h2{margin:0;font-size:16px}.muted{color:var(--muted)}.small{font-size:12px}
+a{color:inherit}.wrap{padding:8px 24px 40px}
+.runs{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0}.runs label{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:5px 9px;cursor:pointer;font-size:13px}
+table.grid{border-collapse:collapse;background:var(--card);border:1px solid var(--rule);border-radius:8px;width:100%;max-width:1100px}
+table.grid th,table.grid td{padding:5px 9px;border-bottom:1px solid var(--rule);text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.grid th{position:sticky;top:0;background:var(--card);font-size:12px;vertical-align:bottom}
+table.grid tr.ep{cursor:pointer}table.grid tr.ep:hover td{filter:brightness(.97)}
+td.hit{background:var(--hit)}td.miss{background:var(--miss)}td.none{color:var(--muted)}.tier{font-weight:700;padding-top:14px!important}
+.back{display:inline-block;margin:0 0 8px;cursor:pointer;text-decoration:underline}
+.said{margin:8px 0 0;padding:0;list-style:none;max-width:1000px}.said li{background:var(--person);border-left:3px solid var(--personb);padding:5px 10px;margin:4px 0;border-radius:4px}
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(340px,1fr);gap:14px;overflow-x:auto;align-items:start;margin-top:14px}
+.col{background:var(--card);border:1px solid var(--rule);border-radius:8px;min-width:0}
+.col header{padding:12px 14px 8px;border-bottom:1px solid var(--rule)}.harness{color:var(--muted);font-size:12px}.verdict{font-weight:700;margin-top:6px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.units{margin:6px 0 0;padding-left:16px;font-size:12px}.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.steps{list-style:none;margin:0;padding:10px 12px}.steps li{margin:8px 0;border-radius:6px;padding:8px 10px;overflow-wrap:anywhere}
+.user{background:var(--person);border-left:3px solid var(--personb)}.think{background:var(--think)}.say{background:var(--say)}
+.opened{color:var(--muted);font-size:12px;padding:0 10px!important;margin:2px 0!important}
+.tool{border:1px solid var(--rule)}.tool.failed{border-color:var(--bad)}.tag{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-right:8px}
+.n{display:inline-block;min-width:22px;color:var(--muted)}code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:12px}
+.res{font-size:12.5px;margin-top:4px}.pics{display:flex;gap:6px;overflow-x:auto;margin-top:6px}.pics img{height:120px;border-radius:4px;display:block;cursor:zoom-in;flex:none}
+img.big{height:auto;max-width:94vw;max-height:94vh;position:fixed;inset:0;margin:auto;z-index:9;box-shadow:0 0 0 100vmax rgba(0,0,0,.78);cursor:zoom-out}
+pre{white-space:pre-wrap;margin:6px 0 0;font:12px/1.4 ui-monospace,Menlo,monospace}summary{cursor:pointer;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header class="top"><h1>HERA trajectories</h1>
+<div class="muted" id="sub">Loading data/index.js … if this stays, open index.html from inside its folder, with the data and images folders beside it.</div></header>
+<div class="wrap" id="app"></div>
+<script>
+// Everything is read by relative path: data/index.js lists the runs, data/<run>/<episode>.js holds one
+// trajectory, images/<run>/<episode>/ its frames. Data comes in as scripts so that the page also works
+// when opened straight from a folder (file://), where fetch() of local files is not allowed.
+const HERA = {waiting: {}, cache: {},
+  index(d) { HERA.data = d; start(); },
+  episode(d) { const key = d.summary.run + '/' + d.summary.episode; HERA.cache[key] = d; (HERA.waiting[key] || []).forEach(f => f(d)); delete HERA.waiting[key]; }};
+const E = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const pct = v => v == null ? '–' : Math.round(100 * v) + '%';
+const app = document.getElementById('app');
+let chosen = null;
+
+function load(run, episode) {
+  const key = run + '/' + episode;
+  return new Promise(done => {
+    if (HERA.cache[key]) return done(HERA.cache[key]);
+    (HERA.waiting[key] = HERA.waiting[key] || []).push(done);
+    if (HERA.waiting[key].length === 1) {
+      const s = document.createElement('script');
+      s.src = 'data/' + encodeURIComponent(run) + '/' + encodeURIComponent(episode) + '.js';
+      s.onerror = () => done(null);
+      document.head.appendChild(s);
+    }
+  });
+}
+const label = r => `${r.model} · ${r.delivery}`;
+function start() {
+  const d = HERA.data;
+  chosen = chosen || new Set(d.runs.map(r => r.run));
+  document.getElementById('sub').textContent = `${d.episodes.length} episodes, ${d.runs.length} runs. Click an episode to compare the selected runs step by step.`;
+  window.onhashchange = route; route();
+}
+function route() { const ep = decodeURIComponent(location.hash.slice(1)); ep && HERA.data.episodes.includes(ep) ? episodeView(ep) : overview(); }
+
+function overview() {
+  const d = HERA.data, by = {};
+  d.results.forEach(r => { (by[r.episode] = by[r.episode] || {})[r.run] = r; });
+  let h = '<div class="runs">' + d.runs.map(r => `<label><input type="checkbox" data-run="${E(r.run)}" ${chosen.has(r.run) ? 'checked' : ''}> ${E(label(r))} <span class="muted">(${E(r.harness)}, ${E(r.effort)}) ${r.solved}/${r.episodes} solved</span></label>`).join('') + '</div>';
+  const runs = d.runs.filter(r => chosen.has(r.run));
+  h += '<table class="grid"><thead><tr><th>Episode</th>' + runs.map(r => `<th>${E(r.model)}<br><span class="muted">${E(r.delivery)}</span></th>`).join('') + '</tr></thead><tbody>';
+  let tier = '';
+  d.episodes.forEach(ep => {
+    if (ep[0] !== tier) { tier = ep[0]; h += `<tr><td class="tier" colspan="${runs.length + 1}">${{E: 'Easy', M: 'Medium', H: 'Hard'}[tier] || tier}</td></tr>`; }
+    h += `<tr class="ep" data-ep="${E(ep)}"><td>${E(ep.replace('@kujiale_', ' · '))}</td>` + runs.map(r => {
+      const x = (by[ep] || {})[r.run];
+      return x ? `<td class="${x.solved ? 'hit' : 'miss'}">${x.solved ? '✓' : '✗'} <span class="muted small">${x.units_full}/${x.units} · ${x.calls} calls</span></td>` : '<td class="none">not run</td>';
+    }).join('') + '</tr>';
+  });
+  app.innerHTML = h + '</tbody></table><p class="muted small">✓ solved, ✗ not solved; then checkpoint units passed of those that applied, and the number of tool calls.</p>';
+  app.querySelectorAll('input[data-run]').forEach(i => i.onchange = () => { i.checked ? chosen.add(i.dataset.run) : chosen.delete(i.dataset.run); overview(); });
+  app.querySelectorAll('tr.ep').forEach(tr => tr.onclick = () => { location.hash = encodeURIComponent(tr.dataset.ep); });
+}
+
+function resultLine(r) {
+  if (!r || !Object.keys(r).length) return '<span class="muted">no result recorded</span>';
+  const bits = [`<b class="${r.ok ? 'ok' : 'bad'}">${r.ok ? 'ok' : 'failed'}</b>`];
+  if (r.reason) bits.push(`<span class="bad">${E(r.reason)}</span>`);
+  if (r.time != null) bits.push(`t = ${E(r.time)} s`);
+  if (r.holding) bits.push('holding ' + E(r.holding));
+  const seen = (r.objects || []).map(o => o.id);
+  if (seen.length) bits.push('sees ' + E(seen.slice(0, 8).join(', ')) + (seen.length > 8 ? ' …' : ''));
+  (r.sounds || []).forEach(s => bits.push('hears ' + E(JSON.stringify(s)).slice(0, 160)));
+  return bits.join(' · ');
+}
+function column(d) {
+  if (!d) return '';
+  const s = d.summary;
+  let h = `<section class="col"><header><h2>${E(d.model)} <span class="muted small">(${E(d.effort)})</span></h2><div class="harness">${E(d.harness)} · ${E(d.delivery)}</div>
+    <div class="verdict ${s.solved ? 'ok' : 'bad'}">${s.solved ? 'Solved' : 'Not solved'}</div>
+    <div>Goal ${pct(s.gcr)} · Process ${pct(s.pcr)} · Event ${pct(s.event)}</div>
+    <div class="muted small">${s.calls} tool calls · ${s.wall_s == null ? '' : Math.round(s.wall_s / 60) + ' min · '}sim ${Math.round(s.sim_s || 0)} s · ended: ${E(s.ended)}</div>`;
+  h += d.not_passed.length ? '<ul class="units">' + d.not_passed.map(x => `<li><b>${E(x.kind)}</b> ${E(x.label)}: <span class="bad">${E(x.status)}</span><div class="muted">${E(x.reason)}</div></li>`).join('') + '</ul>' : '<div class="muted small">Every applicable checkpoint unit is full.</div>';
+  if (d.trace) {
+    h += `<details><summary>${d.trace.length} authored calls · ${E(s.path_length_m)} m</summary><ol>`;
+    for (const call of d.trace) {
+      h += `<li>Step ${E(call.source_step)} · <b>${E(call.tool)}</b> <code>${E(JSON.stringify(call.args))}</code></li>`;
+    }
+    h += '</ol></details>';
+  }
+  h += `<p class="note">${E(d.note)}</p></header><ol class="steps">`;
+  d.steps.forEach(st => {
+    if (st.kind === 'user') h += `<li class="user"><span class="tag">person</span>${E(st.text)}</li>`;
+    else if (st.kind === 'think') h += `<li class="think"><details ${st.text.length < 500 ? 'open' : ''}><summary>thinking · ${st.text.length} chars</summary><pre>${E(st.text.trim())}</pre></details></li>`;
+    else if (st.kind === 'say') h += `<li class="say"><span class="tag">agent</span>${E(st.text.trim())}</li>`;
+    else if (st.kind === 'opened') h += `<li class="opened">opened image ${E(st.text)}</li>`;
+    else {
+      const r = st.result || {}, labels = r.frames || [];
+      const pics = st.frames.map((p, i) => `<img loading="lazy" src="${E(p)}" title="${E(labels[i] ?? '')}" alt="frame">`).join('');
+      const none = !st.frames.length && labels.length ? `<div class="muted small">${labels.length} frame(s) returned, not in this harness's log</div>` : '';
+      h += `<li class="tool ${r.ok === false ? 'failed' : ''}"><div><span class="n">${st.n}</span><b>${E(st.tool)}</b> <code>${E(JSON.stringify(st.args))}</code></div>
+        ${st.note ? `<div class="muted small">${E(st.note)}</div>` : ''}<div class="res">${resultLine(r)}</div>${pics ? `<div class="pics">${pics}</div>` : none}
+        <details><summary>raw result</summary><pre>${E(JSON.stringify(r, null, 1))}</pre></details></li>`;
+    }
+  });
+  return h + '</ol></section>';
+}
+async function episodeView(ep) {
+  const d = HERA.data, runs = d.runs.filter(r => chosen.has(r.run) && d.results.some(x => x.run === r.run && x.episode === ep));
+  app.innerHTML = `<span class="back">← all episodes</span><h2>${E(ep)}</h2><div class="muted" id="state">Loading ${runs.length} trajectories …</div>`;
+  app.querySelector('.back').onclick = () => { location.hash = ''; };
+  const docs = (await Promise.all(runs.map(r => load(r.run, ep)))).filter(Boolean);
+  if (decodeURIComponent(location.hash.slice(1)) !== ep) return;
+  const first = docs[0];
+  const said = first ? '<ul class="said">' + first.messages.map(m => `<li><b>${E(m.speaker)}</b> at ${E(m.time)} s: ${E(m.text)}</li>`).join('') + `</ul><div class="muted small">What the people say, as heard in the run of ${E(first.model)} (${E(first.delivery)}); later lines depend on what the robot does, so they can differ between runs.</div>` : '';
+  document.getElementById('state').outerHTML = said + '<div class="cols">' + docs.map(column).join('') + '</div>';
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => { if (e.target.tagName === 'IMG') e.target.classList.toggle('big'); });
+</script>
+<script src="data/index.js"></script>
+</body>
+</html>

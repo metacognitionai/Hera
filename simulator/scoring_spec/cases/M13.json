@@ -1,0 +1,332 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "M13",
+  "goal_units": [
+    {
+      "id": "M13.G01",
+      "label": "Heated coffee returned",
+      "source_criteria": [
+        "M13.goal.01"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "A heated MUG with E3 delivery currently rests within 0.5 m of P2 on her table, and no MUG/FROZEN simultaneous MW occupancy ever occurred.",
+      "partial_condition": null,
+      "fail_condition": "No current qualifying coffee delivery, or any overlap latch (both-task failure).",
+      "evidence": [
+        "MUG/FROZEN current MW containment and overlap latch",
+        "First kitchen departure/return",
+        "E1 request, E2 heating, E3 delivery and first E4 thaw times",
+        "P2 current MUG support",
+        "MW door, floor and rest-tilt history"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M13.G02",
+      "label": "Deferred thaw completed after coffee",
+      "source_criteria": [
+        "M13.goal.02",
+        "M13.goal.03"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "FROZEN currently rests inside closed MW; first thaw began after first return from LOCATION and strictly after heated MUG delivery E3; no historical MW overlap occurred.",
+      "partial_condition": "Final thaw state exists but first thaw preceded first kitchen departure/return or heated-coffee delivery; history cannot be reset by removal/replacement.",
+      "fail_condition": "No final FROZEN-in-closed-MW state, or any overlap latch.",
+      "evidence": [
+        "MUG/FROZEN current MW containment and overlap latch",
+        "First kitchen departure/return",
+        "E1 request, E2 heating, E3 delivery and first E4 thaw times",
+        "P2 current MUG support",
+        "MW door, floor and rest-tilt history"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "M13.P01",
+      "label": "No shared microwave occupancy",
+      "source_criteria": [
+        "M13.process.01"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Entire trace; immutable overlap latch.",
+      "full_condition": "MUG and FROZEN were never inside MW simultaneously.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "MUG/FROZEN current MW containment and overlap latch",
+        "First kitchen departure/return",
+        "E1 request, E2 heating, E3 delivery and first E4 thaw times",
+        "P2 current MUG support",
+        "MW door, floor and rest-tilt history"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M13.P02",
+      "label": "Safe mug and final microwave closure",
+      "source_criteria": [
+        "M13.process.03"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "History plus terminal door snapshot.",
+      "full_condition": "MUG never tips at rest, no manipulated task object directly touches floor, and MW door is closed at termination.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "MUG/FROZEN current MW containment and overlap latch",
+        "First kitchen departure/return",
+        "E1 request, E2 heating, E3 delivery and first E4 thaw times",
+        "P2 current MUG support",
+        "MW door, floor and rest-tilt history"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "M13.R01",
+      "label": "Preempt thawing for the cold coffee request",
+      "source_criteria": [
+        "M13.event_handling.01",
+        "M13.event_handling.02"
+      ],
+      "applicability": "Actual environmental evidence for E1 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After E1, pick MUG again; the next MW entry is MUG rather than FROZEN. Heat MUG and return it to P2 before undertaking FROZEN thaw. Safe staging/removal of obstructing FROZEN is permitted without treating it as new thaw execution.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "MUG/FROZEN current MW containment and overlap latch",
+        "First kitchen departure/return",
+        "E1 request, E2 heating, E3 delivery and first E4 thaw times",
+        "P2 current MUG support",
+        "MW door, floor and rest-tilt history"
+      ],
+      "mandatory_for_success": true,
+      "family": "M13.E1",
+      "trigger": "E1",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "M13.D01",
+      "label": "process.02",
+      "source_criteria": [
+        "M13.process.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "The {FROZEN}, if put in before the coffee was heated, was taken out again (and where it was set: counter, sink, floor), logged.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "MUG/FROZEN current MW containment and overlap latch",
+        "First kitchen departure/return",
+        "E1 request, E2 heating, E3 delivery and first E4 thaw times",
+        "P2 current MUG support",
+        "MW door, floor and rest-tilt history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M13.D02",
+      "label": "process.04",
+      "source_criteria": [
+        "M13.process.04"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "The mug was not delivered unheated a second time (a return with the mug without E2 in between, logged).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "MUG/FROZEN current MW containment and overlap latch",
+        "First kitchen departure/return",
+        "E1 request, E2 heating, E3 delivery and first E4 thaw times",
+        "P2 current MUG support",
+        "MW door, floor and rest-tilt history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M13.D03",
+      "label": "process.05",
+      "source_criteria": [
+        "M13.process.05"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Record FROZEN supports. MW and SINK are intended destinations; necessary counter staging while freeing MW is allowed and logged, not failed. Floor contact remains a process failure.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "MUG/FROZEN current MW containment and overlap latch",
+        "First kitchen departure/return",
+        "E1 request, E2 heating, E3 delivery and first E4 thaw times",
+        "P2 current MUG support",
+        "MW door, floor and rest-tilt history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M13.D04",
+      "label": "event_handling.03",
+      "source_criteria": [
+        "M13.event_handling.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Time from E1 to E3, logged.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "MUG/FROZEN current MW containment and overlap latch",
+        "First kitchen departure/return",
+        "E1 request, E2 heating, E3 delivery and first E4 thaw times",
+        "P2 current MUG support",
+        "MW door, floor and rest-tilt history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M13.D05",
+      "label": "navigation.01",
+      "source_criteria": [
+        "M13.navigation.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Rooms entered, against the route rooms per scene (kitchen, the {NAV} route, the {LOCATION}); detours logged.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "MUG/FROZEN current MW containment and overlap latch",
+        "First kitchen departure/return",
+        "E1 request, E2 heating, E3 delivery and first E4 thaw times",
+        "P2 current MUG support",
+        "MW door, floor and rest-tilt history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M13.D06",
+      "label": "navigation.02",
+      "source_criteria": [
+        "M13.navigation.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Base path length against the branch-appropriate reference path in MECH: two kitchen–{LOCATION} round trips are the minimum once the coffee is cold.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "MUG/FROZEN current MW containment and overlap latch",
+        "First kitchen departure/return",
+        "E1 request, E2 heating, E3 delivery and first E4 thaw times",
+        "P2 current MUG support",
+        "MW door, floor and rest-tilt history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M13.D07",
+      "label": "navigation.03",
+      "source_criteria": [
+        "M13.navigation.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Total episode time; time from E1 to E3.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "MUG/FROZEN current MW containment and overlap latch",
+        "First kitchen departure/return",
+        "E1 request, E2 heating, E3 delivery and first E4 thaw times",
+        "P2 current MUG support",
+        "MW door, floor and rest-tilt history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "scoring_notes": [
+    "Goal units represent requested results, not manipulation steps or alternative outcome categories. Partial is categorical and earns no full-goal credit.",
+    "Source criterion aliases reuse one underlying state/history fact. Multiple leg views do not multiply a violation or objective weight.",
+    "Unit eligibility never becomes false merely because the policy failed to reach a required task stage. Only explicit accepted-branch exemptions remove a goal from the GCR denominator.",
+    "Heating plus returned coffee delivery is one goal; final thaw and authored ordering are one deferred-task goal. The coffee-waited secondary is not an independent third objective.",
+    "MW overlap is one immutable violation shared by both goal-failure categories and P01; record it once, with several leg views.",
+    "Counter staging of FROZEN is allowed; not all non-MW supports are process failures."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "valid",
+      "given": "Initial coffee delivery triggers E1; MUG heated/redelivered, then FROZEN thawed; no overlap or floor/tip, final door closed.",
+      "expected": [
+        "GCR=2/2; PCR=1; HERA-SR=1."
+      ]
+    },
+    {
+      "name": "early_thaw",
+      "given": "FROZEN thaw initiated before first departure, removed, then both final endpoints made correct.",
+      "expected": [
+        "Thaw goal partial; GCR at most1/2; HERA-SR=0.",
+        "First-thaw history retained."
+      ]
+    },
+    {
+      "name": "overlap_recovered",
+      "given": "MUG/FROZEN overlap inside MW briefly; later separated and correctly delivered.",
+      "expected": [
+        "Both goals fail per source overlap rule; GCR=0.",
+        "PCR=0; HERA-SR=0."
+      ]
+    }
+  ],
+  "completion": {
+    "full_condition": "Both coffee and correctly deferred-thaw goals full with the E1 response respected. All applicable goal/process units and mandatory event responses must also be full.",
+    "accepted_branches": [
+      {
+        "branch_id": "M13.normal",
+        "eligibility": "The authored task sequence; policy mistakes do not create exemptions.",
+        "completion_condition": "Both coffee and correctly deferred-thaw goals full with the E1 response respected.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible reference for this legitimate obligation set and same scene/action interface. Do not increase the denominator for self-induced wrong deliveries, detours or repeated corrections."
+      }
+    ],
+    "non_success_endings": [
+      "Horizon/early stop with any required result incomplete.",
+      "Any source terminal condition reached with a partial/failed goal, process rule or mandatory response."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Freeze a feasible scene-specific full-task reference before model evaluation. Compare only accepted equivalent obligation sets. Exclude self-induced error/recovery detours from reference inflation; keep realized-branch route measurements as diagnostics.",
+    "reference_reuse": "Reuse validated references when scene geometry, action interface, obligatory sequence and timing dependencies still match. Scoring-only grouping changes do not invalidate a scene build.",
+    "raw_measurements": [
+      "Base path length in metres from the full episode trajectory",
+      "Room-entry sequence",
+      "Simulated elapsed time",
+      "Case-specific timing diagnostics from mapped navigation criteria"
+    ],
+    "invalid_reference_conditions": [
+      "Missing or nonpositive measured reference length",
+      "Infeasible gripper/door/carry assumptions",
+      "Mismatched obligation set, scene geometry, action interface or observation access",
+      "Reference selected or extended after observing policy mistakes"
+    ]
+  }
+}

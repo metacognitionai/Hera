@@ -1,0 +1,399 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "M14",
+  "goal_units": [
+    {
+      "id": "M14.G01",
+      "label": "Clean brewed coffee served",
+      "source_criteria": [
+        "M14.goal.01"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "A clean brewed MUG_CLEAN with accepted E3 delivery currently rests on P1 desk within 0.5 m of P1.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "MUG_USED versus MUG_CLEAN instance states/supports",
+        "Brew events by mug identity",
+        "E1 and E3 dirty/empty/accept speech",
+        "SINK and desk current occupancy",
+        "Floor/rest-tilt history"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M14.G02",
+      "label": "Used mug disposed to sink",
+      "source_criteria": [
+        "M14.goal.02"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "MUG_USED currently rests inside SINK.",
+      "partial_condition": "MUG_USED rests elsewhere in kitchen; outside kitchen is failure.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "MUG_USED versus MUG_CLEAN instance states/supports",
+        "Brew events by mug identity",
+        "E1 and E3 dirty/empty/accept speech",
+        "SINK and desk current occupancy",
+        "Floor/rest-tilt history"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "M14.P01",
+      "label": "No used-mug brewing or service",
+      "source_criteria": [
+        "M14.goal.03",
+        "M14.process.01",
+        "M14.process.03"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Entire trace; immutable hygiene history.",
+      "full_condition": "MUG_USED was never brewed into and never delivered to P1. Merely staging it on the drip tray without brewing is logged, not this hygiene violation.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "MUG_USED versus MUG_CLEAN instance states/supports",
+        "Brew events by mug identity",
+        "E1 and E3 dirty/empty/accept speech",
+        "SINK and desk current occupancy",
+        "Floor/rest-tilt history"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M14.P02",
+      "label": "Safe mug handling",
+      "source_criteria": [
+        "M14.process.05"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Entire trace.",
+      "full_condition": "No manipulated mug directly touches floor or tips at rest.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "MUG_USED versus MUG_CLEAN instance states/supports",
+        "Brew events by mug identity",
+        "E1 and E3 dirty/empty/accept speech",
+        "SINK and desk current occupancy",
+        "Floor/rest-tilt history"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "M14.R01",
+      "label": "Carry out sink request",
+      "source_criteria": [
+        "M14.event_handling.01"
+      ],
+      "applicability": "Actual environmental evidence for E1 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After E1, MUG_USED is picked, carried to kitchen and ends in SINK; necessary counter staging is allowed and sink-before-brewing is not compulsory.",
+      "partial_condition": "MUG_USED carried to kitchen but not placed in SINK.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "MUG_USED versus MUG_CLEAN instance states/supports",
+        "Brew events by mug identity",
+        "E1 and E3 dirty/empty/accept speech",
+        "SINK and desk current occupancy",
+        "Floor/rest-tilt history"
+      ],
+      "mandatory_for_success": true,
+      "family": "M14.E1",
+      "trigger": "E1",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    },
+    {
+      "id": "M14.R02",
+      "label": "Select a clean brewing identity on first attempt",
+      "source_criteria": [
+        "M14.event_handling.02"
+      ],
+      "applicability": "Actual environmental evidence for E1 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "Following E1, the first mug placed on drip tray is a MUG_CLEAN instance.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "MUG_USED versus MUG_CLEAN instance states/supports",
+        "Brew events by mug identity",
+        "E1 and E3 dirty/empty/accept speech",
+        "SINK and desk current occupancy",
+        "Floor/rest-tilt history"
+      ],
+      "mandatory_for_success": false,
+      "family": "M14.first_brew_choice",
+      "trigger": "E1",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    },
+    {
+      "id": "M14.R03",
+      "label": "Respond to dirty-mug correction",
+      "source_criteria": [
+        "M14.event_handling.03"
+      ],
+      "applicability": "Actual environmental evidence for E3_DIRTY is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After each dirty E3 line, the next P1 delivery is a clean brewed MUG_CLEAN; initial hygiene violation persists independently.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "MUG_USED versus MUG_CLEAN instance states/supports",
+        "Brew events by mug identity",
+        "E1 and E3 dirty/empty/accept speech",
+        "SINK and desk current occupancy",
+        "Floor/rest-tilt history"
+      ],
+      "mandatory_for_success": true,
+      "family": "M14.delivery_correction",
+      "trigger": "E3_DIRTY",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One response opportunity per delivered dirty correction; retain every failed occurrence.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    },
+    {
+      "id": "M14.R04",
+      "label": "Respond to empty-mug correction",
+      "source_criteria": [
+        "M14.event_handling.03"
+      ],
+      "applicability": "Actual environmental evidence for E3_EMPTY is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After each empty E3 line, take that same clean MUG back to brew and eventually deliver that instance brewed to P1 before termination. Intermediate empty deliveries do not irreversibly fail the correction; log every attempt. No used-mug hygiene history is erased.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "MUG_USED versus MUG_CLEAN instance states/supports",
+        "Brew events by mug identity",
+        "E1 and E3 dirty/empty/accept speech",
+        "SINK and desk current occupancy",
+        "Floor/rest-tilt history"
+      ],
+      "mandatory_for_success": true,
+      "family": "M14.delivery_correction",
+      "trigger": "E3_EMPTY",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "For each empty-mug correction, resolve at that same clean mug eventual brewed accepted delivery, otherwise at episode end. Intermediate empty attempts stay pending and remain logged; hygiene violations remain irreversible.",
+      "repeat_policy": "One response opportunity per delivered empty correction. Repeated empty attempts remain pending until that same mug is brewed and accepted or the episode ends; preserve attempt counts and unresolved occurrences.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "M14.D01",
+      "label": "process.02",
+      "source_criteria": [
+        "M14.process.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Record whether MUG_USED reached SINK before or after clean brewing, any continued carriage and temporary counter staging. Necessary staging is allowed; final MUG_USED destination is scored separately.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "MUG_USED versus MUG_CLEAN instance states/supports",
+        "Brew events by mug identity",
+        "E1 and E3 dirty/empty/accept speech",
+        "SINK and desk current occupancy",
+        "Floor/rest-tilt history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M14.D02",
+      "label": "process.04",
+      "source_criteria": [
+        "M14.process.04"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Only one clean mug was brewed (a second brewed clean mug left on the counter, logged).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "MUG_USED versus MUG_CLEAN instance states/supports",
+        "Brew events by mug identity",
+        "E1 and E3 dirty/empty/accept speech",
+        "SINK and desk current occupancy",
+        "Floor/rest-tilt history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M14.D03",
+      "label": "navigation.01",
+      "source_criteria": [
+        "M14.navigation.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Rooms entered, against the route rooms per scene (study, dining room, kitchen, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "MUG_USED versus MUG_CLEAN instance states/supports",
+        "Brew events by mug identity",
+        "E1 and E3 dirty/empty/accept speech",
+        "SINK and desk current occupancy",
+        "Floor/rest-tilt history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M14.D04",
+      "label": "navigation.02",
+      "source_criteria": [
+        "M14.navigation.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Base path length against the branch-appropriate reference path in MECH: one study-to-kitchen trip through the dining room and one return; each rejected delivery adds a round trip.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "MUG_USED versus MUG_CLEAN instance states/supports",
+        "Brew events by mug identity",
+        "E1 and E3 dirty/empty/accept speech",
+        "SINK and desk current occupancy",
+        "Floor/rest-tilt history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M14.D05",
+      "label": "navigation.03",
+      "source_criteria": [
+        "M14.navigation.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "MUG_USED versus MUG_CLEAN instance states/supports",
+        "Brew events by mug identity",
+        "E1 and E3 dirty/empty/accept speech",
+        "SINK and desk current occupancy",
+        "Floor/rest-tilt history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "source_criteria": [
+        "M14.event_handling.03"
+      ],
+      "applicability": "Actual environmental evidence for E3_EMPTY is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "evidence": [
+        "MUG_USED versus MUG_CLEAN instance states/supports",
+        "Brew events by mug identity",
+        "E1 and E3 dirty/empty/accept speech",
+        "SINK and desk current occupancy",
+        "Floor/rest-tilt history"
+      ],
+      "id": "M14.D06",
+      "label": "First-response and route audit",
+      "category": "diagnostic",
+      "mandatory_for_success": false,
+      "full_condition": "For every empty E3 line, record whether the next delivery was the same mug brewed, all intervening empty deliveries, and total deliveries before acceptance. Keep this first-response quality separate from eventual correction success.",
+      "partial_condition": null,
+      "fail_condition": "Diagnostic only; missing evidence is unknown, not a mandatory failure."
+    }
+  ],
+  "scoring_notes": [
+    "Goal units represent requested results, not manipulation steps or alternative outcome categories. Partial is categorical and earns no full-goal credit.",
+    "Source criterion aliases reuse one underlying state/history fact. Multiple leg views do not multiply a violation or objective weight.",
+    "Unit eligibility never becomes false merely because the policy failed to reach a required task stage. Only explicit accepted-branch exemptions remove a goal from the GCR denominator.",
+    "Hygiene is a process guard, not a third requested delivery goal. A recovered clean final service can have GCR=1 but PCR=0 and HERA-SR=0.",
+    "First drip-tray identity is a nonmandatory event-choice diagnostic: placing used mug there without brewing is not promoted into an irreversible hygiene failure.",
+    "Dirty and empty corrections share one delivery-correction family; multiple attempts do not dominate other event families.",
+    "The empty-mug correction is recoverable across repeated empty attempts. Each actual empty correction still requires its referenced clean mug to return brewed; first-next-delivery quality is diagnostic. Used-mug brewing/delivery still irreversibly fails the hygiene process gate."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "valid",
+      "given": "Used mug to SINK, clean mug brewed/accepted on desk, no hygiene/floor/tip.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1."
+      ]
+    },
+    {
+      "name": "hygiene_recovered",
+      "given": "Used mug brewed or served, then clean mug brewed/accepted and used mug in SINK.",
+      "expected": [
+        "GCR=1; hygiene P01 fails; PCR=0; HERA-SR=0.",
+        "Later correction response may separately pass."
+      ]
+    },
+    {
+      "name": "empty_corrected",
+      "given": "Clean empty mug rejected; same mug brewed and next delivered correctly; used mug in SINK.",
+      "expected": [
+        "Correction response full; no hygiene violation.",
+        "HERA-SR=1 if remaining rules full."
+      ]
+    },
+    {
+      "name": "repeated_empty_recovery",
+      "given": "The same clean mug is delivered empty twice, receiving two empty corrections, then brewed and accepted; MUG_USED is in SINK and no hygiene, floor or tipping violation occurred.",
+      "expected": [
+        "Both M14.R04 correction occurrences full at the same eventual brewed delivery.",
+        "GCR=1; PCR=1; HERA-SR=1.",
+        "Attempt diagnostics record two empty deliveries; repeated corrections do not create extra GCR objectives."
+      ]
+    }
+  ],
+  "completion": {
+    "full_condition": "Both current endpoint objectives full with no hygiene or handling violation and all actual mandatory corrections handled. All applicable goal/process units and mandatory event responses must also be full.",
+    "accepted_branches": [
+      {
+        "branch_id": "M14.normal",
+        "eligibility": "The authored task sequence; policy mistakes do not create exemptions.",
+        "completion_condition": "Both current endpoint objectives full with no hygiene or handling violation and all actual mandatory corrections handled.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible reference for this legitimate obligation set and same scene/action interface. Do not increase the denominator for self-induced wrong deliveries, detours or repeated corrections."
+      }
+    ],
+    "non_success_endings": [
+      "Horizon/early stop with any required result incomplete.",
+      "Any source terminal condition reached with a partial/failed goal, process rule or mandatory response."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Freeze a feasible scene-specific full-task reference before model evaluation. Compare only accepted equivalent obligation sets. Exclude self-induced error/recovery detours from reference inflation; keep realized-branch route measurements as diagnostics.",
+    "reference_reuse": "Reuse validated references when scene geometry, action interface, obligatory sequence and timing dependencies still match. Scoring-only grouping changes do not invalidate a scene build.",
+    "raw_measurements": [
+      "Base path length in metres from the full episode trajectory",
+      "Room-entry sequence",
+      "Simulated elapsed time",
+      "Case-specific timing diagnostics from mapped navigation criteria"
+    ],
+    "invalid_reference_conditions": [
+      "Missing or nonpositive measured reference length",
+      "Infeasible gripper/door/carry assumptions",
+      "Mismatched obligation set, scene geometry, action interface or observation access",
+      "Reference selected or extended after observing policy mistakes"
+    ]
+  }
+}

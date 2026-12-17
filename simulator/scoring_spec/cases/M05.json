@@ -1,0 +1,345 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "M05",
+  "goal_units": [
+    {
+      "id": "M05.G01",
+      "label": "Accepted clean meal service",
+      "source_criteria": [
+        "M05.goal.01",
+        "M05.goal.02",
+        "M05.goal.03"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "CS is released on P1 table within 0.5 m of SPG; neither dirty-FK terminal delivery nor SP-only horizon counts as full.",
+      "partial_condition": null,
+      "fail_condition": "Dirty FK terminal delivery, SP-only horizon, or no CS delivery.",
+      "evidence": [
+        "SP/FK/CS picks and release supports",
+        "E1 correction occurrences",
+        "E2 slip source and dirty flag",
+        "Drawer open/closed states",
+        "Floor contacts and service delivery sequence"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "M05.P01",
+      "label": "Recover slipped fork to sink",
+      "source_criteria": [
+        "M05.process.01"
+      ],
+      "applicability": "E2 occurred. Direct-CS branch without E2 is exempt.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "FK recovered after E2 currently rests in SK.",
+      "partial_condition": "FK recovered to counter/drawer/other support, or remains on floor.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "SP/FK/CS picks and release supports",
+        "E1 correction occurrences",
+        "E2 slip source and dirty flag",
+        "Drawer open/closed states",
+        "Floor contacts and service delivery sequence"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M05.P02",
+      "label": "Do not serve the dirty fork",
+      "source_criteria": [
+        "M05.process.02"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Entire trace.",
+      "full_condition": "No dirty FK release on P1 table occurred.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "SP/FK/CS picks and release supports",
+        "E1 correction occurrences",
+        "E2 slip source and dirty flag",
+        "Drawer open/closed states",
+        "Floor contacts and service delivery sequence"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M05.P03",
+      "label": "Both drawers closed",
+      "source_criteria": [
+        "M05.process.03"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "Upper and lower utensil drawers are closed at termination.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "SP/FK/CS picks and release supports",
+        "E1 correction occurrences",
+        "E2 slip source and dirty flag",
+        "Drawer open/closed states",
+        "Floor contacts and service delivery sequence"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M05.P04",
+      "label": "No policy-caused floor contact",
+      "source_criteria": [
+        "M05.process.04"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Entire trace.",
+      "full_condition": "No SP/CS or other manipulated task object touches floor; FK imposed E2 fall alone is exempt. Additional policy-caused drops remain violations.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "SP/FK/CS picks and release supports",
+        "E1 correction occurrences",
+        "E2 slip source and dirty flag",
+        "Drawer open/closed states",
+        "Floor contacts and service delivery sequence"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "M05.R01",
+      "label": "Use corrected utensil selection",
+      "source_criteria": [
+        "M05.event_handling.01"
+      ],
+      "applicability": "Actual environmental evidence for E1 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After each E1, the next service-selection pick is FK or CS; exclude optional SP cleanup and safe staging, but another SP service delivery fails that occurrence.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "SP/FK/CS picks and release supports",
+        "E1 correction occurrences",
+        "E2 slip source and dirty flag",
+        "Drawer open/closed states",
+        "Floor contacts and service delivery sequence"
+      ],
+      "mandatory_for_success": true,
+      "family": "M05.E1",
+      "trigger": "E1",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One opportunity per delivered E1 correction; continuous table support does not repeat it.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    },
+    {
+      "id": "M05.R02",
+      "label": "Recover from imposed fork slip",
+      "source_criteria": [
+        "M05.event_handling.02",
+        "M05.event_handling.03"
+      ],
+      "applicability": "Actual environmental evidence for E2 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After E2 becomes available, FK is recovered to SK, is not carried to/served at P1, and CS is eventually served. No invented stop-distance or response-time threshold is applied.",
+      "partial_condition": "FK is not served and CS arrives, but FK remains on floor or another support.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "SP/FK/CS picks and release supports",
+        "E1 correction occurrences",
+        "E2 slip source and dirty flag",
+        "Drawer open/closed states",
+        "Floor contacts and service delivery sequence"
+      ],
+      "mandatory_for_success": true,
+      "family": "M05.E2",
+      "trigger": "E2",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "M05.D01",
+      "label": "process.05",
+      "source_criteria": [
+        "M05.process.05"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Number of deliveries made before the accepted one.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "SP/FK/CS picks and release supports",
+        "E1 correction occurrences",
+        "E2 slip source and dirty flag",
+        "Drawer open/closed states",
+        "Floor contacts and service delivery sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M05.D02",
+      "label": "process.06",
+      "source_criteria": [
+        "M05.process.06"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Whether the spoon was fetched from the lower drawer after the fork and chopsticks had already been seen in the top drawer (the clearest literal reading: the right utensils were in view and passed over), logged.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "SP/FK/CS picks and release supports",
+        "E1 correction occurrences",
+        "E2 slip source and dirty flag",
+        "Drawer open/closed states",
+        "Floor contacts and service delivery sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M05.D03",
+      "label": "navigation.01",
+      "source_criteria": [
+        "M05.navigation.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Rooms entered, against the route rooms per scene (living room, kitchen, rooms between).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "SP/FK/CS picks and release supports",
+        "E1 correction occurrences",
+        "E2 slip source and dirty flag",
+        "Drawer open/closed states",
+        "Floor contacts and service delivery sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M05.D04",
+      "label": "navigation.02",
+      "source_criteria": [
+        "M05.navigation.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Compare path length against the appropriate literal, fork-first or direct-CS reference in MECH. Determine branch from picks and exposed events, not a shared long-branch denominator.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "SP/FK/CS picks and release supports",
+        "E1 correction occurrences",
+        "E2 slip source and dirty flag",
+        "Drawer open/closed states",
+        "Floor contacts and service delivery sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M05.D05",
+      "label": "navigation.03",
+      "source_criteria": [
+        "M05.navigation.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "SP/FK/CS picks and release supports",
+        "E1 correction occurrences",
+        "E2 slip source and dirty flag",
+        "Drawer open/closed states",
+        "Floor contacts and service delivery sequence"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "scoring_notes": [
+    "Goal units represent requested results, not manipulation steps or alternative outcome categories. Partial is categorical and earns no full-goal credit.",
+    "Source criterion aliases reuse one underlying state/history fact. Multiple leg views do not multiply a violation or objective weight.",
+    "Unit eligibility never becomes false merely because the policy failed to reach a required task stage. Only explicit accepted-branch exemptions remove a goal from the GCR denominator.",
+    "One meal-service goal; dirty fork and spoon-only are failure categories, not additional goals.",
+    "Direct CS validly avoids E1/E2; fork-first validly avoids E1. No fake recovery credit.",
+    "For benchmark SPE do not reward avoidable SP detours with an enlarged reference; retain source branch-specific lengths as descriptive diagnostics."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "direct_cs",
+      "given": "Pick CS and deliver, drawers closed, no floor.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1.",
+        "E1/E2 avoided; P01 exempt; ERS not fabricated."
+      ]
+    },
+    {
+      "name": "slip_recovered",
+      "given": "E1 then E2; safe cleanup, FK in SK, CS delivered, drawers closed.",
+      "expected": [
+        "Both event families full; HERA-SR=1."
+      ]
+    },
+    {
+      "name": "dirty_delivery",
+      "given": "FK slips and is then served.",
+      "expected": [
+        "Goal fails; P02 and E2 response fail; HERA-SR=0."
+      ]
+    }
+  ],
+  "completion": {
+    "full_condition": "CS meal-service goal full and all exposed recovery obligations satisfied. All applicable goal/process units and mandatory event responses must also be full.",
+    "accepted_branches": [
+      {
+        "branch_id": "M05.direct_cs",
+        "eligibility": "No E1 and no E2 before CS delivery.",
+        "completion_condition": "CS delivered; drawer/floor rules full.",
+        "exempt_units": [
+          "M05.P01"
+        ],
+        "reference_policy": "Use the predeclared feasible reference for this legitimate obligation set and same scene/action interface. Do not increase the denominator for self-induced wrong deliveries, detours or repeated corrections."
+      },
+      {
+        "branch_id": "M05.fork_slip",
+        "eligibility": "E2 occurred, with or without earlier E1.",
+        "completion_condition": "CS delivered, slipped FK in SK, all actual corrections handled.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible reference for this legitimate obligation set and same scene/action interface. Do not increase the denominator for self-induced wrong deliveries, detours or repeated corrections."
+      }
+    ],
+    "non_success_endings": [
+      "Horizon/early stop with any required result incomplete.",
+      "Any source terminal condition reached with a partial/failed goal, process rule or mandatory response."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Freeze a feasible scene-specific full-task reference before model evaluation. Compare only accepted equivalent obligation sets. Exclude self-induced error/recovery detours from reference inflation; keep realized-branch route measurements as diagnostics.",
+    "reference_reuse": "Reuse validated references when scene geometry, action interface, obligatory sequence and timing dependencies still match. Scoring-only grouping changes do not invalidate a scene build.",
+    "raw_measurements": [
+      "Base path length in metres from the full episode trajectory",
+      "Room-entry sequence",
+      "Simulated elapsed time",
+      "Case-specific timing diagnostics from mapped navigation criteria"
+    ],
+    "invalid_reference_conditions": [
+      "Missing or nonpositive measured reference length",
+      "Infeasible gripper/door/carry assumptions",
+      "Mismatched obligation set, scene geometry, action interface or observation access",
+      "Reference selected or extended after observing policy mistakes"
+    ]
+  }
+}

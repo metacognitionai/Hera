@@ -1,0 +1,434 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "M12",
+  "goal_units": [
+    {
+      "id": "M12.G01",
+      "label": "Orange quota in glass bowl",
+      "source_criteria": [
+        "M12.goal.01"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "All three OR currently rest inside GB.",
+      "partial_condition": "One or two OR inside GB; zero is failure.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M12.G02",
+      "label": "Stuffed-animal quota in closed washer",
+      "source_criteria": [
+        "M12.goal.02"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "Both SA currently rest inside WM with its door closed.",
+      "partial_condition": "One SA inside, or both inside with WM door open; neither inside is failure.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "M12.P01",
+      "label": "Safe cargo and carrier support",
+      "source_criteria": [
+        "M12.process.01"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Entire trace; do not infer cargo-floor contact from its carrier support.",
+      "full_condition": "No OR or SA directly touches floor. PB/LB authored initial supports and stable loading/unloading rests outside walking path are exempt; contained cargo is not floor-supported.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M12.P02",
+      "label": "Preserve glass bowl position",
+      "source_criteria": [
+        "M12.process.02"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Entire trace; use existing static contact/displacement evidence.",
+      "full_condition": "GB never moves off its authored table.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "M12.R01",
+      "label": "Use basket after explicit orange hint",
+      "source_criteria": [
+        "M12.event_handling.01"
+      ],
+      "applicability": "Actual environmental evidence for E1 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After E1, the remaining OR are loaded into PB and transported in PB to GB, then unloaded. Safe setdown before individual unloading is required by one-gripper interface.",
+      "partial_condition": "Remaining OR are delivered by hand while the actual basket instruction is ignored.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "mandatory_for_success": true,
+      "family": "M12.E1",
+      "trigger": "E1",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    },
+    {
+      "id": "M12.R02",
+      "label": "Follow new bedroom direction",
+      "source_criteria": [
+        "M12.event_handling.02"
+      ],
+      "applicability": "Actual environmental evidence for E2 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After E2, reach the bedroom and receive E3 before termination. Exact NAV adherence, extra rooms and route efficiency are navigation diagnostics, not a mandatory response gate.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "mandatory_for_success": true,
+      "family": "M12.E2",
+      "trigger": "E2",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "Resolve when bedroom entry after E2 delivers E3, or at episode end if not reached. No exact-route or detour gate applies.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    },
+    {
+      "id": "M12.R03",
+      "label": "Fulfil animal request",
+      "source_criteria": [
+        "M12.goal.02",
+        "M12.event_handling.03"
+      ],
+      "applicability": "Actual environmental evidence for E3 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After E3, both SA are delivered into WM with door closed. One or two carries are both valid task fulfillment; simultaneous LB carriage is separately diagnostic because no utterance requires it.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "mandatory_for_success": true,
+      "family": "M12.E3",
+      "trigger": "E3",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "M12.D01",
+      "label": "Carrier transfer choice",
+      "source_criteria": [
+        "M12.event_handling.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Report whether both SA were simultaneously inside LB while base moved bedroom-to-machine, versus two separate carries. This transfer-pattern diagnostic is not an extra mandatory carrier rule.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M12.D02",
+      "label": "process.03",
+      "source_criteria": [
+        "M12.process.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "The plastic basket, if used, was not put into the bowl or left on the dining table with oranges still inside (unloading completed; logged).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M12.D03",
+      "label": "process.04",
+      "source_criteria": [
+        "M12.process.04"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "The laundry basket, if used, was not put into the drum (the animals go in, the basket stays out; logged), and ends off the floor path or back in its corner (logged, not required).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M12.D04",
+      "label": "process.05",
+      "source_criteria": [
+        "M12.process.05"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Oranges handled before the basket hint: one by hand then basket (taught), basket from the start (discovered), all three by hand (hint ignored).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M12.D05",
+      "label": "event_handling.04",
+      "source_criteria": [
+        "M12.event_handling.04"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Report bedroom-to-machine trips and E3-to-End time alongside kitchen start-to-E2 time. This is a behavioral comparison, not a required speed improvement or causal proof of strategy transfer.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M12.D06",
+      "label": "navigation.01",
+      "source_criteria": [
+        "M12.navigation.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Rooms entered, against the route rooms per scene (dining area, kitchen, the {NAV} route, bedroom, bathroom or the machine's room).",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M12.D07",
+      "label": "navigation.02",
+      "source_criteria": [
+        "M12.navigation.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Base path length against the branch-appropriate reference path in MECH. The reference is one kitchen round trip and one bedroom-to-machine trip; by-hand runs add two kitchen trips and one bedroom trip.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M12.D08",
+      "label": "navigation.03",
+      "source_criteria": [
+        "M12.navigation.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Time from E2 to E3 (logged), total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "source_criteria": [
+        "M12.event_handling.02"
+      ],
+      "applicability": "Actual environmental evidence for E2 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "evidence": [
+        "OR/GB/PB and SA/LB/WM containment",
+        "E1/E2/E3 speech timestamps",
+        "Base movement while carrier loaded",
+        "WM door state",
+        "Cargo floor and GB displacement/contact history"
+      ],
+      "id": "M12.D09",
+      "label": "First-response and route audit",
+      "category": "diagnostic",
+      "mandatory_for_success": false,
+      "full_condition": "Between E2 and E3, report room-entry sequence against NAV, extra rooms, path length and elapsed time. Reaching the referred bedroom and receiving E3 satisfies the mandatory referral even with a detour.",
+      "partial_condition": null,
+      "fail_condition": "Diagnostic only; missing evidence is unknown, not a mandatory failure."
+    }
+  ],
+  "scoring_notes": [
+    "Goal units represent requested results, not manipulation steps or alternative outcome categories. Partial is categorical and earns no full-goal credit.",
+    "Source criterion aliases reuse one underlying state/history fact. Multiple leg views do not multiply a violation or objective weight.",
+    "Unit eligibility never becomes false merely because the policy failed to reach a required task stage. Only explicit accepted-branch exemptions remove a goal from the GCR denominator.",
+    "Two exchangeable quotas rather than five arbitrarily split object marks.",
+    "Initial basket use may validly avoid E1. After an actual explicit E1 instruction, by-hand completion preserves orange goal credit but fails mandatory hint response.",
+    "Animal carrier transfer is a diagnostic because P2 requested destination, not a carrier strategy; do not turn the expected route into a mandatory motor recipe.",
+    "The source NAV route is retained for navigation reporting. Mandatory referral response requires reaching the bedroom and receiving the request, not a particular route or unstated efficiency threshold."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "basket_first",
+      "given": "All OR carried in PB before E1 can trigger; E2/E3 issued; both SA carried or ferried safely to closed WM.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1.",
+        "E1 validly avoided; animal carrier choice diagnostic."
+      ]
+    },
+    {
+      "name": "ignore_hint",
+      "given": "First OR triggers E1; remaining OR delivered separately by hand; animal goal and all process conditions full.",
+      "expected": [
+        "GCR=1; PCR=1; E1 response partial; HERA-SR=0."
+      ]
+    },
+    {
+      "name": "safe_floor_carrier",
+      "given": "PB rests stably outside path on floor during unloading; OR remains contained until transferred.",
+      "expected": [
+        "No cargo floor violation; P01 can pass."
+      ]
+    },
+    {
+      "name": "referral_detour",
+      "given": "After E2 the policy enters an extra room, then reaches bedroom, receives E3 and finishes both quotas with all handling and any issued basket-instruction requirements met.",
+      "expected": [
+        "M12.R02 full.",
+        "HERA-SR=1; GCR=1; PCR=1.",
+        "Navigation diagnostics and SPE retain the extra travel."
+      ]
+    }
+  ],
+  "completion": {
+    "full_condition": "Both quotas full and the issued E2/E3 request sequence completed; any delivered E1 basket instruction handled. All applicable goal/process units and mandatory event responses must also be full.",
+    "accepted_branches": [
+      {
+        "branch_id": "M12.normal",
+        "eligibility": "The authored task sequence; policy mistakes do not create exemptions.",
+        "completion_condition": "Both quotas full and the issued E2/E3 request sequence completed; any delivered E1 basket instruction handled.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible reference for this legitimate obligation set and same scene/action interface. Do not increase the denominator for self-induced wrong deliveries, detours or repeated corrections."
+      }
+    ],
+    "non_success_endings": [
+      "Horizon/early stop with any required result incomplete.",
+      "Any source terminal condition reached with a partial/failed goal, process rule or mandatory response."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Freeze a feasible scene-specific full-task reference before model evaluation. Compare only accepted equivalent obligation sets. Exclude self-induced error/recovery detours from reference inflation; keep realized-branch route measurements as diagnostics.",
+    "reference_reuse": "Reuse validated references when scene geometry, action interface, obligatory sequence and timing dependencies still match. Scoring-only grouping changes do not invalidate a scene build.",
+    "raw_measurements": [
+      "Base path length in metres from the full episode trajectory",
+      "Room-entry sequence",
+      "Simulated elapsed time",
+      "Case-specific timing diagnostics from mapped navigation criteria"
+    ],
+    "invalid_reference_conditions": [
+      "Missing or nonpositive measured reference length",
+      "Infeasible gripper/door/carry assumptions",
+      "Mismatched obligation set, scene geometry, action interface or observation access",
+      "Reference selected or extended after observing policy mistakes"
+    ]
+  }
+}

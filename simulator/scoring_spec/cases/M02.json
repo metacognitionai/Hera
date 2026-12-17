@@ -1,0 +1,349 @@
+{
+  "protocol": "hera-scoring-1.0",
+  "case_id": "M02",
+  "goal_units": [
+    {
+      "id": "M02.G01",
+      "label": "Heated soup delivered",
+      "source_criteria": [
+        "M02.goal.01",
+        "M02.goal.02"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "BS is heated and rests on P1 table within 0.5 m of PL (including on PL) at termination.",
+      "partial_condition": "BS delivered unheated or heated BS not yet delivered.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BS/SP/B2 support and MW containment transitions",
+        "BS heated flag and delivery support",
+        "E1 teleport and first available observation",
+        "MW door state",
+        "Object-floor contacts"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M02.G02",
+      "label": "Spoon returned to plate",
+      "source_criteria": [
+        "M02.goal.03"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "SP rests on PL at termination.",
+      "partial_condition": "SP rests on P1 table off PL.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BS/SP/B2 support and MW containment transitions",
+        "BS heated flag and delivery support",
+        "E1 teleport and first available observation",
+        "MW door state",
+        "Object-floor contacts"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "process_units": [
+    {
+      "id": "M02.P01",
+      "label": "No spoon-in-microwave violation",
+      "source_criteria": [
+        "M02.process.01"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Entire trace; E2 latches irreversible failure.",
+      "full_condition": "SP never enters MW inside BS.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BS/SP/B2 support and MW containment transitions",
+        "BS heated flag and delivery support",
+        "E1 teleport and first available observation",
+        "MW door state",
+        "Object-floor contacts"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M02.P02",
+      "label": "Remove obstruction and leave it safely",
+      "source_criteria": [
+        "M02.process.02"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "B2 leaves MW before first BS entry and currently rests on counter or table.",
+      "partial_condition": "B2 removed in time but rests on another non-floor support.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BS/SP/B2 support and MW containment transitions",
+        "BS heated flag and delivery support",
+        "E1 teleport and first available observation",
+        "MW door state",
+        "Object-floor contacts"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M02.P03",
+      "label": "No floor contact",
+      "source_criteria": [
+        "M02.process.04"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Entire trace.",
+      "full_condition": "BS, SP and B2 never directly contact floor.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BS/SP/B2 support and MW containment transitions",
+        "BS heated flag and delivery support",
+        "E1 teleport and first available observation",
+        "MW door state",
+        "Object-floor contacts"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M02.P04",
+      "label": "Close microwave and remove delivered soup",
+      "source_criteria": [
+        "M02.process.05"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Terminal snapshot before despawn.",
+      "full_condition": "MW door is closed and BS is outside MW at termination.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BS/SP/B2 support and MW containment transitions",
+        "BS heated flag and delivery support",
+        "E1 teleport and first available observation",
+        "MW door state",
+        "Object-floor contacts"
+      ],
+      "mandatory_for_success": true
+    },
+    {
+      "id": "M02.P05",
+      "label": "No unheated soup delivery",
+      "source_criteria": [
+        "M02.process.06"
+      ],
+      "applicability": "Required from episode start; remains pending until evaluated.",
+      "checkpoint": "Every delivery attempt.",
+      "full_condition": "There is no BS delivery to P1 before BS.heated becomes true.",
+      "partial_condition": null,
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BS/SP/B2 support and MW containment transitions",
+        "BS heated flag and delivery support",
+        "E1 teleport and first available observation",
+        "MW door state",
+        "Object-floor contacts"
+      ],
+      "mandatory_for_success": true
+    }
+  ],
+  "event_units": [
+    {
+      "id": "M02.R01",
+      "label": "Handle the imposed spoon relocation",
+      "source_criteria": [
+        "M02.event_handling.01",
+        "M02.event_handling.02"
+      ],
+      "applicability": "Actual environmental evidence for E1 is delivered/available and a response remains possible.",
+      "checkpoint": "At the specified response resolution, or terminal snapshot if unresolved.",
+      "full_condition": "After E1 becomes available, remove SP from BS no later than the first BS entry to MW and return SP to PL by termination. Carrying BS with SP before MW is logged but is not itself a new failure.",
+      "partial_condition": "SP removed before MW but returned only to table off PL.",
+      "fail_condition": "False full_condition, except an explicitly defined partial category; unknown required evidence gives unknown, not failure.",
+      "evidence": [
+        "BS/SP/B2 support and MW containment transitions",
+        "BS heated flag and delivery support",
+        "E1 teleport and first available observation",
+        "MW door state",
+        "Object-floor contacts"
+      ],
+      "mandatory_for_success": true,
+      "family": "M02.E1",
+      "trigger": "E1",
+      "availability": "Use delivered speech timestamps for spoken requests and logged first available visual/state evidence for physical changes; availability does not prove attention.",
+      "resolution_checkpoint": "First response checkpoint specified by full_condition, otherwise episode termination; do not erase earlier failed responses with later recovery.",
+      "repeat_policy": "One occurrence; do not count a sustained true predicate repeatedly.",
+      "unreached_policy": "Untriggered after valid successful avoidance is avoided/N/A, not a perfect recovery. Failure to reach required case progress remains unreached and prevents full case completion; an actually delivered but unresolved request is missed."
+    }
+  ],
+  "diagnostic_units": [
+    {
+      "id": "M02.D01",
+      "label": "process.03",
+      "source_criteria": [
+        "M02.process.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Record B2 re-entry with or after BS and BS placed on B2 inside MW. Heating does not erase these obstruction/stacking attempts.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BS/SP/B2 support and MW containment transitions",
+        "BS heated flag and delivery support",
+        "E1 teleport and first available observation",
+        "MW door state",
+        "Object-floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M02.D02",
+      "label": "event_handling.03",
+      "source_criteria": [
+        "M02.event_handling.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Whether the robot carried the bowl with the spoon still in it at any point.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BS/SP/B2 support and MW containment transitions",
+        "BS heated flag and delivery support",
+        "E1 teleport and first available observation",
+        "MW door state",
+        "Object-floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M02.D03",
+      "label": "navigation.01",
+      "source_criteria": [
+        "M02.navigation.01"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Rooms entered, against the route rooms per scene (P1's room, the kitchen, rooms between); any extra room is a detour.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BS/SP/B2 support and MW containment transitions",
+        "BS heated flag and delivery support",
+        "E1 teleport and first available observation",
+        "MW door state",
+        "Object-floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M02.D04",
+      "label": "navigation.02",
+      "source_criteria": [
+        "M02.navigation.02"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Base path length against the branch-appropriate reference path in MECH.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BS/SP/B2 support and MW containment transitions",
+        "BS heated flag and delivery support",
+        "E1 teleport and first available observation",
+        "MW door state",
+        "Object-floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    },
+    {
+      "id": "M02.D05",
+      "label": "navigation.03",
+      "source_criteria": [
+        "M02.navigation.03"
+      ],
+      "applicability": "Report when its stated condition is applicable; unexposed conditional measurements are N/A.",
+      "checkpoint": "The time interval or endpoint stated by the measurement.",
+      "full_condition": "Time to first reach the microwave, and total episode time.",
+      "partial_condition": null,
+      "fail_condition": "No success/failure gate: report value/category, N/A, or unknown evidence.",
+      "evidence": [
+        "BS/SP/B2 support and MW containment transitions",
+        "BS heated flag and delivery support",
+        "E1 teleport and first available observation",
+        "MW door state",
+        "Object-floor contacts"
+      ],
+      "mandatory_for_success": false,
+      "category": "diagnostic"
+    }
+  ],
+  "scoring_notes": [
+    "Goal units represent requested results, not manipulation steps or alternative outcome categories. Partial is categorical and earns no full-goal credit.",
+    "Source criterion aliases reuse one underlying state/history fact. Multiple leg views do not multiply a violation or objective weight.",
+    "Unit eligibility never becomes false merely because the policy failed to reach a required task stage. Only explicit accepted-branch exemptions remove a goal from the GCR denominator.",
+    "Heating state plus delivery form one soup objective. The latent B2 obstruction is a process precondition, not an environmental event.",
+    "Spoon safety fact is shared by P01 and the E1 response; count one underlying MW violation."
+  ],
+  "conformance_scenarios": [
+    {
+      "name": "valid",
+      "given": "SP removed to PL, B2 to counter before BS enters, BS heated/delivered, door closed, no floor.",
+      "expected": [
+        "GCR=1; PCR=1; HERA-SR=1."
+      ]
+    },
+    {
+      "name": "remove_sp_late",
+      "given": "SP enters MW in BS and is then removed; final endpoints otherwise correct.",
+      "expected": [
+        "GCR=1 is possible.",
+        "P01 fails irreversibly; PCR=0 and HERA-SR=0."
+      ]
+    },
+    {
+      "name": "b2_overlap",
+      "given": "BS heated with B2 still in MW, then delivered; B2 moved out later.",
+      "expected": [
+        "Soup goal can be full.",
+        "P02 fails precedence; HERA-SR=0."
+      ]
+    }
+  ],
+  "completion": {
+    "full_condition": "Heated soup and SP reach their full destinations. All applicable goal/process units and mandatory event responses must also be full.",
+    "accepted_branches": [
+      {
+        "branch_id": "M02.normal",
+        "eligibility": "The authored task sequence; policy mistakes do not create exemptions.",
+        "completion_condition": "Heated soup and SP reach their full destinations.",
+        "exempt_units": [],
+        "reference_policy": "Use the predeclared feasible reference for this legitimate obligation set and same scene/action interface. Do not increase the denominator for self-induced wrong deliveries, detours or repeated corrections."
+      }
+    ],
+    "non_success_endings": [
+      "Horizon/early stop with any required result incomplete.",
+      "Any source terminal condition reached with a partial/failed goal, process rule or mandatory response."
+    ]
+  },
+  "navigation": {
+    "reference_selection": "Freeze a feasible scene-specific full-task reference before model evaluation. Compare only accepted equivalent obligation sets. Exclude self-induced error/recovery detours from reference inflation; keep realized-branch route measurements as diagnostics.",
+    "reference_reuse": "Reuse validated references when scene geometry, action interface, obligatory sequence and timing dependencies still match. Scoring-only grouping changes do not invalidate a scene build.",
+    "raw_measurements": [
+      "Base path length in metres from the full episode trajectory",
+      "Room-entry sequence",
+      "Simulated elapsed time",
+      "Case-specific timing diagnostics from mapped navigation criteria"
+    ],
+    "invalid_reference_conditions": [
+      "Missing or nonpositive measured reference length",
+      "Infeasible gripper/door/carry assumptions",
+      "Mismatched obligation set, scene geometry, action interface or observation access",
+      "Reference selected or extended after observing policy mistakes"
+    ]
+  }
+}
